@@ -364,10 +364,19 @@
       const cur = Math.round(clamp(p, 0, N-1)), ended = p > N - .45;
       track.forEach((t, i) => { t.classList.toggle('on', !ended && i === cur); t.classList.toggle('done', ended || i < cur); });
     };
-    ScrollTrigger.create({ trigger:jPin, start:'top top', end:() => '+=' + vh()*(N*(MOBILE ? .62 : .7) + 1), pin:true, anticipatePin:1,
+    // v6: more scroll room per stage (was .62/.7 of a screen) and a longer hold, so each stage settles before the next
+    const jST = ScrollTrigger.create({ trigger:jPin, start:'top top', end:() => '+=' + vh()*(N*(MOBILE ? 1 : 1.1) + 1), pin:true, anticipatePin:1,
       onUpdate:s => { const q = s.progress*(N + 1.1) - .35, k = Math.floor(q), f = q - k;   // hold each stage, then fly to the next
-        J.target = Math.min(N, q < 0 ? q : k + smooth(.58, 1, f)); },
+        J.target = Math.min(N, q < 0 ? q : k + smooth(.68, 1, f)); },
       onToggle:s => { J.on = s.isActive; } });
+    /* stage names jump straight to their stage */
+    track.forEach((t, i) => {
+      t.setAttribute('role', 'button'); t.title = 'Go to ' + t.textContent;
+      t.addEventListener('click', () => {
+        const y = jST.start + (jST.end - jST.start) * (i + .3 + .35) / (N + 1.1);
+        if (lenis) lenis.scrollTo(y, {duration:1.2}); else scrollTo({top:y, behavior:'smooth'});
+      });
+    });
 
     /* warp streaks: speed follows how fast you scroll */
     const wc = $('.warp'), wx = wc.getContext('2d');

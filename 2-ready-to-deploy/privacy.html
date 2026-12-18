@@ -321,6 +321,8 @@ html.js:not(.rm) .burn__lines li:first-child{opacity:1}
 .journey__track{position:absolute;left:50%;top:clamp(78px,10vh,96px);transform:translateX(-50%);display:flex;gap:2px;padding:5px;border-radius:999px;z-index:4;
 background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .journey__track span{font:500 .62rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.5);padding:7px 11px;border-radius:999px;transition:background .3s,color .3s;white-space:nowrap}
+.journey__track span{cursor:pointer}
+.journey__track span:hover:not(.on){color:#fff;background:rgba(255,255,255,.1)}
 .journey__track span.on{background:var(--sun);color:#000}
 .journey__track span.done{color:rgba(255,255,255,.85)}
 html.js:not(.rm) .stage,html.js:not(.rm) .journey__end{opacity:0}

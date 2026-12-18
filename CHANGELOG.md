@@ -2,6 +2,10 @@
 
 Newest first. Add an entry for every change you hand back: the date, what changed, and anything someone has to do next (deploy, approve, connect).
 
+## v6 (in progress, Dec 2026): fixes from the V3 feedback
+
+- Journey tunnel: each of the 8 stages gets about 60% more scroll room and holds longer before flying to the next. The stage names at the top (See, Search, Ask...) are now clickable and jump to that stage.
+
 ## v5.1, 17 Nov 2026: Get Quote
 - Every call to action now says "Get Quote" (nav, hero, story bar, journey end, problem wall, receipts, fit, form button). The story bar chapter for the form is "Your quote".
 - Form fallback email subject and the Apps Script alert now say "quote request". Form fields and the lead sheet are unchanged.
