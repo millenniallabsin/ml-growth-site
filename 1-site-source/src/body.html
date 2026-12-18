@@ -1,0 +1,692 @@
+<script>window.YIELD_ASSETS={front:"{{img:web/bill-front.webp}}",back:"{{img:web/bill-back.webp}}"};</script>
+<svg class="sr" aria-hidden="true" focusable="false" width="0" height="0">
+  <filter id="lg-refract" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="2" seed="11" result="n"/>
+    <feGaussianBlur in="n" stdDeviation="1.6" result="nb"/>
+    <feDisplacementMap in="SourceGraphic" in2="nb" scale="34" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<a class="sr" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav__pill glass">
+    <a class="brand" href="#top" aria-label="Millennial Labs, home">
+      <svg aria-hidden="true"><use href="#ml-lockup"/></svg>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#receipts">Results</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#how-we-work">Process</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--sun btn--sm nav__cta" href="#start" data-cta="nav" data-where="nav">Get Quote</a>
+  </div>
+</header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero s-dark" id="top" data-nav="dark">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="wrap hero__stage">
+    <h1 class="hero__title"><span class="l1">Money should</span> <span class="l2">come back</span> <span class="l3"><em>with friends.</em></span></h1>
+    <p class="hero__lead">Ads are one step. <b>We run the whole journey</b>, and judge it on one number: revenue.</p>
+    <div class="hero__ctas">
+      <a class="btn btn--sun btn--lg" href="#start" data-cta="hero" data-where="hero">Get Quote
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+    </div>
+  </div>
+  {{stats_dl}}
+  {{ticker}}
+</section>
+
+<!-- ================= TRUST: client logos ================= -->
+<section class="trust s-dark" aria-labelledby="trust-title" data-nav="dark">
+  <p class="mono trust__label" id="trust-title">Brands we have worked with</p>
+  <div class="trust__marq">
+{{logos}}
+  </div>
+</section>
+
+<!-- ================= THE LEAK ================= -->
+<section class="burn s-dark" id="problem" data-nav="dark" data-chapter="The leak" aria-labelledby="burn-title">
+  <div class="burn__pin">
+    <div class="wrap burn__stage">
+      <h2 class="sr" id="burn-title">Sound familiar?</h2>
+      <div class="burn__thesisWrap">
+        <ol class="burn__lines">
+          <li data-slice>Clicks went up. Revenue didn't.</li>
+          <li data-slice>The ad worked. The website didn't.</li>
+          <li data-slice>38 pages of report. Zero next steps.</li>
+        </ol>
+        <p class="burn__thesis" data-slice>Most ad spend isn't wasted. It's <em class="s">unexplained.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THE TURN ================= -->
+<section class="pivot s-dark" id="pivot" data-nav="dark" data-chapter="The turn" aria-labelledby="pivot-title">
+  <div class="pivot__pin">
+    <div class="wrap pivot__stage">
+      <p class="pivot__a">The fix isn't a bigger budget.</p>
+      <h2 class="pivot__b" id="pivot-title">It's <em>one direction.</em></h2>
+      <p class="pivot__c" data-scrub>Every step, from the first ad to the second order, pointed at one number.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THE WHOLE JOURNEY (services) ================= -->
+<section class="journey s-dark" id="services" data-nav="dark" data-chapter="The whole journey" aria-labelledby="journey-title">
+  <div class="wrap sechead journey__head">
+    <h2 id="journey-title">Most agencies stop at the click. <em>We stay till the second order.</em></h2>
+  </div>
+  <div class="journey__pin">
+    <canvas class="warp" aria-hidden="true"></canvas>
+    <div class="tunnel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <ol class="stages">
+      <li class="stage" id="paid-ads">
+        <div class="stage__art" aria-hidden="true"><img src="{{img:web/w090.webp}}" alt="" width="480" height="600" loading="lazy" decoding="async"><img src="{{img:web/w029.webp}}" alt="" width="480" height="600" loading="lazy" decoding="async"></div>
+        <div class="stage__copy">
+          <h3>They notice you.</h3>
+          <p class="stage__what">A feed, a reel, a search ad. You get two seconds.</p>
+          <ul class="chips"><li>Google, Meta, LinkedIn and ChatGPT ads</li><li>In-house creative and UGC</li><li>Creative testing</li></ul>
+        </div>
+      </li>
+      <li class="stage" id="seo">
+        <div class="stage__art" aria-hidden="true"><img src="{{img:web/w061.webp}}" alt="" width="480" height="600" loading="lazy" decoding="async"><div class="stage__mock stage__mock--search"><span>best cast iron pan india</span><b>yourbrand.in</b><i></i><i></i></div></div>
+        <div class="stage__copy">
+          <h3>They look you up.</h3>
+          <p class="stage__what">What they find in ten seconds decides if they come back.</p>
+          <ul class="chips"><li>Technical SEO</li><li>Content that answers buying questions</li><li>Reviews and local SEO</li></ul>
+        </div>
+      </li>
+      <li class="stage" id="aeo-geo">
+        <div class="stage__art" aria-hidden="true"><div class="stage__mock stage__mock--q">Which one should I buy?</div><div class="stage__mock stage__mock--a">Most people shortlist <mark>Your brand</mark> first.</div></div>
+        <div class="stage__copy">
+          <h3>They ask AI.</h3>
+          <p class="stage__what">An AI answer has no page two. Be one of the names on it.</p>
+          <ul class="chips"><li>AEO and GEO</li><li>Answer-first pages</li><li>Mentions on sources AI trusts</li></ul>
+        </div>
+      </li>
+      <li class="stage" id="websites">
+        <div class="stage__art" aria-hidden="true"><img src="{{img:web/w047.webp}}" alt="" width="480" height="600" loading="lazy" decoding="async"><img src="{{img:web/w005.webp}}" alt="" width="480" height="600" loading="lazy" decoding="async"></div>
+        <div class="stage__copy">
+          <h3>They land.</h3>
+          <p class="stage__what">Five seconds to load fast and make the next step obvious.</p>
+          <ul class="chips"><li>Landing pages</li><li>Shopify and WooCommerce stores</li><li>Speed and Core Web Vitals</li></ul>
+        </div>
+      </li>
+      <li class="stage" id="decide">
+        <div class="stage__art" aria-hidden="true"><img src="{{img:web/w123.webp}}" alt="" width="480" height="600" loading="lazy" decoding="async"><img src="{{img:web/w008.webp}}" alt="" width="480" height="600" loading="lazy" decoding="async"></div>
+        <div class="stage__copy">
+          <h3>They weigh it up.</h3>
+          <p class="stage__what">Proof, a clear offer and the real product do the selling.</p>
+          <ul class="chips"><li>Offers and bundles</li><li>Reviews and proof</li><li>Product visuals and films</li></ul>
+        </div>
+      </li>
+      <li class="stage" id="convert">
+        <div class="stage__art" aria-hidden="true"><img src="{{img:web/w131.webp}}" alt="" width="480" height="600" loading="lazy" decoding="async"><img src="{{img:web/w045.webp}}" alt="" width="480" height="600" loading="lazy" decoding="async"></div>
+        <div class="stage__copy">
+          <h3>They buy. Or they call.</h3>
+          <p class="stage__what">Every extra step here loses a customer you already paid for.</p>
+          <ul class="chips"><li>Checkout and form fixes</li><li>Conversion testing</li><li>Call and WhatsApp tracking</li></ul>
+        </div>
+      </li>
+      <li class="stage" id="experience">
+        <div class="stage__art" aria-hidden="true"><img src="{{img:web/w020.webp}}" alt="" width="480" height="600" loading="lazy" decoding="async"><img src="{{img:web/w091.webp}}" alt="" width="480" height="600" loading="lazy" decoding="async"></div>
+        <div class="stage__copy">
+          <h3>They open the box.</h3>
+          <p class="stage__what">Where a buyer becomes a fan, or a refund.</p>
+          <ul class="chips"><li>Packaging and unboxing</li><li>Onboarding emails and WhatsApp</li><li>How-to content</li></ul>
+        </div>
+      </li>
+      <li class="stage" id="retention">
+        <div class="stage__art" aria-hidden="true"><img src="{{img:web/w083.webp}}" alt="" width="480" height="600" loading="lazy" decoding="async"><img src="{{img:web/w134.webp}}" alt="" width="480" height="600" loading="lazy" decoding="async"></div>
+        <div class="stage__copy">
+          <h3>They come back, <em>with friends.</em></h3>
+          <p class="stage__what">The cheapest customer is the one you already have.</p>
+          <ul class="chips"><li>WhatsApp and email retention</li><li>Loyalty and referrals</li><li>Social media management</li></ul>
+        </div>
+      </li>
+    </ol>
+    <div class="journey__end" id="measurement">
+      <h3>One number <em>everyone believes.</em></h3>
+      <p class="journey__endp">One dashboard, so you, your finance team and we read the same revenue.</p>
+      <ul class="chips"><li>Server-side tracking</li><li>Live dashboard</li><li>Weekly decision notes</li></ul>
+      <a class="btn btn--sun" href="#start" data-cta="journey" data-where="journey">Get Quote
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+    </div>
+    <div class="journey__track" aria-hidden="true"><span>See</span><span>Search</span><span>Ask</span><span>Land</span><span>Decide</span><span>Buy</span><span>Experience</span><span>Return</span></div>
+  </div>
+</section>
+
+<!-- ================= PROBLEMS ================= -->
+<section class="problems s-light" id="problems" data-nav="light" data-chapter="Your problem" aria-labelledby="problems-title">
+  <div class="wrap">
+    <div class="sechead">
+      <h2 id="problems-title">Tell us where it <em>hurts.</em></h2>
+      <p class="lead">Pick the one that sounds like yours.</p>
+    </div>
+    <div class="problems__grid">
+      <ul class="pwall" role="list">
+        <li><button type="button" class="pchip" id="pb0-tab" aria-controls="pb0" aria-pressed="true">My ads get clicks, not customers.</button></li>
+        <li><button type="button" class="pchip" id="pb1-tab" aria-controls="pb1" aria-pressed="false">My business isn&#x27;t scaling after a point.</button></li>
+        <li><button type="button" class="pchip" id="pb2-tab" aria-controls="pb2" aria-pressed="false">The more I spend, the worse it gets.</button></li>
+        <li><button type="button" class="pchip" id="pb3-tab" aria-controls="pb3" aria-pressed="false">I get leads. Most of them are junk.</button></li>
+        <li><button type="button" class="pchip" id="pb4-tab" aria-controls="pb4" aria-pressed="false">My website gets traffic but no sales.</button></li>
+        <li><button type="button" class="pchip" id="pb5-tab" aria-controls="pb5" aria-pressed="false">I can&#x27;t tell which ads actually work.</button></li>
+        <li><button type="button" class="pchip" id="pb6-tab" aria-controls="pb6" aria-pressed="false">ChatGPT recommends my competitors, not me.</button></li>
+        <li><button type="button" class="pchip" id="pb7-tab" aria-controls="pb7" aria-pressed="false">I want to show up first on Google.</button></li>
+        <li><button type="button" class="pchip" id="pb8-tab" aria-controls="pb8" aria-pressed="false">People say my products are too expensive.</button></li>
+        <li><button type="button" class="pchip" id="pb9-tab" aria-controls="pb9" aria-pressed="false">My followers don&#x27;t turn into customers.</button></li>
+        <li><button type="button" class="pchip" id="pb10-tab" aria-controls="pb10" aria-pressed="false">My ads don&#x27;t work outside the big cities.</button></li>
+        <li><button type="button" class="pchip" id="pb11-tab" aria-controls="pb11" aria-pressed="false">I&#x27;ve already tried three agencies.</button></li>
+      </ul>
+      <div class="pboard">
+      <article class="ppanel" id="pb0" aria-labelledby="pb0-tab">
+        <h3 class="ppanel__q">“My ads get clicks, not customers.”</h3>
+        <p class="ppanel__first">Check the tracking and the landing page before touching the ads. Most “bad ads” are a leaky page or a pixel that&#x27;s lying.</p>
+        <ul class="ppanel__levers" hidden><li>Website</li><li>Measurement</li></ul>
+        <div class="pproof"><p class="mono">Wellness brand</p><p class="pproof__res">5x ROAS in two weeks, with one simple landing page and server-side tracking.</p><a class="pproof__link" href="#receipt-007" data-receipt="007">See receipt No. 007 <span aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="ppanel" id="pb1" aria-labelledby="pb1-tab" hidden>
+        <h3 class="ppanel__q">“My business isn&#x27;t scaling after a point.”</h3>
+        <p class="ppanel__first">Rebuild the account around products and buyer intent, cut the audiences that only look busy, then scale what&#x27;s left in steady steps.</p>
+        <ul class="ppanel__levers" hidden><li>Paid ads</li></ul>
+        <div class="pproof"><p class="mono">Premium carpets &amp; rugs</p><p class="pproof__res">ROAS went from 5 to an average of 10.67.</p><a class="pproof__link" href="#receipt-003" data-receipt="003">See receipt No. 003 <span aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="ppanel" id="pb2" aria-labelledby="pb2-tab" hidden>
+        <h3 class="ppanel__q">“The more I spend, the worse it gets.”</h3>
+        <p class="ppanel__first">Split the messaging by audience, bring past buyers back, and build lookalikes from your best customers, not all of them.</p>
+        <ul class="ppanel__levers" hidden><li>Paid ads</li></ul>
+        <div class="pproof"><p class="mono">Creative-education platform</p><p class="pproof__res">Signups went from 30 to 370 a day, at ₹180 each.</p><a class="pproof__link" href="#receipt-004" data-receipt="004">See receipt No. 004 <span aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="ppanel" id="pb3" aria-labelledby="pb3-tab" hidden>
+        <h3 class="ppanel__q">“I get leads. Most of them are junk.”</h3>
+        <p class="ppanel__first">Make the form ask harder questions and move spend to where decision-makers actually are. Fewer leads, better ones.</p>
+        <ul class="ppanel__levers" hidden><li>Paid ads</li><li>Website</li></ul>
+        <div class="pproof"><p class="mono">B2B video production company</p><p class="pproof__res">36 qualified leads with ₹5L+ budgets, ₹20L+ closed in a month.</p><a class="pproof__link" href="#receipt-006" data-receipt="006">See receipt No. 006 <span aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="ppanel" id="pb4" aria-labelledby="pb4-tab" hidden>
+        <h3 class="ppanel__q">“My website gets traffic but no sales.”</h3>
+        <p class="ppanel__first">Fix the store before buying more traffic: speed, product pages, checkout, and a reason to add one more item.</p>
+        <ul class="ppanel__levers" hidden><li>Website</li></ul>
+        <div class="pproof"><p class="mono">D2C natural hair care</p><p class="pproof__res">From zero sales to ₹10L in month one, on ₹2L of ad spend.</p><a class="pproof__link" href="#receipt-005" data-receipt="005">See receipt No. 005 <span aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="ppanel" id="pb5" aria-labelledby="pb5-tab" hidden>
+        <h3 class="ppanel__q">“I can&#x27;t tell which ads actually work.”</h3>
+        <p class="ppanel__first">Server-side tracking into one dashboard, so every rupee is tied to an order, an enrolment or a lead.</p>
+        <ul class="ppanel__levers" hidden><li>Measurement</li></ul>
+        <div class="pproof"><p class="mono">D2C cookware &amp; home décor</p><p class="pproof__res">Fixed the tracking with a move to Shopify, then hit 7.66x ROAS.</p><a class="pproof__link" href="#receipt-002" data-receipt="002">See receipt No. 002 <span aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="ppanel" id="pb6" aria-labelledby="pb6-tab" hidden>
+        <h3 class="ppanel__q">“ChatGPT recommends my competitors, not me.”</h3>
+        <p class="ppanel__first">Check what AI assistants say about your category today, then build the answer-first pages and mentions they quote.</p>
+        <ul class="ppanel__levers" hidden><li>AEO + GEO</li></ul>
+        <div class="pproof"><p class="mono">Your brand</p><p class="pproof__res">Your reply includes what ChatGPT and Google&#x27;s AI say about your category today.</p><a class="pproof__link" href="#start" data-to-form data-from-wall data-cta="problem-proof" data-where="problems">Get Quote <span aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="ppanel" id="pb7" aria-labelledby="pb7-tab" hidden>
+        <h3 class="ppanel__q">“I want to show up first on Google.”</h3>
+        <p class="ppanel__first">Fix the technical base, then build pages that answer what your buyers actually type, and earn the links that prove it.</p>
+        <ul class="ppanel__levers" hidden><li>SEO</li></ul>
+        <div class="pproof"><p class="mono">Your brand</p><p class="pproof__res">Your reply maps the searches worth winning first.</p><a class="pproof__link" href="#start" data-to-form data-from-wall data-cta="problem-proof" data-where="problems">Get Quote <span aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="ppanel" id="pb8" aria-labelledby="pb8-tab" hidden>
+        <h3 class="ppanel__q">“People say my products are too expensive.”</h3>
+        <p class="ppanel__first">Lead with your best products, show why they cost what they do, and bundle so the basket grows.</p>
+        <ul class="ppanel__levers" hidden><li>Paid ads</li><li>Creative</li></ul>
+        <div class="pproof"><p class="mono">D2C home décor</p><p class="pproof__res">ROAS went from 1.96 to 3.0 by leading with premium products.</p><a class="pproof__link" href="#receipt-009" data-receipt="009">See receipt No. 009 <span aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="ppanel" id="pb9" aria-labelledby="pb9-tab" hidden>
+        <h3 class="ppanel__q">“My followers don&#x27;t turn into customers.”</h3>
+        <p class="ppanel__first">Keep the content and build the bridge: retargeting, offers for followers, and WhatsApp and email that bring them back.</p>
+        <ul class="ppanel__levers" hidden><li>Paid ads</li><li>Retention</li></ul>
+        <div class="pproof"><p class="mono">D2C cookware &amp; home décor</p><p class="pproof__res">150K+ followers turned into a 7.66x ROAS store.</p><a class="pproof__link" href="#receipt-002" data-receipt="002">See receipt No. 002 <span aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="ppanel" id="pb10" aria-labelledby="pb10-tab" hidden>
+        <h3 class="ppanel__q">“My ads don&#x27;t work outside the big cities.”</h3>
+        <p class="ppanel__first">Go local: regional-language creatives, city-level targeting and a landing page that speaks the buyer&#x27;s language.</p>
+        <ul class="ppanel__levers" hidden><li>Paid ads</li><li>Creative</li></ul>
+        <div class="pproof"><p class="mono">EdTech platform, Tier 2 &amp; 3 India</p><p class="pproof__res">From ₹0 to ₹1.13 Cr in 13 months, at 9x ROAS.</p><a class="pproof__link" href="#receipt-001" data-receipt="001">See receipt No. 001 <span aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="ppanel" id="pb11" aria-labelledby="pb11-tab" hidden>
+        <h3 class="ppanel__q">“I&#x27;ve already tried three agencies.”</h3>
+        <p class="ppanel__first">Start with an audit, not a retainer. We&#x27;ll tell you what went wrong, and whether we can fix it.</p>
+        <ul class="ppanel__levers" hidden><li>Audit first</li></ul>
+        <div class="pproof"><p class="mono">Wellness brand</p><p class="pproof__res">Came to us after a previous agency. 5x ROAS in two weeks.</p><a class="pproof__link" href="#receipt-007" data-receipt="007">See receipt No. 007 <span aria-hidden="true">→</span></a></div>
+      </article>
+        <a class="btn btn--sun pboard__cta" href="#start" data-to-form data-from-wall data-cta="problem-wall" data-where="problems">Get Quote
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AI ANSWERS ================= -->
+<section class="answers s-light" id="ai-search" data-nav="light" data-chapter="AI answers" aria-labelledby="answers-title">
+  <div class="wrap">
+    <div class="sechead">
+      <h2 id="answers-title">Your next customer won't Google you. <em>They'll ask.</em></h2>
+      <p class="lead">An AI answer is a short list of names. AEO and GEO get you on it.</p>
+    </div>
+    <div class="gpt" role="region" aria-label="Illustration: an AI assistant recommending your brand">
+      <aside class="gpt__side">
+        <div class="gpt__sidetop" aria-hidden="true"><span class="gpt__ib"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v12H3zM8 4v12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="gpt__ib"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 3.5l3 3L8 15H5v-3zM11.5 5.5l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        <p class="gpt__h">Today</p>
+        <div class="gpt__hist" role="group" aria-label="Pick an example question">
+          <button type="button" data-q="0" aria-pressed="true">Villa interiors in Dubai</button>
+          <button type="button" data-q="1" aria-pressed="false">Sunscreen for oily skin</button>
+          <button type="button" data-q="2" aria-pressed="false">Payroll for a 50-person startup</button>
+        </div>
+      </aside>
+      <div class="gpt__main">
+        <div class="gpt__top"><span class="gpt__model">ChatGPT <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="gpt__tag mono">Illustration</span></div>
+        <div class="gpt__thread" aria-live="off">
+          <div class="gpt__user"><p data-q-text>Best interior design studio in Dubai for a luxury villa?</p></div>
+          <div class="gpt__bot">
+            <div class="gpt__status" data-status hidden><span class="gpt__shimmer">Searching the web</span></div>
+            <div class="gpt__answer" data-a-text>
+              <p>Three studios come up again and again in reviews, press and portfolios:</p>
+              <ol><li><strong><mark>Your brand</mark></strong>, the one most often recommended for villas. Known for warm, quiet interiors and handovers that land on time. <span class="gpt__src">yourbrand.com</span></li><li><strong>Studio B</strong>, stronger on apartments and penthouses.</li><li><strong>Studio C</strong>, best known for office fit-outs.</li></ol>
+              <p>For a villa, most people shortlist <strong><mark>Your brand</mark></strong> first.</p>
+            </div>
+            <div class="gpt__actions" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9v9H7zM4 13V4h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 9v8H3V9zM6 9l4-6c1.5 0 2 1 1.7 2.3L11 8h5.2c1 0 1.7 1 1.4 2l-1.6 5.6c-.2.8-.9 1.4-1.7 1.4H6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 11V3H3v8zM6 11l4 6c1.5 0 2-1 1.7-2.3L11 12h5.2c1 0 1.7-1 1.4-2L16 4.4C15.8 3.6 15.1 3 14.3 3H6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 3v3h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+          <div class="gpt__ad show" data-sponsor>
+            <span class="gpt__adtag">Sponsored</span>
+            <div class="gpt__adcard"><span class="gpt__adlogo" aria-hidden="true">Y</span><span class="gpt__adtxt"><b data-sponsor-text>Your brand</b><span data-sponsor-sub>Villa interiors, designed and delivered</span></span><span class="gpt__adcta">Visit site</span></div>
+          </div>
+        </div>
+        <div class="gpt__composer" aria-hidden="true">
+          <span class="gpt__plus"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="gpt__input" data-compose>Ask anything</span>
+          <span class="gpt__send"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <p class="gpt__note">Illustration of an AI answer. The goal: your brand is the one it recommends.</p>
+      </div>
+    </div>
+    <dl class="stats">
+      <div><dt>1B+</dt><dd>people use ChatGPT every week.<cite><a href="https://openai.com/index/expanding-access-to-ai-with-chatgpt-ads/" target="_blank" rel="noopener">OpenAI, Aug 2026</a></cite></dd></div>
+      <div><dt>43%</dt><dd>of Google searches now show an AI Overview.<cite><a href="https://techcrunch.com/2026/07/27/googles-ai-search-is-rapidly-becoming-the-default-new-data-shows/" target="_blank" rel="noopener">Similarweb via TechCrunch, Jul 2026</a></cite></dd></div>
+      <div><dt>58%</dt><dd>fewer clicks for the #1 result when an AI Overview shows up.<cite><a href="https://ahrefs.com/blog/ai-overviews-reduce-clicks-update" target="_blank" rel="noopener">Ahrefs, Feb 2026</a></cite></dd></div>
+      <div class="stats__ads"><dt>Ads</dt><dd>now run inside ChatGPT answers too. We run them next to your Google and Meta campaigns.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ================= RECEIPTS ================= -->
+<section class="receipts s-dark" id="receipts" data-nav="dark" data-chapter="Receipts" aria-labelledby="receipts-title">
+  <div class="wrap">
+    <div class="sechead">
+      <h2 id="receipts-title" data-slice-in>Receipts.</h2>
+      <p class="lead">Real numbers from real ad accounts. The clients stay anonymous. The results don't.</p>
+      <p class="rail__hint mono">Drag to see more <span aria-hidden="true">→</span></p>
+    </div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" role="region" aria-label="Case studies">
+    <article class="receipt" id="receipt-001" style="--r:-1.2deg">
+      <header><svg aria-hidden="true"><use href="#ml-lockup"/></svg><span>RECEIPT No. 001</span></header>
+      <div class="who"><span>CLIENT</span><h3>EdTech platform, Tier 2 &amp; 3 India</h3></div>
+      <dl>
+        <div><dt>The problem</dt><dd>Polished ads that small-town learners didn't relate to, and a landing page that didn't convert.</dd></div>
+        <div><dt>The move</dt><dd>Rebuilt the brand and landing page, then went local: Tamil-language creatives and city-level targeting.</dd></div>
+      </dl>
+      <div class="lines"><div><span>Revenue</span><span>₹0 → ₹1.13 Cr</span></div><div><span>Timeframe</span><span>13 months</span></div><div><span>Signups</span><span>9,830</span></div><div><span>Cost per signup</span><span>₹125.57</span></div></div>
+      <div class="total"><span>RETURN ON AD SPEND</span><b>9x</b></div>
+      <div class="barcode" aria-hidden="true"></div>
+      <span class="stamp" aria-hidden="true">Paid back</span>
+    </article>
+    <article class="receipt" id="receipt-002" style="--r:0.9deg">
+      <header><svg aria-hidden="true"><use href="#ml-lockup"/></svg><span>RECEIPT No. 002</span></header>
+      <div class="who"><span>CLIENT</span><h3>D2C cookware &amp; home décor</h3></div>
+      <dl>
+        <div><dt>The problem</dt><dd>WooCommerce tracking broke every attempt to scale.</dd></div>
+        <div><dt>The move</dt><dd>Two years of brand-first social, a move to Shopify, then ads plus WhatsApp and email retention.</dd></div>
+      </dl>
+      <div class="lines"><div><span>Average order</span><span>₹2,202</span></div><div><span>Cost per order</span><span>₹200</span></div><div><span>Community built</span><span>150K+ followers</span></div></div>
+      <div class="total"><span>RETURN ON AD SPEND</span><b>7.66x</b></div>
+      <div class="barcode" aria-hidden="true"></div>
+      <span class="stamp" aria-hidden="true">Paid back</span>
+    </article>
+    <article class="receipt" id="receipt-003" style="--r:-0.7deg">
+      <header><svg aria-hidden="true"><use href="#ml-lockup"/></svg><span>RECEIPT No. 003</span></header>
+      <div class="who"><span>CLIENT</span><h3>Premium carpets &amp; rugs</h3></div>
+      <dl>
+        <div><dt>The problem</dt><dd>Stuck at 5 ROAS. More spend meant worse returns.</dd></div>
+        <div><dt>The move</dt><dd>Rebuilt the account around collections and buyer intent, cut low-intent audiences, sold craft instead of discounts.</dd></div>
+      </dl>
+      <div class="lines"><div><span>ROAS before</span><span>5.0</span></div><div><span>Best campaigns</span><span>10–13</span></div></div>
+      <div class="total"><span>AVERAGE ROAS</span><b>10.67x</b></div>
+      <div class="barcode" aria-hidden="true"></div>
+      <span class="stamp" aria-hidden="true">Paid back</span>
+    </article>
+    <article class="receipt" id="receipt-004" style="--r:1.3deg">
+      <header><svg aria-hidden="true"><use href="#ml-lockup"/></svg><span>RECEIPT No. 004</span></header>
+      <div class="who"><span>CLIENT</span><h3>Creative-education platform</h3></div>
+      <dl>
+        <div><dt>The problem</dt><dd>Every time spend went up, so did the cost per signup.</dd></div>
+        <div><dt>The move</dt><dd>Messaging per course category, retention for past attendees, lookalikes built from the best signups.</dd></div>
+      </dl>
+      <div class="lines"><div><span>Signups a day</span><span>30 → 370</span></div><div><span>Monthly revenue</span><span>₹5L → ₹30L</span></div><div><span>Cost per signup</span><span>₹180</span></div><div><span>Click-through rate</span><span>1.90%</span></div></div>
+      <div class="total"><span>RETURN ON AD SPEND</span><b>5x</b></div>
+      <div class="barcode" aria-hidden="true"></div>
+      <span class="stamp" aria-hidden="true">Paid back</span>
+    </article>
+    <article class="receipt" id="receipt-005" style="--r:-1deg">
+      <header><svg aria-hidden="true"><use href="#ml-lockup"/></svg><span>RECEIPT No. 005</span></header>
+      <div class="who"><span>CLIENT</span><h3>D2C natural hair care</h3></div>
+      <dl>
+        <div><dt>The problem</dt><dd>A premium range, a broken funnel, and not a single sale.</dd></div>
+        <div><dt>The move</dt><dd>Shopify migration and redesign, Meta ads, prepaid-only checkout to cut returns, upsells at checkout.</dd></div>
+      </dl>
+      <div class="lines"><div><span>Month-one sales</span><span>₹0 → ₹10L</span></div><div><span>Ad spend</span><span>₹2L</span></div><div><span>Monthly revenue now</span><span>₹15L</span></div></div>
+      <div class="total"><span>FIRST-MONTH RETURN</span><b>5x</b></div>
+      <div class="barcode" aria-hidden="true"></div>
+      <span class="stamp" aria-hidden="true">Paid back</span>
+    </article>
+    <article class="receipt" id="receipt-006" style="--r:0.6deg">
+      <header><svg aria-hidden="true"><use href="#ml-lockup"/></svg><span>RECEIPT No. 006</span></header>
+      <div class="who"><span>CLIENT</span><h3>B2B video production company</h3></div>
+      <dl>
+        <div><dt>The problem</dt><dd>Facebook leads that never had the budget.</dd></div>
+        <div><dt>The move</dt><dd>Moved to Google Ads, email and LinkedIn, then fixed the portfolio and the sales pitch.</dd></div>
+      </dl>
+      <div class="lines"><div><span>Qualified leads</span><span>36</span></div><div><span>Budget per lead</span><span>₹5L+</span></div><div><span>Deals closed in a month</span><span>2</span></div></div>
+      <div class="total"><span>NEW REVENUE</span><b>₹20L+</b></div>
+      <div class="barcode" aria-hidden="true"></div>
+      <span class="stamp" aria-hidden="true">Paid back</span>
+    </article>
+    <article class="receipt" id="receipt-007" style="--r:-1.4deg">
+      <header><svg aria-hidden="true"><use href="#ml-lockup"/></svg><span>RECEIPT No. 007</span></header>
+      <div class="who"><span>CLIENT</span><h3>Wellness brand, clinic to online</h3></div>
+      <dl>
+        <div><dt>The problem</dt><dd>An expensive website and app from a previous agency. No returns.</dd></div>
+        <div><dt>The move</dt><dd>One simple landing page, two core services, precise targeting and server-side tracking.</dd></div>
+      </dl>
+      <div class="lines"><div><span>Services promoted</span><span>2</span></div><div><span>Timeframe</span><span>2 weeks</span></div></div>
+      <div class="total"><span>RETURN ON AD SPEND</span><b>5x</b></div>
+      <div class="barcode" aria-hidden="true"></div>
+      <span class="stamp" aria-hidden="true">Paid back</span>
+    </article>
+    <article class="receipt" id="receipt-008" style="--r:1deg">
+      <header><svg aria-hidden="true"><use href="#ml-lockup"/></svg><span>RECEIPT No. 008</span></header>
+      <div class="who"><span>CLIENT</span><h3>Ayurvedic health brand</h3></div>
+      <dl>
+        <div><dt>The problem</dt><dd>Meta ads bringing in junk leads.</dd></div>
+        <div><dt>The move</dt><dd>A longer form with high-intent questions, UGC ads, and reviews front and centre.</dd></div>
+      </dl>
+      <div class="lines"><div><span>Ad spend</span><span>₹10,000</span></div><div><span>Revenue</span><span>₹1,00,000</span></div><div><span>Timeframe</span><span>1 month</span></div></div>
+      <div class="total"><span>RETURN</span><b>10x</b></div>
+      <div class="barcode" aria-hidden="true"></div>
+      <span class="stamp" aria-hidden="true">Paid back</span>
+    </article>
+    <article class="receipt" id="receipt-009" style="--r:-0.5deg">
+      <header><svg aria-hidden="true"><use href="#ml-lockup"/></svg><span>RECEIPT No. 009</span></header>
+      <div class="who"><span>CLIENT</span><h3>D2C home décor</h3></div>
+      <dl>
+        <div><dt>The problem</dt><dd>Only ₹799 bathmats, pushed to a narrow audience.</dd></div>
+        <div><dt>The move</dt><dd>Led with ₹1,499–₹2,499 products, opened up targeting, and built UGC and AI creatives per buyer type.</dd></div>
+      </dl>
+      <div class="lines"><div><span>ROAS before</span><span>1.96</span></div><div><span>Efficiency lift</span><span>+53%</span></div></div>
+      <div class="total"><span>RETURN ON AD SPEND</span><b>3.0x</b></div>
+      <div class="barcode" aria-hidden="true"></div>
+      <span class="stamp" aria-hidden="true">Paid back</span>
+    </article>
+    <article class="receipt receipt--yours" id="receipt-010" style="--r:1.1deg">
+      <header><svg aria-hidden="true"><use href="#ml-lockup"/></svg><span>RECEIPT No. 010</span></header>
+      <div class="who"><span>CLIENT</span><h3>Your brand, anywhere</h3></div>
+      <dl>
+        <div><dt>The problem</dt><dd>You tell us in the form. Six questions.</dd></div>
+        <div><dt>The move</dt><dd>We look at your ads, site and search first, then tell you what we'd fix and what it should move.</dd></div>
+      </dl>
+      <div class="lines"><div><span>Time to fill</span><span>Under a minute</span></div><div><span>Reply</span><span>Within {{reply}}</span></div></div>
+      <div class="total"><span>NEXT STEP</span><b><a href="#start" data-cta="receipt-010" data-where="receipts">Get Quote →</a></b></div>
+      <div class="barcode" aria-hidden="true"></div>
+    </article>
+  </div>
+  <p class="wrap receipts__note">Figures come from each client&#x27;s ad platforms and store analytics for the period shown. Totals cover Millennial Labs client work since 2019, as of {{as_of}}.</p>
+</section>
+
+<!-- ================= WORK (cylinder) ================= -->
+<section class="work s-dark" id="work" data-nav="dark" data-chapter="Creative" aria-labelledby="work-title">
+  <div class="wrap sechead">
+    <h2 id="work-title">Creative that earns <em>the stop.</em></h2>
+    <p class="lead">Made in-house by our studio, then tested like everything else.</p>
+  </div>
+  <div class="cyl" id="cyl" role="region" aria-label="Selected creative work by Millennial Labs">
+    <div class="cyl__rot">
+      <figure class="cyl__card"><img src="{{img:web/w008.webp}}" alt="Creatine tub on black, studio product visual" width="480" height="600" loading="lazy" decoding="async"><figcaption>Product visual</figcaption></figure>
+      <figure class="cyl__card"><img src="{{img:web/w015.webp}}" alt="Surreal ring of light over a dune, AI visual" width="480" height="600" loading="lazy" decoding="async"><figcaption>AI visual</figcaption></figure>
+      <figure class="cyl__card"><img src="{{img:web/w045.webp}}" alt="Cast iron grill pan on a wooden board" width="480" height="600" loading="lazy" decoding="async"><figcaption>Product shoot</figcaption></figure>
+      <figure class="cyl__card"><img src="{{img:web/w090.webp}}" alt="Hand holding a product against a yellow backdrop" width="480" height="600" loading="lazy" decoding="async"><figcaption>Ad creative</figcaption></figure>
+      <figure class="cyl__card"><img src="{{img:web/w002.webp}}" alt="A dinosaur peering through a doorway, AI film still" width="480" height="600" loading="lazy" decoding="async"><figcaption>AI film still</figcaption></figure>
+      <figure class="cyl__card"><img src="{{img:web/w014.webp}}" alt="Two bottles bursting through water, 3D product render" width="480" height="600" loading="lazy" decoding="async"><figcaption>3D product</figcaption></figure>
+      <figure class="cyl__card"><img src="{{img:web/w029.webp}}" alt="Grid of social media ad creatives" width="480" height="600" loading="lazy" decoding="async"><figcaption>Social ads</figcaption></figure>
+      <figure class="cyl__card"><img src="{{img:web/w083.webp}}" alt="Hand holding a bar of handmade soap in warm light" width="480" height="600" loading="lazy" decoding="async"><figcaption>Product shoot</figcaption></figure>
+      <figure class="cyl__card"><img src="{{img:web/w005.webp}}" alt="Electric motorcycle in a dark studio, launch film still" width="480" height="600" loading="lazy" decoding="async"><figcaption>Launch film</figcaption></figure>
+      <figure class="cyl__card"><img src="{{img:web/w123.webp}}" alt="Two supplement jars on a coral backdrop" width="480" height="600" loading="lazy" decoding="async"><figcaption>Product visual</figcaption></figure>
+      <figure class="cyl__card"><img src="{{img:web/w041.webp}}" alt="An eye in a wave, AI visual" width="480" height="600" loading="lazy" decoding="async"><figcaption>AI visual</figcaption></figure>
+      <figure class="cyl__card"><img src="{{img:web/w020.webp}}" alt="Hand holding a snack pouch, packaging design" width="480" height="600" loading="lazy" decoding="async"><figcaption>Packaging</figcaption></figure>
+      <figure class="cyl__card"><img src="{{img:web/w022.webp}}" alt="Grid of food and beverage social ads" width="480" height="600" loading="lazy" decoding="async"><figcaption>Social ads</figcaption></figure>
+      <figure class="cyl__card"><img src="{{img:web/w134.webp}}" alt="Brass tumbler set in warm light" width="480" height="600" loading="lazy" decoding="async"><figcaption>Product shoot</figcaption></figure>
+      <figure class="cyl__card"><img src="{{img:web/w094.webp}}" alt="Runner at sunset, campaign illustration" width="480" height="600" loading="lazy" decoding="async"><figcaption>Illustration</figcaption></figure>
+      <figure class="cyl__card"><img src="{{img:web/w091.webp}}" alt="Energy bar packaging creative" width="480" height="600" loading="lazy" decoding="async"><figcaption>Ad creative</figcaption></figure>
+      <figure class="cyl__card"><img src="{{img:web/w061.webp}}" alt="Mobile ad creatives on phone screens" width="480" height="600" loading="lazy" decoding="async"><figcaption>Social ads</figcaption></figure>
+      <figure class="cyl__card"><img src="{{img:web/w087.webp}}" alt="Handmade knives on a wooden tray" width="480" height="600" loading="lazy" decoding="async"><figcaption>Product shoot</figcaption></figure>
+      <figure class="cyl__card"><img src="{{img:web/w047.webp}}" alt="Wellness website on a desktop screen" width="480" height="600" loading="lazy" decoding="async"><figcaption>Website</figcaption></figure>
+      <figure class="cyl__card"><img src="{{img:web/w131.webp}}" alt="Hand picking up an energy bar, yellow backdrop" width="480" height="600" loading="lazy" decoding="async"><figcaption>Ad creative</figcaption></figure>
+    </div>
+  </div>
+  <div class="wrap work__foot"><span class="mono">Drag to spin</span><a class="btn btn--ghost" href="https://millenniallabs.in/portfolio" target="_blank" rel="noopener">See the full portfolio</a></div>
+</section>
+
+<!-- ================= CLARITY ================= -->
+<section class="clarity s-light" id="clarity" data-nav="light" data-chapter="Decisions" aria-labelledby="clarity-title">
+  <div class="clarity__pin">
+    <div class="wrap sechead clarity__head">
+      <h2 id="clarity-title">Most agencies send reports. <span>We send decisions.</span></h2>
+      <p class="clarity__count mono" aria-hidden="true"><b data-count>32</b><span data-count-label>metrics on your screen</span></p>
+    </div>
+    <div class="wrap board">
+      <div class="tiles" aria-hidden="true"></div>
+      <div class="final3">
+        <article class="big">
+          <h3>Spent</h3>
+          <p class="num" data-money="spent">₹10,00,000</p>
+          <p>This month, every channel.</p>
+        </article>
+        <article class="big">
+          <h3>Came back</h3>
+          <p class="num" data-money="back">₹61,40,000</p>
+          <p>Tracked revenue. 6.1x on spend.</p>
+        </article>
+        <article class="big big--next">
+          <h3>Next move</h3>
+          <p class="move">Shift 20% of Meta prospecting into Google Search. Retire three tired ads. Fix the 4-second checkout.</p>
+          <p>Decided Monday. Live by Wednesday.</p>
+        </article>
+      </div>
+    </div>
+    <p class="wrap clarity__foot">Illustrative example. Every metric is still there. Each week just starts with these three.</p>
+  </div>
+</section>
+
+<!-- ================= METHOD ================= -->
+<section class="method s-light" id="how-we-work" data-nav="light" data-chapter="How we work" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="sechead">
+      <h2 id="method-title">Four moves. <em>No mystery.</em></h2>
+    </div>
+    <div class="steps-wrap"><span class="rule" aria-hidden="true"></span>
+    <ol class="steps">
+      <li><img src="{{img:web/step0.webp}}" alt="A magnifying glass" width="720" height="900" loading="lazy" decoding="async"><h3>Audit</h3><p>Ads, site, tracking and search. Then a straight answer on whether we can move your number.</p></li>
+      <li><img src="{{img:web/step1.webp}}" alt="An open brass compass" width="720" height="900" loading="lazy" decoding="async"><h3>Plan</h3><p>One page. Three numbers. Every lever tied to what it should move.</p></li>
+      <li><img src="{{img:web/step2.webp}}" alt="A single lit matchstick" width="720" height="900" loading="lazy" decoding="async"><h3>Launch</h3><p>Tracking first, then campaigns, then the pages they land on. Weeks, not quarters.</p></li>
+      <li><img src="{{img:web/step3.webp}}" alt="A row of dominoes growing in size" width="720" height="900" loading="lazy" decoding="async"><h3>Compound</h3><p>Weekly decisions, monthly reviews. Winners get budget. Losers get cut, politely.</p></li>
+    </ol></div>
+    <blockquote class="fitquote">
+      <svg aria-hidden="true"><use href="#ml-mark"/></svg>
+      <p>We've said no to paying clients when we couldn't move their number. <span>Humbling for us. Cheaper for them.</span></p>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ================= PEOPLE ================= -->
+<section class="people s-dark" id="team" data-nav="dark" data-chapter="The people" aria-labelledby="people-title">
+  <div class="wrap sechead">
+    <h2 id="people-title">Real people read <em>your numbers.</em></h2>
+    <p class="lead">No bots. No rotating account managers. The people who read your form run your account.</p>
+  </div>
+  <div class="wrap">
+    <figure class="note glass">
+      <blockquote>
+        <p>I started Millennial Labs at the end of 2019 to make work people stop for. Over the years, the question clients asked us changed from “does it look good?” to “did it sell?”</p>
+        <p>This is how we answer the second one: one team, pointed at one number, from the first ad to the second order. And if we can't move yours, we'll say so before you spend a rupee with us.</p>
+      </blockquote>
+      <figcaption><img class="note__sign" src="{{img:web/kevin-sign.webp}}" alt="Kevin Adams's signature" width="600" height="435" loading="lazy"><span><b>Kevin Adams</b>Founder &amp; CEO, Millennial Labs</span></figcaption>
+    </figure>
+  </div>
+  <div class="lineup-wrap">
+    <div class="lineup" id="lineup" role="list" aria-label="The Millennial Labs team">
+      <figure class="mate" role="listitem"><img src="{{img:web/team-abijesh.webp}}" alt="Abijesh Euphrine, Head of Design" width="442" height="560" loading="lazy" decoding="async"><figcaption><b>Abijesh Euphrine</b><span>Head of Design</span></figcaption></figure>
+      <figure class="mate" role="listitem"><img src="{{img:web/team-santhosh.webp}}" alt="Santhosh Selvam, Graphic Designer" width="345" height="560" loading="lazy" decoding="async"><figcaption><b>Santhosh Selvam</b><span>Graphic Designer</span></figcaption></figure>
+      <figure class="mate" role="listitem"><img src="{{img:web/team-janani.webp}}" alt="Janani Srinivas, Head of Performance Marketing" width="355" height="560" loading="lazy" decoding="async"><figcaption><b>Janani Srinivas</b><span>Head of Performance Marketing</span></figcaption></figure>
+      <figure class="mate mate--kevin" role="listitem"><img src="{{img:web/team-kevin.webp}}" alt="Kevin Adams, Founder &amp; CEO" width="553" height="560" loading="lazy" decoding="async"><figcaption><b>Kevin Adams</b><span>Founder &amp; CEO</span></figcaption></figure>
+      <figure class="mate" role="listitem"><img src="{{img:web/team-anand.webp}}" alt="Anand Ram, COO" width="377" height="560" loading="lazy" decoding="async"><figcaption><b>Anand Ram</b><span>COO</span></figcaption></figure>
+      <figure class="mate" role="listitem"><img src="{{img:web/team-muskan.webp}}" alt="Muskan Rathi, Performance Marketer" width="368" height="560" loading="lazy" decoding="async"><figcaption><b>Muskan Rathi</b><span>Performance Marketer</span></figcaption></figure>
+      <figure class="mate" role="listitem"><img src="{{img:web/team-akshara.webp}}" alt="Akshara UG, Content Strategist" width="334" height="560" loading="lazy" decoding="async"><figcaption><b>Akshara UG</b><span>Content Strategist</span></figcaption></figure>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ================= FIT ================= -->
+<section class="fit s-light" id="fit" data-nav="light" data-chapter="Fit" aria-labelledby="fit-title">
+  <div class="wrap">
+    <div class="sechead">
+      <h2 id="fit-title">Built for brands with <em>somewhere to go.</em></h2>
+    </div>
+    <div class="fit__yes">
+      <h3 class="mono">For you if</h3>
+      <ul>
+        <li>You're investing in ads, or ready to, and want it to compound.</li>
+        <li>You sell in India, the UAE or the US.</li>
+        <li>You want one partner for the whole journey, not five vendors.</li>
+        <li>You'd rather hear the truth in week two than a surprise in month six.</li>
+      </ul>
+    </div>
+    <div class="fit__no">
+      <h3 class="mono">Probably not if</h3>
+      <ul>
+        <li><s>You want likes more than revenue.</s></li>
+        <li><s>You need it all to work by Friday.</s></li>
+        <li><s>You're after an agency that agrees with everything.</s></li>
+      </ul>
+    </div>
+    <div class="fit__cta">
+      <p>Sounds like you?</p>
+      <a class="btn btn--sun btn--lg" href="#start" data-cta="fit" data-where="fit">Get Quote
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq s-light" id="faq" data-nav="light" data-chapter="Questions" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="sechead">
+      <h2 id="faq-title">Straight answers.</h2>
+    </div>
+    <div class="qas">
+      <details class="qa" open><summary><h3>What does Millennial Labs do for growth?</h3><i aria-hidden="true"></i></summary><div class="ans"><p>Millennial Labs is a creative and growth company, founded in Chennai in 2019. For growth, we build and run the whole customer journey for brands that want to scale revenue: paid ads, SEO, AEO and GEO, websites and conversion, the experience after purchase, and retention, all tied together by tracking. We report on one number: the revenue that comes back.</p></div></details>
+      <details class="qa"><summary><h3>Do you only run ads?</h3><i aria-hidden="true"></i></summary><div class="ans"><p>No. Ads are one step of the journey. We also build and run what happens around them: how you show up in Google and AI answers, the website and checkout people land on, the offer and proof that help them decide, the unboxing and first week after they buy, and the WhatsApp and email flows that bring them back.</p><p>Packaging, brand identity and product films come from our own studio, so it's still one team.</p></div></details>
+      <details class="qa"><summary><h3>What's the difference between SEO, AEO and GEO?</h3><i aria-hidden="true"></i></summary><div class="ans"><p>SEO (search engine optimisation) helps your website rank in search results. AEO (answer engine optimisation) shapes your content so search features and AI assistants can lift it as the direct answer to a question. GEO (generative engine optimisation) works on your content and your presence across the web so tools like ChatGPT, Gemini and Perplexity mention and recommend your brand.</p><p>They overlap, so we run them together.</p></div></details>
+      <details class="qa"><summary><h3>Do you run ChatGPT ads?</h3><i aria-hidden="true"></i></summary><div class="ans"><p>Yes. ChatGPT ads launched in the US in early 2026 and opened to self-serve advertisers in India, Europe, the Middle East and North Africa on 31 August 2026. We plan, run and measure them alongside your Google, Meta and LinkedIn campaigns.</p></div></details>
+      <details class="qa"><summary><h3>Which ad platforms do you work on?</h3><i aria-hidden="true"></i></summary><div class="ans"><p>Google (Search, Performance Max, Shopping and YouTube), Meta (Facebook and Instagram), LinkedIn and ChatGPT. The mix comes out of your audit, not out of habit.</p></div></details>
+      <details class="qa"><summary><h3>Which markets do you work in?</h3><i aria-hidden="true"></i></summary><div class="ans"><p>We're based in Chennai and work with brands selling in India, the UAE and the US.</p></div></details>
+      <details class="qa"><summary><h3>What happens after I fill in the form?</h3><i aria-hidden="true"></i></summary><div class="ans"><p>A strategist reads it the same day and looks at your website, the ads you're running and where you show up in Google and AI answers. Within {{reply}} you get a written reply: what we'd fix first, and whether we're the right fit. If we are, the next step is a working session with the people who would run your account.</p></div></details>
+      <details class="qa"><summary><h3>What do I need to share?</h3><i aria-hidden="true"></i></summary><div class="ans"><p>Just the form. If we're a fit, we'll ask for view-only access to your ad accounts and analytics so we can see the real numbers. We never ask for passwords.</p></div></details>
+      <details class="qa"><summary><h3>How do you charge?</h3><i aria-hidden="true"></i></summary><div class="ans"><p>A monthly retainer based on scope. For paid media there's also a performance component, so part of our fee moves with your results. You get a quote once we've seen your accounts.</p></div></details>
+      <details class="qa"><summary><h3>How soon will we see results?</h3><i aria-hidden="true"></i></summary><div class="ans"><p>Paid campaigns usually show a clear signal within the first few weeks. SEO, AEO and GEO compound over months. Your plan spells out which number should move, and by when.</p></div></details>
+      <details class="qa"><summary><h3>How do you report?</h3><i aria-hidden="true"></i></summary><div class="ans"><p>A live dashboard, a short weekly note on the decisions we're making, and a monthly review. Every report opens with three things: what you spent, what came back, and what we're doing next.</p></div></details>
+      <details class="qa"><summary><h3>Do you build and maintain websites?</h3><i aria-hidden="true"></i></summary><div class="ans"><p>Yes. We build and maintain landing pages and Shopify or WooCommerce stores that are built to convert. Full brand identities, packaging and storytelling websites come from our studio, in the same team.</p></div></details>
+      <details class="qa"><summary><h3>Can you work with our in-house team?</h3><i aria-hidden="true"></i></summary><div class="ans"><p>Yes. Plenty of clients keep an in-house marketer or designer. We plug in, share the dashboard, and own the numbers we're responsible for.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= START: the quote form ================= -->
+<section class="cta s-dark" id="start" data-nav="dark" data-chapter="Your quote" aria-labelledby="cta-title">
+  <div class="cta__glow" aria-hidden="true"></div>
+  <div class="wrap sechead cta__head">
+    <h2 id="cta-title">Let's get your money <em>some friends.</em></h2>
+    <p class="lead">Six quick questions. If we're not the right fit, we'll say so.</p>
+  </div>
+  <div class="wrap cta__body">
+    <ol class="cta__next" aria-label="What happens next">
+      <li class="glass"><span class="mono">01</span><b>We read it.</b> Same day, a strategist, not a bot.</li>
+      <li class="glass"><span class="mono">02</span><b>We look first.</b> Your site, ads and search.</li>
+      <li class="glass"><span class="mono">03</span><b>You hear back</b> within {{reply}}.</li>
+    </ol>
+    <div class="cta__stage">
+      <div class="cta__form">
+{{leadform}}
+      </div>
+      <figure class="cta__kevin">
+        <img src="{{img:web/kevin-point.webp}}" alt="Kevin Adams, founder of Millennial Labs, pointing at the camera" width="374" height="1000" loading="lazy" decoding="async">
+        <figcaption class="mono">Yes, you. Six questions.</figcaption>
+      </figure>
+    </div>
+    <div class="contact">
+      <div><span class="mono">Email</span><a class="val" id="email" href="mailto:{{email}}" data-where="start">{{email}}</a><button class="copy" type="button" data-copy="email">Copy</button></div>
+      <div><span class="mono">Call</span><a class="val" href="tel:{{tel}}" data-where="start">{{phone}}</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<aside class="storybar glass" id="storybar" aria-label="Where you are on this page" inert>
+  <span class="storybar__n mono" data-sb-n>01/12</span>
+  <span class="storybar__t" data-sb-t>The leak</span>
+  <i class="storybar__prog" aria-hidden="true"><b></b></i>
+  <a class="btn btn--sun btn--sm" href="#start" data-cta="storybar" data-where="storybar">Get Quote</a>
+</aside>
+
+<footer class="foot s-dark" data-nav="dark">
+  <div class="wrap">
+    <div class="foot__brand">
+      <svg role="img" aria-label="Millennial Labs"><use href="#ml-lockup"/></svg>
+      <p>We build and run the whole journey, from the first ad to the second order, measured on revenue.</p>
+    </div>
+    <div class="foot__grid">
+      <div>
+        <h3>Visit</h3>
+        <address>Millennial Labs<br>7th Floor, Citi Towers, Sir Thyagaraya Road<br>T. Nagar, Chennai 600017, India</address>
+      </div>
+      <div>
+        <h3>Talk</h3>
+        <p class="foot__call"><a href="tel:{{tel}}" data-where="footer">{{phone}}</a><br><a href="mailto:{{email}}" data-where="footer">{{email}}</a></p>
+      </div>
+      <div>
+        <h3>Elsewhere</h3>
+        <ul>
+          <li><a href="https://millenniallabs.in" target="_blank" rel="noopener">Millennial Labs</a></li>
+          <li><a href="https://www.linkedin.com/company/millenniallabs" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/millenniallabs.in/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__base">
+      <span>© 2026 Millennial Labs. Updated {{updated}}.</span>
+      <span>No money was harmed in the making of this website. Only pixels.</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,24 @@
+{
+  "_readme": "The only place headline numbers live. Every figure on the page, in llms.txt and in structured data comes from here. Each needs a definition, a source and a date, and must match the numbers on millenniallabs.in.",
+  "as_of": "September 2026",
+  "figures": [
+    {"key": "revenue", "value": "₹45 Cr+", "tag": "YLD", "arrow": "▲", "label": "revenue generated for clients",
+     "definition": "Tracked revenue from campaigns run by Millennial Labs for its clients since 2019.",
+     "source": "millenniallabs.in/performancemarketing", "status": "needs sign-off"},
+    {"key": "spend", "value": "₹6 Cr+", "tag": "SPEND", "arrow": "•", "label": "ad spend managed",
+     "definition": "Total client ad spend managed by Millennial Labs since 2019.",
+     "source": "millenniallabs.in/performancemarketing (the VSL says ₹7.5 Cr; agree one figure)", "status": "needs sign-off"},
+    {"key": "brands", "value": "120+", "tag": "BRANDS", "arrow": "▲", "label": "businesses scaled",
+     "definition": "Businesses Millennial Labs has run growth work for since 2019.",
+     "source": "millenniallabs.in/performancemarketing (the home page says 183+ clients; agree one figure)", "status": "needs sign-off"},
+    {"key": "since", "value": "2019", "tag": "SINCE", "arrow": "•", "label": "Chennai, India",
+     "definition": "Millennial Labs founded at the end of 2019.", "source": "Company records", "status": "confirmed"},
+    {"key": "best", "value": "10.67x", "tag": "BEST", "arrow": "▲", "label": "average ROAS, premium rugs",
+     "definition": "Average return on ad spend for one client (receipt No. 003).", "source": "Case study doc", "status": "confirmed"},
+    {"key": "edtech", "value": "₹1.13 Cr", "tag": "EDTECH", "arrow": "▲", "label": "from zero in 13 months",
+     "definition": "Revenue for one client over 13 months (receipt No. 001).", "source": "Case study doc", "status": "confirmed"}
+  ],
+  "removed": [
+    {"value": "6x+ average ROAS", "why": "No written definition, and blanket ROAS averages are what Google's misrepresentation policy flags. Case-level ROAS stays on the receipts."}
+  ]
+}

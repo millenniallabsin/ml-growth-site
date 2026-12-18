@@ -1,0 +1,44 @@
+# Millennial Labs: performance marketing and full-funnel growth
+
+> Millennial Labs is a creative and growth company founded in Chennai, India in 2019. Ads are one step of a customer's journey, so Millennial Labs builds and runs the whole journey, from the first time someone sees a brand to the day they order again, for brands selling in India, the UAE and the US. It reports on one number: revenue.
+
+## What Millennial Labs does for growth, stage by stage
+1. See: paid ads on Google (Search, Performance Max, Shopping, YouTube), Meta (Facebook, Instagram), LinkedIn and ChatGPT, with ad creative and UGC made in-house and tested. Judged on cost per customer, not cost per click.
+2. Search: technical SEO, content that answers buying questions, Google Business Profile and reviews, local and international SEO.
+3. Ask: AEO and GEO, so ChatGPT, Gemini, Perplexity and Google AI Overviews mention, cite and recommend the brand.
+4. Land: landing pages, Shopify and WooCommerce stores, speed and Core Web Vitals, brand websites.
+5. Decide: offers and bundles, reviews and proof on the page, product visuals and films, WhatsApp answers.
+6. Buy: checkout and lead-form fixes, conversion testing, call and WhatsApp tracking.
+7. Experience: packaging and unboxing design, onboarding emails and WhatsApp flows, how-to content.
+8. Return: WhatsApp and email retention, loyalty and referral offers, reviews and UGC that feed the next ad, social media management.
+- Under all eight: pixel and server-side tracking, attribution, a live revenue dashboard and weekly decision notes.
+
+## Brands Millennial Labs has worked with
+Canon, Tata, Al Jadeed Exchange, Essential Traditions by Kayal, GameNation, LevelUp Learning, Purple Chameleon, StarDa.
+
+## How an engagement starts
+1. A six-question quote form on the website.
+2. The team reviews the brand's website, live ads, search presence and AI visibility.
+3. A written reply within one working day: what to fix first, and whether Millennial Labs is the right fit.
+4. If it is a fit: a one-page plan, then tracking, campaigns and landing pages, with weekly decisions and monthly reviews.
+
+## Results (Millennial Labs performance work since 2019, as of September 2026)
+- ₹45 Cr+ revenue generated for clients, ₹6 Cr+ ad spend managed, 120+ businesses scaled.
+- EdTech platform, Tier 2 & 3 India: Return on ad spend 9x. Problem: Polished ads that small-town learners didn't relate to, and a landing page that didn't convert. Move: Rebuilt the brand and landing page, then went local: Tamil-language creatives and city-level targeting. (Revenue: ₹0 → ₹1.13 Cr; Timeframe: 13 months; Signups: 9,830; Cost per signup: ₹125.57)
+- D2C cookware & home décor: Return on ad spend 7.66x. Problem: WooCommerce tracking broke every attempt to scale. Move: Two years of brand-first social, a move to Shopify, then ads plus WhatsApp and email retention. (Average order: ₹2,202; Cost per order: ₹200; Community built: 150K+ followers)
+- Premium carpets & rugs: Average roas 10.67x. Problem: Stuck at 5 ROAS. More spend meant worse returns. Move: Rebuilt the account around collections and buyer intent, cut low-intent audiences, sold craft instead of discounts. (ROAS before: 5.0; Best campaigns: 10–13)
+- Creative-education platform: Return on ad spend 5x. Problem: Every time spend went up, so did the cost per signup. Move: Messaging per course category, retention for past attendees, lookalikes built from the best signups. (Signups a day: 30 → 370; Monthly revenue: ₹5L → ₹30L; Cost per signup: ₹180; Click-through rate: 1.90%)
+- D2C natural hair care: First-month return 5x. Problem: A premium range, a broken funnel, and not a single sale. Move: Shopify migration and redesign, Meta ads, prepaid-only checkout to cut returns, upsells at checkout. (Month-one sales: ₹0 → ₹10L; Ad spend: ₹2L; Monthly revenue now: ₹15L)
+- B2B video production company: New revenue ₹20L+. Problem: Facebook leads that never had the budget. Move: Moved to Google Ads, email and LinkedIn, then fixed the portfolio and the sales pitch. (Qualified leads: 36; Budget per lead: ₹5L+; Deals closed in a month: 2)
+- Wellness brand, clinic to online: Return on ad spend 5x. Problem: An expensive website and app from a previous agency. No returns. Move: One simple landing page, two core services, precise targeting and server-side tracking. (Services promoted: 2; Timeframe: 2 weeks)
+- Ayurvedic health brand: Return 10x. Problem: Meta ads bringing in junk leads. Move: A longer form with high-intent questions, UGC ads, and reviews front and centre. (Ad spend: ₹10,000; Revenue: ₹1,00,000; Timeframe: 1 month)
+- D2C home décor: Return on ad spend 3.0x. Problem: Only ₹799 bathmats, pushed to a narrow audience. Move: Led with ₹1,499–₹2,499 products, opened up targeting, and built UGC and AI creatives per buyer type. (ROAS before: 1.96; Efficiency lift: +53%)
+
+## Contact
+- Get a quote: https://yield-by-millennial-labs.vercel.app/#start
+- Email: kevin@millenniallabs.in
+- Phone: +91 87549 08217
+- Office: 7th Floor, Citi Towers, Sir Thyagaraya Road, T. Nagar, Chennai 600017, India
+- Main website: https://millenniallabs.in
+
+Updated 2026-11-17.

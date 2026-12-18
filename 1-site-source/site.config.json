@@ -1,0 +1,21 @@
+{
+  "_readme": "One place for everything that must match across the site. Change a value here and run python3 build.py.",
+  "contact": {
+    "email": "kevin@millenniallabs.in",
+    "phoneDisplay": "+91 87549 08217",
+    "phoneTel": "+918754908217",
+    "whatsapp": "918754908217"
+  },
+  "replyWithin": "one working day",
+  "tracking": {
+    "_readme": "Leave an ID empty and that tag is not loaded at all. Use GTM for everything if you can; then leave ga4Id and metaPixelId empty and set those tags up inside GTM instead.",
+    "gtmId": "",
+    "ga4Id": "",
+    "metaPixelId": "",
+    "leadValue": {
+      "_readme": "Value sent with generate_lead, per budget band. null = no value is sent. Agree these with whoever runs Google Ads, then use the same value everywhere (one Primary conversion per lead).",
+      "currency": "INR",
+      "none": null, "b1": null, "b2": null, "b3": null, "b4": null, "b5": null
+    }
+  }
+}

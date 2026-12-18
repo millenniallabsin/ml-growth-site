@@ -1,0 +1,61 @@
+{
+ "_note": "Client logos for the ticker under the hero, in display order. Add a white or light logo on a transparent background to assets/web/, add a line here, and rebuild. \"display\" is the on-screen height in pixels, so wide and tall logos look the same size.",
+ "clients": [
+  {
+   "name": "Canon",
+   "file": "web/logo-canon.webp",
+   "width": 531,
+   "height": 112,
+   "display": 33.1
+  },
+  {
+   "name": "Tata",
+   "file": "web/logo-tata.webp",
+   "width": 411,
+   "height": 112,
+   "display": 37.6
+  },
+  {
+   "name": "Al Jadeed Exchange",
+   "file": "web/logo-al-jadeed-exchange.webp",
+   "width": 847,
+   "height": 112,
+   "display": 30
+  },
+  {
+   "name": "Essential Traditions by Kayal",
+   "file": "web/logo-essential-traditions.webp",
+   "width": 331,
+   "height": 112,
+   "display": 41.9
+  },
+  {
+   "name": "GameNation",
+   "file": "web/logo-gamenation.webp",
+   "width": 424,
+   "height": 112,
+   "display": 37.1
+  },
+  {
+   "name": "LevelUp Learning",
+   "file": "web/logo-levelup.webp",
+   "width": 234,
+   "height": 112,
+   "display": 49.9
+  },
+  {
+   "name": "Purple Chameleon",
+   "file": "web/logo-purple-chameleon.webp",
+   "width": 147,
+   "height": 112,
+   "display": 58
+  },
+  {
+   "name": "StarDa",
+   "file": "web/logo-starda.webp",
+   "width": 197,
+   "height": 112,
+   "display": 54.4
+  }
+ ]
+}

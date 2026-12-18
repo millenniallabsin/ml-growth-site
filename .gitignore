@@ -1,0 +1,7 @@
+# build output (rebuilt by 1-site-source/build.py, then copied to 2-ready-to-deploy)
+1-site-source/dist/
+__pycache__/
+.DS_Store
+node_modules/
+# Vercel CLI link folder (the Git integration doesn't need it)
+.vercel/
