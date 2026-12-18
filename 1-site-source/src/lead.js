@@ -84,7 +84,7 @@
     return '';
   }
   function firstEmpty() {
-    for (var i = 0; i < S.fields.length; i++) { var f = S.fields[i]; if (f.type === 'band' || f.type === 'multi' || f.type === 'textarea') continue;
+    for (var i = 0; i < S.fields.length; i++) { var f = S.fields[i]; if (f.type === 'band' || f.type === 'multi' || f.type === 'textarea' || f.required === false) continue;
       var el = form.elements[f.name]; if (el && !el.value.trim()) return el; }
     return null;
   }

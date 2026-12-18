@@ -122,7 +122,7 @@ html.lg-refract .glass--refract{-webkit-backdrop-filter:blur(18px) saturate(180%
 .hero__stage{position:relative;z-index:22;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:clamp(26px,5vh,56px)}
 .hero__eyebrow{display:inline-flex;align-items:center;gap:10px;color:rgba(255,255,255,.62);margin-bottom:clamp(16px,2.6vh,28px)}
 .hero__eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--sun);box-shadow:0 0 10px 2px rgba(255,212,59,.55)}
-.hero__title{font-size:clamp(2.8rem,min(8.8vw,14.5vh),10rem);font-variation-settings:"wdth" 112;line-height:.88;letter-spacing:-.045em;text-shadow:0 6px 50px rgba(0,0,0,.55)}
+.hero__title{font-size:clamp(2.6rem,min(6.6vw,11vh),7.6rem);font-variation-settings:"wdth" 112;line-height:.88;letter-spacing:-.045em;text-shadow:0 6px 50px rgba(0,0,0,.55)}
 .hero__title span{display:block}
 .hero__title .l3 em{display:inline-block;color:var(--sun);font-size:1.08em;letter-spacing:-.02em;line-height:.92}
 .hero__lead{margin-top:clamp(18px,3vh,30px);max-width:56ch;font-size:clamp(1rem,1.2vw,1.16rem);line-height:1.55;color:rgba(255,255,255,.7);text-wrap:balance;text-shadow:0 2px 20px rgba(0,0,0,.7)}
@@ -137,7 +137,7 @@ html.lg-refract .glass--refract{-webkit-backdrop-filter:blur(18px) saturate(180%
 
 /* stock-ticker tape */
 .ticker{position:relative;margin-top:auto;border-block:1px solid var(--line-d);overflow:hidden;white-space:nowrap;background:#000;z-index:21}
-.ticker__track{display:inline-flex;animation:tick 48s linear infinite}
+.ticker__track{display:inline-flex;animation:tick 90s linear infinite}
 .ticker__item{display:inline-flex;align-items:baseline;gap:10px;padding:15px 34px;border-right:1px solid var(--line-d);font:500 .8rem var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ash)}
 .ticker__item em{font-style:normal;color:var(--sun);font-weight:600}
 .ticker__item i{font-style:normal;color:var(--gain-d)}
@@ -148,8 +148,9 @@ html.lg-refract .glass--refract{-webkit-backdrop-filter:blur(18px) saturate(180%
 .trust{position:relative;z-index:22;padding-block:38px 48px;text-align:center;overflow:hidden;--k:1.08}   /* above the money layer, so notes pass behind the logos */
 .trust__label{color:var(--ash);margin-bottom:24px}
 .trust__marq{display:flex;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
-.trust__row{--gap:clamp(44px,5.6vw,88px);list-style:none;margin:0;padding:0 var(--gap) 0 0;display:flex;flex:none;align-items:center;gap:var(--gap);height:72px;animation:marq 42s linear infinite}
+.trust__row{--gap:clamp(44px,5.6vw,88px);list-style:none;margin:0;padding:0 var(--gap) 0 0;display:flex;flex:none;align-items:center;gap:var(--gap);height:72px;animation:marq 60s linear infinite}
 .trust__row li{display:flex;align-items:center}
+.trust__txt{font:700 1.15rem var(--f-head);letter-spacing:.02em;color:#fff;opacity:.74;white-space:nowrap}
 .trust__row img{display:block;height:calc(var(--h) * var(--k));width:auto;max-width:none;opacity:.74;transition:opacity .35s,transform .35s var(--ease)}
 .trust__row li:hover img{opacity:1;transform:scale(1.06)}
 .trust__marq:hover .trust__row{animation-play-state:paused}
@@ -212,6 +213,10 @@ html.js:not(.rm) .burn__lines li:first-child{opacity:1}
 .stage__art{position:absolute;inset:0;pointer-events:none}
 .stage__art > *{position:absolute;box-shadow:0 30px 70px -20px rgba(0,0,0,.9)}
 .stage__art img{width:clamp(150px,16vw,250px);height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:16px}
+/* placeholder until the client creative arrives */
+.stage__ph{width:clamp(150px,16vw,250px);aspect-ratio:4/5;border-radius:16px;border:1.5px dashed rgba(255,212,59,.55);background:rgba(255,255,255,.04);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center}
+.stage__ph b{font:600 .95rem/1.25 var(--f-body);color:#fff}
+.stage__ph span{font:500 .6rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sun)}
 .stage__art > :first-child{left:0;top:-22%;transform:rotate(-6deg)}
 .stage__art > :nth-child(2){right:0;top:8%;transform:rotate(5deg)}
 .stage__mock{border-radius:16px;background:#fff;color:#141312;font-size:.92rem;line-height:1.35;padding:14px 18px}
@@ -342,6 +347,10 @@ html:not(.js) .stage__art,html.rm .stage__art,html:not(.js) .warp,html.rm .warp,
 .rail__hint{color:var(--ash)}
 .rail{margin-top:clamp(40px,5vw,64px);display:flex;gap:26px;overflow-x:auto;padding:30px calc(50% - min(195px,41vw)) 50px;scroll-snap-type:x mandatory;cursor:grab;scrollbar-width:none;overscroll-behavior-x:contain;perspective:1400px}
 .rail::-webkit-scrollbar{display:none}
+.rail__nav{display:flex;justify-content:center;gap:12px;margin-top:-18px}
+.rail__btn{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .25s,border-color .25s}
+.rail__btn:hover{background:var(--sun);border-color:var(--sun);color:#000}
+.rail__btn svg{width:18px;height:18px}
 .rail.drag{cursor:grabbing;scroll-snap-type:none}
 .receipt{flex:0 0 min(390px,82vw);scroll-snap-align:center;position:relative;background:#F7F7F5;color:#141312;padding:28px 26px 40px;font-family:var(--f-mono);font-size:.84rem;line-height:1.55;
   --z:12px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--z) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--z) 100%;
@@ -453,6 +462,12 @@ html.js:not(.rm) .steps-wrap .rule{transform:scaleX(0)}
 .mate figcaption b{font-weight:650;font-size:.9rem}
 .mate figcaption span{font:500 .66rem var(--f-mono);letter-spacing:.05em;text-transform:uppercase}
 .mate:hover figcaption,.mate:focus-within figcaption{opacity:1;transform:translate(-50%,0)}
+/* v6: names and roles always on show, not only on hover */
+.mate figcaption{opacity:1;transform:translate(-50%,0);bottom:16px;background:rgba(10,10,10,.78);color:#fff;border:1px solid rgba(255,255,255,.14);padding:6px 10px;white-space:normal;width:max-content;max-width:150px;line-height:1.2}
+.mate figcaption b{font-size:.8rem}
+.mate figcaption span{font-size:.56rem;color:var(--ash)}
+.mate--kevin figcaption,.mate:hover figcaption{background:var(--sun);color:#000;border-color:var(--sun)}
+.mate--kevin figcaption span,.mate:hover figcaption span{color:#000}
 .people__foot{display:flex;justify-content:center;gap:28px;color:var(--ash);padding:18px var(--gutter) 28px;border-top:1px solid var(--line-d);position:relative;z-index:31;background:var(--ink)}
 
 /* ---------- fit: a centred manifesto ---------- */
@@ -601,7 +616,8 @@ html.js:not(.rm) .steps-wrap .rule{transform:scaleX(0)}
   .gpt__user{max-width:88%}
   .cta__next{grid-template-columns:1fr}
   .foot__grid{grid-template-columns:1fr 1fr}
-  .stage__art img{width:clamp(110px,20vw,170px)}
+  .stage__art img,.stage__ph{width:clamp(110px,20vw,170px)}
+  .stage__ph{padding:10px;gap:5px}.stage__ph b{font-size:.72rem}.stage__ph span{font-size:.5rem}
   .stage__art > :first-child{top:-44%}
   .stage__art > :nth-child(2){top:auto;bottom:-46%}
   .stage__mock--a{top:auto!important;bottom:-38%!important}
@@ -611,7 +627,7 @@ html.js:not(.rm) .steps-wrap .rule{transform:scaleX(0)}
   body{font-size:1rem}
   .hero{padding-top:84px}
   .hero__stage{justify-content:flex-end}
-  .hero__title{font-size:clamp(2.6rem,12.4vw,3.8rem)}
+  .hero__title{font-size:clamp(2.3rem,10.2vw,3.4rem)}
   .hero__next{display:none}
   .hero__ctas{flex-direction:column;width:100%;max-width:340px}
   .hero__ctas .btn{width:100%}
@@ -640,7 +656,7 @@ html.js:not(.rm) .steps-wrap .rule{transform:scaleX(0)}
   .lineup-wrap::-webkit-scrollbar{display:none}
   .mate img{height:230px}
   .mate:nth-child(odd) img{height:215px}
-  .mate figcaption{display:none}
+  .mate figcaption{max-width:120px}
   .note figcaption{flex-direction:column;text-align:center}
   .lf__grid{grid-template-columns:1fr}
   .lf__cur{position:static;margin:0 0 10px;width:max-content}
@@ -651,7 +667,7 @@ html.js:not(.rm) .steps-wrap .rule{transform:scaleX(0)}
   .stage h3{font-size:clamp(2.4rem,11vw,3.4rem)}
   .stage__what{font-size:1rem}
   .chips li{font-size:.8rem;padding:6px 11px}
-  .stage__art img{width:26vw}
+  .stage__art img,.stage__ph{width:26vw}
   .stage__mock{font-size:.8rem;padding:10px 12px}
   .stage__mock--search{width:62vw}
   .stage__art > :first-child{top:-40%;left:2%}

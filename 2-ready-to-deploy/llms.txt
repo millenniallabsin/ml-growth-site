@@ -14,7 +14,7 @@
 - Under all eight: pixel and server-side tracking, attribution, a live revenue dashboard and weekly decision notes.
 
 ## Brands Millennial Labs has worked with
-Canon, Tata, Al Jadeed Exchange, Essential Traditions by Kayal, GameNation, LevelUp Learning, Purple Chameleon, StarDa.
+Canon, Tata, Al Jadeed Exchange, GameNation, LevelUp Learning, Purple Chameleon, Godrej, Paudha, Jewel Carpet, Wekynd, Beezie, Pluto.
 
 ## How an engagement starts
 1. A six-question quote form on the website.
@@ -31,7 +31,6 @@ Canon, Tata, Al Jadeed Exchange, Essential Traditions by Kayal, GameNation, Leve
 - D2C natural hair care: First-month return 5x. Problem: A premium range, a broken funnel, and not a single sale. Move: Shopify migration and redesign, Meta ads, prepaid-only checkout to cut returns, upsells at checkout. (Month-one sales: ₹0 → ₹10L; Ad spend: ₹2L; Monthly revenue now: ₹15L)
 - B2B video production company: New revenue ₹20L+. Problem: Facebook leads that never had the budget. Move: Moved to Google Ads, email and LinkedIn, then fixed the portfolio and the sales pitch. (Qualified leads: 36; Budget per lead: ₹5L+; Deals closed in a month: 2)
 - Wellness brand, clinic to online: Return on ad spend 5x. Problem: An expensive website and app from a previous agency. No returns. Move: One simple landing page, two core services, precise targeting and server-side tracking. (Services promoted: 2; Timeframe: 2 weeks)
-- Ayurvedic health brand: Return 10x. Problem: Meta ads bringing in junk leads. Move: A longer form with high-intent questions, UGC ads, and reviews front and centre. (Ad spend: ₹10,000; Revenue: ₹1,00,000; Timeframe: 1 month)
 - D2C home décor: Return on ad spend 3.0x. Problem: Only ₹799 bathmats, pushed to a narrow audience. Move: Led with ₹1,499–₹2,499 products, opened up targeting, and built UGC and AI creatives per buyer type. (ROAS before: 1.96; Efficiency lift: +53%)
 
 ## Contact

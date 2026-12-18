@@ -29,9 +29,9 @@
 
   /* ---------------- currency (illustrative dashboard only) ---------------- */
   const CUR = {
-    INR:{sym:'₹', loc:'en-IN', spent:1000000, back:6140000},
-    AED:{sym:'AED ', loc:'en-US', spent:50000, back:307000},
-    USD:{sym:'$', loc:'en-US', spent:15000, back:92100}
+    INR:{sym:'₹', loc:'en-IN', spent:3000000, back:16500000},   // v6: ₹30L in, ₹1.65 Cr back (5.5x)
+    AED:{sym:'AED ', loc:'en-US', spent:150000, back:825000},
+    USD:{sym:'$', loc:'en-US', spent:45000, back:247500}
   };
   let cur = 'USD';
   try {
@@ -180,7 +180,18 @@
       addEventListener('resize', coverflow); coverflow();
     }
   }
-  const centreReceipt = r => rail.scrollTo({left: r.offsetLeft - rail.offsetLeft - (rail.clientWidth - r.offsetWidth)/2, behavior:'smooth'});
+  const centreReceipt = (r, smooth=true) => {   // v6: measure on screen, so the asked-for receipt is the one that ends up centred
+    const rr = rail.getBoundingClientRect(), b = r.getBoundingClientRect();
+    rail.scrollTo({left: rail.scrollLeft + (b.left + b.width/2) - (rr.left + rr.width/2), behavior: smooth && !REDUCED ? 'smooth' : 'auto'});
+  };
+  const railStep = dir => {
+    if (!rail) return;
+    const rr = rail.getBoundingClientRect(), cx = rr.left + rr.width/2, list = $$('.receipt', rail);
+    let k = 0, best = 1e9;
+    list.forEach((r, i) => { const b = r.getBoundingClientRect(), d = Math.abs(b.left + b.width/2 - cx); if (d < best){ best = d; k = i; } });
+    centreReceipt(list[clamp(k + dir, 0, list.length - 1)]);
+  };
+  $$('[data-rail]').forEach(b => b.addEventListener('click', () => railStep(+b.dataset.rail)));
 
   /* ---------------- problem wall ---------------- */
   const chips = $$('.pchip');
@@ -209,7 +220,7 @@
 
   /* ---------------- creative cylinder ---------------- */
   const cyl = $('#cyl'), cylRotEl = cyl && $('.cyl__rot', cyl), cylCards = cyl ? $$('.cyl__card', cyl) : [];
-  const CYL = { rot:0, vel:.045, scroll:0, R:600, drag:false, lastX:0, inView:false, last:null, warp:0 };
+  const CYL = { rot:0, vel:.045, scroll:0, R:600, drag:false, lastX:0, inView:false, last:null, warp:0, hover:false, holdUntil:0 };
   function layoutCyl(){
     if (!cyl) return;
     const cw = cylCards[0].offsetWidth || 240, N = cylCards.length;
@@ -221,7 +232,7 @@
     if (!cyl) return;
     if (!force){ const b = cyl.getBoundingClientRect(); CYL.inView = b.bottom > -100 && b.top < innerHeight + 100; }
     if (!CYL.inView) return;
-    if (!CYL.drag){ CYL.rot += CYL.vel; CYL.vel += (.045 - CYL.vel) * .03; }
+    if (!CYL.drag){ const hold = CYL.hover || performance.now() < CYL.holdUntil; CYL.rot += CYL.vel; CYL.vel += ((hold ? 0 : .045) - CYL.vel) * (hold ? .08 : .03); }   // v6: stays still while someone looks
     CYL.warp += (clamp((YS.velocity || 0) * .45, -12, 12) - CYL.warp) * .12;     // the ring tilts with scroll speed
     const r = CYL.rot + CYL.scroll, key = r + CYL.warp*7;
     if (CYL.last !== null && Math.abs(key - CYL.last) < .02) return;
@@ -237,7 +248,9 @@
     layoutCyl(); addEventListener('resize', layoutCyl);
     cyl.addEventListener('pointerdown', e => { CYL.drag = true; CYL.lastX = e.clientX; CYL.vel = 0; cyl.classList.add('drag'); cyl.setPointerCapture && cyl.setPointerCapture(e.pointerId); });
     cyl.addEventListener('pointermove', e => { if (!CYL.drag) return; const dx = e.clientX - CYL.lastX; CYL.lastX = e.clientX; CYL.rot += dx*.18; CYL.vel = dx*.18; });
-    const end = () => { if (!CYL.drag) return; CYL.drag = false; cyl.classList.remove('drag'); CYL.vel = Math.max(-4, Math.min(4, CYL.vel)); };
+    const end = () => { if (!CYL.drag) return; CYL.drag = false; cyl.classList.remove('drag'); CYL.vel = Math.max(-4, Math.min(4, CYL.vel)); CYL.holdUntil = performance.now() + 5000; };
+    cyl.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') CYL.hover = true; });
+    cyl.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') CYL.hover = false; });
     cyl.addEventListener('pointerup', end); cyl.addEventListener('pointercancel', end); cyl.addEventListener('lostpointercapture', end);
     (function loop(){ renderCyl(); requestAnimationFrame(loop); })();
   }
@@ -257,7 +270,9 @@
     chapters.forEach((s, i) => { if (s.getBoundingClientRect().top <= mid) idx = i; });
     const heroGone = hero ? hero.getBoundingClientRect().bottom < innerHeight*.35 : true;
     const formNear = start ? start.getBoundingClientRect().top < innerHeight*.7 : false;
-    const show = heroGone && !formNear && idx >= 0;
+    const rl = MOBILE && rail ? rail.getBoundingClientRect() : null;   // v6: on phones, get out of the way of the receipts
+    const overRail = !!rl && rl.top < innerHeight - 40 && rl.bottom > innerHeight - 110;
+    const show = heroGone && !formNear && !overRail && idx >= 0;
     if (show !== barOn){ barOn = show; bar.classList.toggle('on', show); bar.inert = !show; }
     if (idx >= 0 && idx !== curCh){
       curCh = idx;
@@ -289,10 +304,12 @@
   }
   gsap.ticker.add(() => { if (!lenis) YS.velocity *= .9; });
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-    const id = a.getAttribute('href'); if (id.length < 2) return;
-    const t = document.querySelector(id); if (!t) return;
+    const id = a.getAttribute('href'); if (id.length < 2 || e.defaultPrevented) return;   // v6: receipt links handle themselves (this used to cancel them)
+    let t = document.querySelector(id); if (!t) return;
     e.preventDefault();
-    if (lenis) lenis.scrollTo(t, {offset: 0, duration: 1.6}); else t.scrollIntoView({behavior:'smooth'});
+    let off = 0;
+    if (id === '#start' && MOBILE){ const f = $('#lead-form'); if (f){ t = f; off = -96; } }   // v6: on phones, land on the first field
+    if (lenis) lenis.scrollTo(t, {offset: off, duration: 1.6}); else scrollTo({top: t.getBoundingClientRect().top + scrollY + off, behavior:'smooth'});
   }));
   const vh = () => innerHeight;
 
@@ -310,10 +327,10 @@
   /* the leak: each line tears in, then tears away */
   const lines = $$('.burn__lines li'), thesis = $('.burn__thesis');
   const burnEls = [...lines, thesis].filter(Boolean);
-  const SL = MOBILE ? 5 : 7, AMP = MOBILE ? 70 : 150;
+  const SL = MOBILE ? 4 : 5, AMP = MOBILE ? 40 : 80;   // v6: calmer tears
   const burnSl = burnEls.map(el => sliceify(el, SL));
   const burnTl = gsap.timeline({ defaults:{ease:'none'}, scrollTrigger:{
-    trigger:'#problem', start:'top top', end:() => '+=' + vh()*(MOBILE?2:2.4), pin:true, scrub:.6,
+    trigger:'#problem', start:'top top', end:() => '+=' + vh()*(MOBILE?1.3:1.5), pin:true, scrub:.6,   // v6: was 2 / 2.4 screens
     onUpdate:s => { YS.burn = s.progress; } }});
   const tearIn = (k, t) => { const s = burnSl[k]; burnTl.set(burnEls[k], {opacity:1}, t).fromTo(s, {x:i => offs(s.length, AMP)[i], opacity:0}, {x:0, opacity:1, duration:.5, stagger:.03, ease:'power3.out'}, t); };
   const tearOut = (k, t) => { const s = burnSl[k]; burnTl.to(s, {x:i => offs(s.length, AMP*1.3)[i], opacity:0, duration:.42, stagger:.025, ease:'power2.in'}, t).set(burnEls[k], {opacity:0}, t + .6); };
@@ -325,7 +342,7 @@
   if (pc) pc.innerHTML = pc.textContent.split(/(\s+)/).map(w => /^\s+$/.test(w) || !w ? w : `<span class="w">${w}</span>`).join('');
   const pw = $$('.pivot__c .w');
   const pivTl = gsap.timeline({ defaults:{ease:'none'}, scrollTrigger:{
-    trigger:'#pivot', start:'top top', end:() => '+=' + vh()*(MOBILE?2:2.4), pin:true, scrub:.6,
+    trigger:'#pivot', start:'top top', end:() => '+=' + vh()*(MOBILE?1.2:1.4), pin:true, scrub:.6,   // v6: was 2 / 2.4 screens
     onUpdate:s => YS.pivot = s.progress }});
   pivTl.fromTo('.pivot__a', {opacity:0, y:30}, {opacity:1, y:0, duration:1, ease:'power2.out'}, .2)
     .fromTo('.pivot__b', {opacity:0, y:60, scale:.94}, {opacity:1, y:0, scale:1, duration:1.2, ease:'power2.out'}, 1.8)
@@ -411,19 +428,19 @@
   const total = tiles.length; if (countEl) countEl.textContent = total;
   const shuffled = tiles.slice().sort(() => Math.random() - .5);
   const clTl = gsap.timeline({ defaults:{ease:'none'}, scrollTrigger:{
-    trigger:'#clarity', start:'top top', end:() => '+=' + vh()*(MOBILE?1.6:1.9), pin:true, scrub:.6,
+    trigger:'#clarity', start:'top top', end:() => '+=' + vh()*(MOBILE?1.1:1.2), pin:true, scrub:.6,   // v6: was 1.6 / 1.9 screens
     onUpdate:s => {
       const gone = shuffled.filter(t => +gsap.getProperty(t,'opacity') < .5).length;
-      if (s.progress > .74){ countEl.textContent = '3'; countLbl.textContent = 'numbers that matter'; }
+      if (s.progress > .55){ countEl.textContent = '3'; countLbl.textContent = 'numbers that matter'; }
       else { countEl.textContent = total - gone; countLbl.textContent = 'metrics on your screen'; }
     }}});
   gsap.set('.final3 .big', {opacity:0, y:40, scale:.97});
   shuffled.forEach((t, i) => {
-    clTl.to(t, {y: 120 + Math.random()*160, x:(Math.random()-.5)*60, rotation:(Math.random()-.5)*26, opacity:0, duration:1.1, ease:'power2.in'}, .3 + i*(5/total));
+    clTl.to(t, {y: 120 + Math.random()*160, x:(Math.random()-.5)*60, rotation:(Math.random()-.5)*26, opacity:0, duration:.8, ease:'power2.in'}, .2 + i*(2.4/total));
   });
   clTl.to('.final3 .big', {opacity:1, y:0, scale:1, duration:1, stagger:.35, ease:'power3.out',
-      onStart:() => $$('.final3 .num').forEach(n => { n._scr = 0; scramble(n); })}, 5.6)
-      .to({}, {duration:1.4}, 7.4);
+      onStart:() => $$('.final3 .num').forEach(n => { n._scr = 0; scramble(n); })}, 3)
+      .to({}, {duration:1.2}, 4.6);
 
   /* chat plays when reached */
   ScrollTrigger.create({ trigger:'.gpt', start:'top 70%', once:true, onEnter:() => playChat(0) });
@@ -480,9 +497,10 @@
   $$('.receipt .total b').forEach(b => { if (/\d/.test(b.textContent)) ScrollTrigger.create({ trigger:'#rail', start:'top 80%', once:true, onEnter:() => setTimeout(() => scramble(b), 250) }); });
 
   /* the closing scene: money comes back, with friends, behind the glass */
-  ScrollTrigger.create({ trigger:'#start', start:'top bottom', end:'bottom top', onToggle:s => { YS.glCta = s.isActive; } });
-  ScrollTrigger.create({ trigger:'#start', start:'top 85%', end:'top 5%', scrub:.8, onUpdate:s => YS.cta = s.progress });
-  ScrollTrigger.create({ trigger:'#start', start:'bottom bottom', end:'bottom top', scrub:true, onUpdate:s => YS.ctaOut = s.progress });
+  // v6: the money waits until the FAQ is gone, greets the headline, then leaves before the form fields so nothing floats over them
+  ScrollTrigger.create({ trigger:'#start', start:'top 55%', end:'bottom top', onToggle:s => { YS.glCta = s.isActive; } });
+  ScrollTrigger.create({ trigger:'#start', start:'top 55%', end:'top 5%', scrub:.8, onUpdate:s => YS.cta = s.progress });
+  ScrollTrigger.create({ trigger:'.cta__body', start:'top 75%', end:'top 15%', scrub:true, onUpdate:s => YS.ctaOut = s.progress });
 
   /* primary buttons lean toward the cursor */
   if (FINE){

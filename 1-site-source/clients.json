@@ -23,13 +23,6 @@
    "display": 30
   },
   {
-   "name": "Essential Traditions by Kayal",
-   "file": "web/logo-essential-traditions.webp",
-   "width": 331,
-   "height": 112,
-   "display": 41.9
-  },
-  {
    "name": "GameNation",
    "file": "web/logo-gamenation.webp",
    "width": 424,
@@ -51,11 +44,28 @@
    "display": 58
   },
   {
-   "name": "StarDa",
-   "file": "web/logo-starda.webp",
-   "width": 197,
-   "height": 112,
-   "display": 54.4
+   "name": "Godrej",
+   "placeholder": "logo to come: white on transparent, 112 px tall"
+  },
+  {
+   "name": "Paudha",
+   "placeholder": "logo to come: white on transparent, 112 px tall"
+  },
+  {
+   "name": "Jewel Carpet",
+   "placeholder": "logo to come: white on transparent, 112 px tall"
+  },
+  {
+   "name": "Wekynd",
+   "placeholder": "logo to come: white on transparent, 112 px tall"
+  },
+  {
+   "name": "Beezie",
+   "placeholder": "logo to come: white on transparent, 112 px tall"
+  },
+  {
+   "name": "Pluto",
+   "placeholder": "logo to come: white on transparent, 112 px tall"
   }
  ]
 }

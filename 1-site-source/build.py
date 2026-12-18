@@ -42,8 +42,9 @@ def stats_dl():
 def logos():
     """The client-logo ticker: three identical rows so the loop never shows a gap, even on very wide screens."""
     def row(hidden):
-        items = ''.join(f'<li><img src="{{{{img:{c["file"]}}}}}" alt="{"" if hidden else html.escape(c["name"])}" width="{c["width"]}" height="{c["height"]}" '
-                        f'style="--h:{c["display"]}px" decoding="async"></li>' for c in CLIENTS)
+        # an entry without "file" is a text placeholder until its logo arrives
+        items = ''.join((f'<li><img src="{{{{img:{c["file"]}}}}}" alt="{"" if hidden else html.escape(c["name"])}" width="{c["width"]}" height="{c["height"]}" '
+                        f'style="--h:{c["display"]}px" decoding="async"></li>') if c.get('file') else f'<li><span class="trust__txt">{html.escape(c["name"])}</span></li>' for c in CLIENTS)
         attr = ' aria-hidden="true"' if hidden else ''
         return f'    <ul class="trust__row"{attr}>{items}</ul>'
     return '\n'.join([row(False), row(True), row(True)])
@@ -55,8 +56,8 @@ def leadform():
         f = F[name]
         t = {'text': 'text', 'email': 'email', 'tel': 'tel'}[f['type']]
         im = {'email': ' inputmode="email" autocapitalize="off" spellcheck="false"', 'tel': ' inputmode="tel"'}.get(f['type'], '')
-        return (f'<div class="lf__field{" lf__field--wide" if wide else ""}"><label class="lf__lbl" for="{fid}">{html.escape(name)}</label>'
-                f'<input id="{fid}" name="{html.escape(name)}" type="{t}" autocomplete="{f["autocomplete"]}"{im}{extra} required maxlength="{f.get("max", 200)}" '
+        return (f'<div class="lf__field{" lf__field--wide" if wide else ""}"><label class="lf__lbl" for="{fid}">{html.escape(name)}{"" if f.get("required", True) else " <span class=\"lf__opt\">Optional</span>"}</label>'
+                f'<input id="{fid}" name="{html.escape(name)}" type="{t}" autocomplete="{f["autocomplete"]}"{im}{extra}{" required" if f.get("required", True) else ""} maxlength="{f.get("max", 200)}" '
                 f'placeholder="{html.escape(f["placeholder"])}" aria-describedby="{fid}-err"><p class="lf__err" id="{fid}-err" hidden></p></div>')
     bands = ''.join(f'<label class="pill"><input type="radio" name="Monthly ad budget" value="{html.escape(b["INR"])}" data-band="{b["id"]}" required><span>{html.escape(b["INR"])}</span></label>'
                     for b in SCHEMA['budgetBands'])

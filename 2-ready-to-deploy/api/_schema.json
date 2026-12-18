@@ -23,11 +23,11 @@
   {
    "name": "Phone / WhatsApp",
    "type": "tel",
-   "required": true,
+   "required": false,
    "autocomplete": "tel",
    "max": 24,
    "placeholder": "+91 98765 43210",
-   "error": "Add a phone or WhatsApp number. Include the country code if you're outside India."
+   "error": "That number doesn't look right. Include the country code if you're outside India."
   },
   {
    "name": "Brand name",

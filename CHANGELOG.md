@@ -5,6 +5,16 @@ Newest first. Add an entry for every change you hand back: the date, what change
 ## v6 (in progress, Dec 2026): fixes from the V3 feedback
 
 - Journey tunnel: each of the 8 stages gets about 60% more scroll room and holds longer before flying to the next. The stage names at the top (See, Search, Ask...) are now clickable and jump to that stage.
+- Scroll: the leak and the turn are about 40% shorter with calmer tears; the dashboard collapse is shorter and the final three cards arrive sooner.
+- Copy: hero "Creative and performance marketing for growing brands."; leak line "A 38-page report. No clear next step."; thesis "More ad spend isn't always the answer."; turn "First, fix where customers drop off. We run the whole journey."; journey end "Know what your marketing brings back."; AI section "Help customers find you in search and AI answers."; fit "Who we work with." with a softer not-a-fit list; "They come back." without "with friends"; Kevin's note shortened.
+- FAQ: pricing, after-the-form, access and reporting questions moved to the top.
+- Form: phone is optional (schema, label, server). Get Quote on phones lands on the first field.
+- Receipts: removed No. 008 (Ayurvedic health brand), renumbered; fixed proof links that always centred receipt 001 (the global anchor handler was cancelling them); added previous/next arrows; the story bar hides over the receipts on phones.
+- Decisions board: ₹30,00,000 spent, ₹1,65,00,000 back, 5.5x (AED and USD scaled to match).
+- Creative ring pauses on hover and for 5 seconds after a drag. Floating money no longer drifts over the FAQ or the form fields.
+- Team names and roles always visible. Number ticker and logo strip slowed down.
+- Logos: removed Essential Traditions by Kayal and StarDa; Godrej, Paudha, Jewel Carpet, Wekynd, Beezie and Pluto added as text placeholders until their logo files arrive (add "file" to their clients.json entries).
+- Journey stage images: dashed placeholders (stage__ph) for the Yadom/Wekynd website, Paudha, Wekynd, Jewel Carpet, Yadom, KRTI Herbals, unboxing and retention creatives. Swap each for an <img> when the file arrives.
 
 ## v5.1, 17 Nov 2026: Get Quote
 - Every call to action now says "Get Quote" (nav, hero, story bar, journey end, problem wall, receipts, fit, form button). The story bar chapter for the form is "Your quote".
