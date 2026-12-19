@@ -11,15 +11,18 @@ TODAY = '2026-11-17'
 TITLE = 'Millennial Labs | Performance marketing and full-funnel growth: ads, SEO, AEO, GEO, websites'
 DESC = ("Millennial Labs builds and runs the whole funnel for growing brands: paid ads, SEO, AEO and GEO, websites, checkout "
         "and retention, judged on one number: the revenue that comes back.")
-FONTS = ('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900'
-         '&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap')
+# speed: only the width and weight ranges the CSS actually uses
+FONTS = ('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..115,400..900'
+         '&family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap')
 CDN = [
     'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/gsap.min.js',
     'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/ScrollTrigger.min.js',
     'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/SplitText.min.js',
     'https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js',
 ]
-IMPORTMAP = '{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js"}}'
+IMPORTMAP = '{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js"}}'   # the one-file artifact preview
+# the deployed site loads a trimmed, minified three.js (only what gl.js uses): ~130 KB gzipped instead of ~420 KB. See tools/three-lite/.
+IMPORTMAP_SITE = '{"imports":{"three":"./assets/three-lite.js"}}'
 
 read = lambda p: open(p, encoding='utf-8').read()
 css, body, app, gl, sprite, track, lead_js, thanks_body, thanks_js, privacy_body = (read(os.path.join(SRC, f)) for f in (
@@ -205,6 +208,7 @@ for src_html in (body, thanks_body, privacy_body):
 for f in ('ml-lockup-white.svg', 'ml-lockup-black.svg', 'ml-mark-white.svg', 'ml-mark-black.svg',
           'ml-wordmark-white.svg', 'ml-wordmark-black.svg', 'ml-favicon.svg'):
     shutil.copy(os.path.join(ROOT, 'logo', f), os.path.join(SITE, 'assets', f))
+shutil.copy(os.path.join(ASSETS, 'vendor', 'three-lite.js'), os.path.join(SITE, 'assets', 'three-lite.js'))
 for f in ('og.png', 'ml-logo.png', 'ml-mark.png', 'apple-touch-icon.png', 'icon-512.png', 'favicon-32.png'):
     shutil.copy(os.path.join(ROOT, 'brand', f), os.path.join(SITE, 'assets', f))
 
@@ -249,7 +253,7 @@ def page_head(title, desc, path, robots='index, follow, max-image-preview:large'
 def files(s): return images(s, 'files').replace('src="assets/', 'src="/assets/')
 
 # index
-site_tail = (f'{scripts}\n<script>\n{app}\n</script>\n<script>\n{lead_js}\n</script>\n<script type="importmap">{IMPORTMAP}</script>\n'
+site_tail = (f'{scripts}\n<script>\n{app}\n</script>\n<script>\n{lead_js}\n</script>\n<script type="importmap">{IMPORTMAP_SITE}</script>\n'
              f'<script type="module">\n{gl}\n</script>')
 index = page_head(TITLE, DESC, '/', extra=jsonld) + files(body) + '\n' + site_tail + '\n</body>\n</html>\n'
 open(os.path.join(SITE, 'index.html'), 'w', encoding='utf-8').write(index)

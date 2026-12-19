@@ -114,7 +114,7 @@
 <link rel="icon" href="/assets/ml-favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..115,400..900&family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap">
 <style>
 :root{
 color-scheme: dark;
@@ -737,6 +737,71 @@ body{font-size:1rem}
 .receipts .sechead h2{font-size:clamp(3.2rem,20vw,5rem)}
 .fitquote{border-radius:22px}
 }
+.burn__lines li,.burn__thesis{--heat:0;--blur:0;--char:0;color:#fff;color:color-mix(in srgb,#fff,#ff8a2a calc(var(--heat) * 100%));
+filter:blur(calc(var(--blur) * 1px));
+text-shadow:0 0 calc(var(--heat) * 30px) rgba(255,110,20,calc(var(--heat) * .9)),0 6px 40px rgba(0,0,0,.6);
+-webkit-mask-image:linear-gradient(to top,transparent calc(var(--char) * 125% - 25%),#000 calc(var(--char) * 125%));
+mask-image:linear-gradient(to top,transparent calc(var(--char) * 125% - 25%),#000 calc(var(--char) * 125%))}
+.pivot__ab{display:grid;justify-items:center;gap:20px}
+html.js:not(.rm) .pivot__ab > *{grid-area:1/1;align-self:center}
+.pivot__pin{align-items:flex-start}
+.pivot__stage{padding-block:clamp(110px,17vh,170px) 0}
+.pivot__b{font-size:clamp(3rem,6.6vw,7rem)}
+.pivot__chart{position:absolute;left:0;right:0;margin-inline:auto;bottom:9vh;height:40vh;width:min(1120px,calc(100% - 2*var(--gutter)));z-index:21;pointer-events:none}
+html.rm .pivot__chart,html:not(.js) .pivot__chart{display:none}
+.stage__ph{display:none!important}
+.rail__hint{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:9px 16px;border-radius:999px;background:var(--sun);color:#000;font:600 .88rem var(--f-body)}
+.rail__hint svg{width:15px;height:15px}
+.rail.nudge .receipt{animation:railNudge 1.1s var(--ease) 2}
+@keyframes railNudge{0%,100%{translate:0 0}45%{translate:-46px 0}}
+@media (max-width:640px){
+.hero{padding-top:76px}
+.hero__stage{justify-content:center;padding-bottom:24px}
+.hero__title{font-size:clamp(2rem,8.6vw,2.8rem)}
+.hero__lead{font-size:.98rem;margin-top:16px}
+.hero__ctas{margin-top:22px}
+.ticker__item{padding:11px 18px}
+.burn__lines li,.burn__thesis{font-size:clamp(1.9rem,8.6vw,2.6rem)}
+.pivot__stage{padding-top:15vh}
+.pivot__a{font-size:1.7rem}
+.pivot__b{font-size:clamp(2.5rem,11vw,3.3rem)}
+.pivot__c{font-size:1.05rem;margin-top:4px}
+.pivot__chart{width:calc(100% - 32px);bottom:11vh;height:34vh}
+.journey{padding-top:64px}
+.journey__head h2{font-size:clamp(1.5rem,6.6vw,2.1rem);font-variation-settings:"wdth" 104;max-width:none;line-height:1.02}
+.journey__head h2 em{font-size:1.12em}
+.journey__pin{margin-top:0}
+.stage{top:50%}
+.stage__art{position:relative;inset:auto;display:flex;justify-content:center;align-items:center;gap:12px;margin:0 auto 18px;min-height:0}
+.stage__art:not(:has(> :not(.stage__ph))){display:none}
+.stage__art > *{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important}
+.stage__art > :first-child{transform:rotate(-4deg)}
+.stage__art > :nth-child(2){transform:rotate(4deg)}
+.stage__art img{width:31vw;max-width:150px}
+.stage__mock--search{width:50vw}
+.stage__mock--q,.stage__mock--a{max-width:44vw}
+.stage h3{font-size:clamp(2.2rem,10vw,3rem)}
+.stage__copy{gap:10px}
+.journey__track{left:16px;right:16px;transform:none;top:74px;gap:4px;padding:5px;overflow-x:auto;scrollbar-width:none;background:rgba(18,18,18,.88);border:1px solid rgba(255,255,255,.14)}
+.journey__track::-webkit-scrollbar{display:none}
+.journey__track span,.journey__track span.on{font-size:.7rem;width:auto;height:auto;padding:8px 13px;margin:0;background:transparent;flex:none}
+.journey__track span.on{background:var(--sun);color:#000}
+.pwall{display:flex;flex-wrap:wrap;justify-content:center;overflow:visible;margin-inline:0;padding:0;gap:8px}
+.problems__hint{display:none}
+.pchip{max-width:100%;font-size:.92rem;padding:10px 13px;text-align:center}
+.gpt__thread{min-height:0;gap:12px;padding:12px 14px 4px}
+.gpt__bot,.gpt__user{font-size:.9rem;line-height:1.5}
+.gpt__answer li{margin:4px 0}
+.gpt__actions{display:none}
+.gpt__top{height:46px}
+.receipts .sechead h2{font-size:clamp(3rem,16vw,4.4rem)}
+.cyl{--cw:140px;height:calc(var(--cw) * 1.25 + 34px);margin-top:28px}
+.cyl + .cyl{margin-top:6px}
+.work__foot{margin-top:10px}
+.cta__kevin figcaption{left:50%;right:auto;top:auto;bottom:8%;transform:translateX(-50%) rotate(-4deg)}
+}
+@media (min-width:641px) and (max-width:1280px){.cta__kevin figcaption{left:calc(100% - 6px);top:46%}}
+@media (min-width:641px){.cyl + .cyl{margin-top:-40px}}
 @media (prefers-reduced-motion:reduce){
 *{animation:none!important;transition:none!important}
 }
@@ -850,7 +915,7 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
     </div>
   </div>
   <dl class="sr"><div><dt>₹45 Cr+</dt><dd>revenue generated for clients</dd></div><div><dt>₹6 Cr+</dt><dd>ad spend managed</dd></div><div><dt>120+</dt><dd>businesses scaled</dd></div><div><dt>2019</dt><dd>Chennai, India</dd></div></dl>
-  <div class="ticker" aria-hidden="true"><div class="ticker__track"><span class="ticker__item"><em>YLD</em><i>▲</i><b>₹45 Cr+</b>revenue generated for clients</span><span class="ticker__item"><em>SPEND</em><i>•</i><b>₹6 Cr+</b>ad spend managed</span><span class="ticker__item"><em>BRANDS</em><i>▲</i><b>120+</b>businesses scaled</span><span class="ticker__item"><em>SINCE</em><i>•</i><b>2019</b>Chennai, India</span><span class="ticker__item"><em>BEST</em><i>▲</i><b>10.67x</b>average ROAS, premium rugs</span><span class="ticker__item"><em>EDTECH</em><i>▲</i><b>₹1.13 Cr</b>from zero in 13 months</span><span class="ticker__item"><em>YLD</em><i>▲</i><b>₹45 Cr+</b>revenue generated for clients</span><span class="ticker__item"><em>SPEND</em><i>•</i><b>₹6 Cr+</b>ad spend managed</span><span class="ticker__item"><em>BRANDS</em><i>▲</i><b>120+</b>businesses scaled</span><span class="ticker__item"><em>SINCE</em><i>•</i><b>2019</b>Chennai, India</span><span class="ticker__item"><em>BEST</em><i>▲</i><b>10.67x</b>average ROAS, premium rugs</span><span class="ticker__item"><em>EDTECH</em><i>▲</i><b>₹1.13 Cr</b>from zero in 13 months</span></div></div>
+  <div class="ticker" aria-hidden="true"><div class="ticker__track"><span class="ticker__item"><em>RESULTS</em><i>▲</i><b>₹45 Cr+</b>revenue generated for clients</span><span class="ticker__item"><em>SPEND</em><i>•</i><b>₹6 Cr+</b>ad spend managed</span><span class="ticker__item"><em>BRANDS</em><i>▲</i><b>120+</b>businesses scaled</span><span class="ticker__item"><em>SINCE</em><i>•</i><b>2019</b>Chennai, India</span><span class="ticker__item"><em>BEST</em><i>▲</i><b>10.67x</b>average ROAS, premium rugs</span><span class="ticker__item"><em>EDTECH</em><i>▲</i><b>₹1.13 Cr</b>from zero in 13 months</span><span class="ticker__item"><em>RESULTS</em><i>▲</i><b>₹45 Cr+</b>revenue generated for clients</span><span class="ticker__item"><em>SPEND</em><i>•</i><b>₹6 Cr+</b>ad spend managed</span><span class="ticker__item"><em>BRANDS</em><i>▲</i><b>120+</b>businesses scaled</span><span class="ticker__item"><em>SINCE</em><i>•</i><b>2019</b>Chennai, India</span><span class="ticker__item"><em>BEST</em><i>▲</i><b>10.67x</b>average ROAS, premium rugs</span><span class="ticker__item"><em>EDTECH</em><i>▲</i><b>₹1.13 Cr</b>from zero in 13 months</span></div></div>
 </section>
 
 <!-- ================= TRUST: client logos ================= -->
@@ -883,9 +948,12 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
 <!-- ================= THE TURN ================= -->
 <section class="pivot s-dark" id="pivot" data-nav="dark" data-chapter="The turn" aria-labelledby="pivot-title">
   <div class="pivot__pin">
+    <canvas class="pivot__chart" aria-hidden="true"></canvas>
     <div class="wrap pivot__stage">
-      <p class="pivot__a">First, fix where customers drop off.</p>
-      <h2 class="pivot__b" id="pivot-title">We run <em>the whole journey.</em></h2>
+      <div class="pivot__ab">
+        <p class="pivot__a">First, fix where customers drop off.</p>
+        <h2 class="pivot__b" id="pivot-title">We run <em>the whole journey.</em></h2>
+      </div>
       <p class="pivot__c" data-scrub>Ads, search, website, checkout and retention, all judged on what comes back.</p>
     </div>
   </div>
@@ -1136,7 +1204,7 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
     <div class="sechead">
       <h2 id="receipts-title" data-slice-in>Receipts.</h2>
       <p class="lead">Real numbers from real ad accounts. The clients stay anonymous. The results don't.</p>
-      <p class="rail__hint mono">Drag or use the arrows to see more</p>
+      <p class="rail__hint"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M15 8H2M7 3L2 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Swipe to see more results<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></p>
     </div>
   </div>
   <div class="rail" id="rail" tabindex="0" role="region" aria-label="Case studies">
@@ -1258,7 +1326,7 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
     <h2 id="work-title">Creative that earns <em>the stop.</em></h2>
     <p class="lead">Made in-house by our studio, then tested like everything else.</p>
   </div>
-  <div class="cyl" id="cyl" role="region" aria-label="Selected creative work by Millennial Labs">
+  <div class="cyl" id="cyl" role="region" aria-label="Selected creative work by Millennial Labs, part one">
     <div class="cyl__rot">
       <figure class="cyl__card"><img src="/assets/w008.webp" alt="Creatine tub on black, studio product visual" width="480" height="600" loading="lazy" decoding="async"><figcaption>Product visual</figcaption></figure>
       <figure class="cyl__card"><img src="/assets/w015.webp" alt="Surreal ring of light over a dune, AI visual" width="480" height="600" loading="lazy" decoding="async"><figcaption>AI visual</figcaption></figure>
@@ -1270,6 +1338,10 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
       <figure class="cyl__card"><img src="/assets/w083.webp" alt="Hand holding a bar of handmade soap in warm light" width="480" height="600" loading="lazy" decoding="async"><figcaption>Product shoot</figcaption></figure>
       <figure class="cyl__card"><img src="/assets/w005.webp" alt="Electric motorcycle in a dark studio, launch film still" width="480" height="600" loading="lazy" decoding="async"><figcaption>Launch film</figcaption></figure>
       <figure class="cyl__card"><img src="/assets/w123.webp" alt="Two supplement jars on a coral backdrop" width="480" height="600" loading="lazy" decoding="async"><figcaption>Product visual</figcaption></figure>
+    </div>
+  </div>
+  <div class="cyl cyl--rev" id="cyl-2" role="region" aria-label="Selected creative work by Millennial Labs, part two">
+    <div class="cyl__rot">
       <figure class="cyl__card"><img src="/assets/w041.webp" alt="An eye in a wave, AI visual" width="480" height="600" loading="lazy" decoding="async"><figcaption>AI visual</figcaption></figure>
       <figure class="cyl__card"><img src="/assets/w020.webp" alt="Hand holding a snack pouch, packaging design" width="480" height="600" loading="lazy" decoding="async"><figcaption>Packaging</figcaption></figure>
       <figure class="cyl__card"><img src="/assets/w022.webp" alt="Grid of food and beverage social ads" width="480" height="600" loading="lazy" decoding="async"><figcaption>Social ads</figcaption></figure>
@@ -1649,7 +1721,7 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
   }
   async function playChat(i){
     const run = ++chatRun, c = CHATS[i], live = () => run === chatRun;
-    if (REDUCED){ showFinal(i); return; }
+    if (REDUCED || MOBILE){ showFinal(i); return; }   // phones: the whole answer at once, no typing to wait for
     setTab(i);
     userEl.style.visibility = 'hidden'; aEl.innerHTML = ''; stEl.hidden = true;
     actEl.classList.add('is-off'); adEl.classList.add('is-off');
@@ -1741,41 +1813,45 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
     if (window.__lenis) window.__lenis.scrollTo($('#receipts .sechead'), {offset:-90, duration:1.4, onComplete:go}); else { $('#receipts').scrollIntoView({behavior:'smooth'}); setTimeout(go, 700); }
   }));
 
-  /* ---------------- creative cylinder ---------------- */
-  const cyl = $('#cyl'), cylRotEl = cyl && $('.cyl__rot', cyl), cylCards = cyl ? $$('.cyl__card', cyl) : [];
-  const CYL = { rot:0, vel:.045, scroll:0, R:600, drag:false, lastX:0, inView:false, last:null, warp:0, hover:false, holdUntil:0 };
-  function layoutCyl(){
-    if (!cyl) return;
-    const cw = cylCards[0].offsetWidth || 240, N = cylCards.length;
-    CYL.R = Math.round(N * (cw + 20) / (2*Math.PI));
-    cylCards.forEach((c, i) => { c._a = i*360/N; c.style.transform = `translate(-50%,-50%) rotateY(${c._a}deg) translateZ(${CYL.R}px)`; });
-    CYL.last = null; CYL.inView = true; renderCyl(true);
+  /* ---------------- creative cylinders: two rings turning in opposite directions ---------------- */
+  const CYLS = $$('.cyl').map((el, k) => ({ el, rotEl:$('.cyl__rot', el), cards:$$('.cyl__card', el), dir: el.classList.contains('cyl--rev') ? -1 : 1,
+    rot:k*18, vel:0, scroll:0, R:600, drag:false, lastX:0, inView:false, last:null, warp:0, hover:false, holdUntil:0 }));
+  const CYL_SPEED = MOBILE ? .16 : .06;   // degrees a frame; phones turn faster so the ring visibly moves on its own
+  function layoutCyl(C){
+    const cw = C.cards[0].offsetWidth || 240, N = C.cards.length;
+    C.R = Math.round(N * (cw + 20) / (2*Math.PI));
+    C.cards.forEach((c, i) => { c._a = i*360/N; c.style.transform = `translate(-50%,-50%) rotateY(${c._a}deg) translateZ(${C.R}px)`; });
+    C.last = null; C.inView = true; renderCyl(C, true);
   }
-  function renderCyl(force){
-    if (!cyl) return;
-    if (!force){ const b = cyl.getBoundingClientRect(); CYL.inView = b.bottom > -100 && b.top < innerHeight + 100; }
-    if (!CYL.inView) return;
-    if (!CYL.drag){ const hold = CYL.hover || performance.now() < CYL.holdUntil; CYL.rot += CYL.vel; CYL.vel += ((hold ? 0 : .045) - CYL.vel) * (hold ? .08 : .03); }   // v6: stays still while someone looks
-    CYL.warp += (clamp((YS.velocity || 0) * .45, -12, 12) - CYL.warp) * .12;     // the ring tilts with scroll speed
-    const r = CYL.rot + CYL.scroll, key = r + CYL.warp*7;
-    if (CYL.last !== null && Math.abs(key - CYL.last) < .02) return;
-    CYL.last = key;
-    cylRotEl.style.transform = `translateZ(${-CYL.R}px) rotateX(${(-4 - CYL.warp).toFixed(2)}deg) rotateY(${r.toFixed(2)}deg)`;
-    cylCards.forEach(c => {
+  function renderCyl(C, force){
+    if (!force){ const b = C.el.getBoundingClientRect(); C.inView = b.bottom > -100 && b.top < innerHeight + 100; }
+    if (!C.inView) return;
+    const auto = CYL_SPEED * C.dir;
+    if (!C.drag){ const hold = C.hover || performance.now() < C.holdUntil; C.rot += C.vel; C.vel += ((hold ? 0 : auto) - C.vel) * (hold ? .08 : .03); }   // stays still while someone looks
+    C.warp += (clamp((YS.velocity || 0) * .45, -12, 12) - C.warp) * .12;     // the ring tilts with scroll speed
+    const r = C.rot + C.scroll*C.dir, key = r + C.warp*7;
+    if (C.last !== null && Math.abs(key - C.last) < .02) return;
+    C.last = key;
+    C.rotEl.style.transform = `translateZ(${-C.R}px) rotateX(${(-4 - C.warp).toFixed(2)}deg) rotateY(${r.toFixed(2)}deg)`;
+    C.cards.forEach(c => {
       const a = ((c._a + r) % 360 + 360) % 360, cos = Math.cos(a*Math.PI/180);
       const dim = +(.7 - .7*Math.max(0, cos)).toFixed(2);
       if (c._dim !== dim){ c._dim = dim; c.style.setProperty('--dim', dim); }
     });
   }
-  if (cyl && !REDUCED){
-    layoutCyl(); addEventListener('resize', layoutCyl);
-    cyl.addEventListener('pointerdown', e => { CYL.drag = true; CYL.lastX = e.clientX; CYL.vel = 0; cyl.classList.add('drag'); cyl.setPointerCapture && cyl.setPointerCapture(e.pointerId); });
-    cyl.addEventListener('pointermove', e => { if (!CYL.drag) return; const dx = e.clientX - CYL.lastX; CYL.lastX = e.clientX; CYL.rot += dx*.18; CYL.vel = dx*.18; });
-    const end = () => { if (!CYL.drag) return; CYL.drag = false; cyl.classList.remove('drag'); CYL.vel = Math.max(-4, Math.min(4, CYL.vel)); CYL.holdUntil = performance.now() + 5000; };
-    cyl.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') CYL.hover = true; });
-    cyl.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') CYL.hover = false; });
-    cyl.addEventListener('pointerup', end); cyl.addEventListener('pointercancel', end); cyl.addEventListener('lostpointercapture', end);
-    (function loop(){ renderCyl(); requestAnimationFrame(loop); })();
+  if (CYLS.length && !REDUCED){
+    CYLS.forEach(C => {
+      layoutCyl(C); C.vel = CYL_SPEED * C.dir;
+      const cyl = C.el;
+      cyl.addEventListener('pointerdown', e => { C.drag = true; C.lastX = e.clientX; C.vel = 0; cyl.classList.add('drag'); cyl.setPointerCapture && cyl.setPointerCapture(e.pointerId); });
+      cyl.addEventListener('pointermove', e => { if (!C.drag) return; const dx = e.clientX - C.lastX; C.lastX = e.clientX; C.rot += dx*.18; C.vel = dx*.18; });
+      const end = () => { if (!C.drag) return; C.drag = false; cyl.classList.remove('drag'); C.vel = Math.max(-4, Math.min(4, C.vel)); C.holdUntil = performance.now() + (MOBILE ? 2500 : 5000); };
+      cyl.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') C.hover = true; });
+      cyl.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') C.hover = false; });
+      cyl.addEventListener('pointerup', end); cyl.addEventListener('pointercancel', end); cyl.addEventListener('lostpointercapture', end);
+    });
+    addEventListener('resize', () => CYLS.forEach(layoutCyl));
+    (function loop(){ CYLS.forEach(C => renderCyl(C)); requestAnimationFrame(loop); })();
   }
 
   /* ---------------- nav theme + the story bar (works with or without motion) ---------------- */
@@ -1847,17 +1923,15 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
   ScrollTrigger.create({ trigger:'#top', start:'top top', end:'bottom top', scrub:true, onUpdate:s => YS.heroOut = s.progress });
   gsap.to('.hero__stage', {yPercent:-12, opacity:.2, ease:'none', scrollTrigger:{trigger:'#top', start:'top top', end:'bottom top', scrub:true}});
 
-  /* the leak: each line tears in, then tears away */
+  /* the leak: each line glows in like an ember, then chars and burns away from the bottom up (CSS reads --heat, --blur, --char) */
   const lines = $$('.burn__lines li'), thesis = $('.burn__thesis');
   const burnEls = [...lines, thesis].filter(Boolean);
-  const SL = MOBILE ? 4 : 5, AMP = MOBILE ? 40 : 80;   // v6: calmer tears
-  const burnSl = burnEls.map(el => sliceify(el, SL));
   const burnTl = gsap.timeline({ defaults:{ease:'none'}, scrollTrigger:{
     trigger:'#problem', start:'top top', end:() => '+=' + vh()*(MOBILE?1.3:1.5), pin:true, scrub:.6,   // v6: was 2 / 2.4 screens
     onUpdate:s => { YS.burn = s.progress; } }});
-  const tearIn = (k, t) => { const s = burnSl[k]; burnTl.set(burnEls[k], {opacity:1}, t).fromTo(s, {x:i => offs(s.length, AMP)[i], opacity:0}, {x:0, opacity:1, duration:.5, stagger:.03, ease:'power3.out'}, t); };
-  const tearOut = (k, t) => { const s = burnSl[k]; burnTl.to(s, {x:i => offs(s.length, AMP*1.3)[i], opacity:0, duration:.42, stagger:.025, ease:'power2.in'}, t).set(burnEls[k], {opacity:0}, t + .6); };
-  tearOut(0, 1.9); tearIn(1, 2.35); tearOut(1, 4.1); tearIn(2, 4.55); tearOut(2, 6.2); tearIn(3, 6.65);
+  const burnIn = (k, t) => burnTl.fromTo(burnEls[k], {opacity:0, '--heat':1, '--blur':7, '--char':0}, {opacity:1, '--heat':0, '--blur':0, duration:.6, ease:'power2.out'}, t);
+  const burnOut = (k, t) => burnTl.fromTo(burnEls[k], {'--heat':0, '--char':0}, {'--heat':1, '--char':1, duration:.55, ease:'power1.in'}, t).to(burnEls[k], {opacity:0, duration:.15}, t + .5);
+  burnOut(0, 1.9); burnIn(1, 2.45); burnOut(1, 4.1); burnIn(2, 4.65); burnOut(2, 6.2); burnIn(3, 6.75);
   burnTl.to({}, {duration:.9}, 7.2);
 
   /* the turn: the promise lights up word by word as you read it */
@@ -1867,18 +1941,65 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
   const pivTl = gsap.timeline({ defaults:{ease:'none'}, scrollTrigger:{
     trigger:'#pivot', start:'top top', end:() => '+=' + vh()*(MOBILE?1.2:1.4), pin:true, scrub:.6,   // v6: was 2 / 2.4 screens
     onUpdate:s => YS.pivot = s.progress }});
+  // the first line fully fades out before the headline comes in, so the two never overlap
   pivTl.fromTo('.pivot__a', {opacity:0, y:30}, {opacity:1, y:0, duration:1, ease:'power2.out'}, .2)
-    .fromTo('.pivot__b', {opacity:0, y:60, scale:.94}, {opacity:1, y:0, scale:1, duration:1.2, ease:'power2.out'}, 1.8)
-    .to('.pivot__a', {opacity:.35, duration:1}, 1.8)
-    .fromTo('.pivot__c', {opacity:0, y:24}, {opacity:1, y:0, duration:.6, ease:'power2.out'}, 3.2)
-    .fromTo(pw, {opacity:.16}, {opacity:1, duration:.25, stagger:2.2/Math.max(1, pw.length)}, 3.5)
+    .to('.pivot__a', {opacity:0, y:-24, duration:.6, ease:'power2.in'}, 1.7)
+    .fromTo('.pivot__b', {opacity:0, y:50, scale:.96}, {opacity:1, y:0, scale:1, duration:1.1, ease:'power2.out'}, 2.35)
+    .fromTo('.pivot__c', {opacity:0, y:24}, {opacity:1, y:0, duration:.6, ease:'power2.out'}, 3.4)
+    .fromTo(pw, {opacity:.16}, {opacity:1, duration:.25, stagger:2/Math.max(1, pw.length)}, 3.7)
     .to({}, {duration:1}, 6);
-  ScrollTrigger.create({ trigger:'#services', start:'top bottom', end:'top top', scrub:true,
-    onUpdate:s => YS.pivotOut = s.progress,
+  ScrollTrigger.create({ trigger:'#services', start:'top bottom', end:'top top',
     onLeave:() => { YS.glOn = false; }, onEnterBack:() => { YS.glOn = true; } });
 
+  /* the turn's growth chart: a glowing revenue line climbs past flat ad spend while you read */
+  const chart = $('.pivot__chart');
+  if (chart){
+    const cx = chart.getContext('2d'); let cW = 0, cH = 0, cDpr = 1, live = false, sparks = [];
+    const cResize = () => { cDpr = Math.min(devicePixelRatio || 1, 2); cW = chart.clientWidth; cH = chart.clientHeight; chart.width = Math.round(cW*cDpr); chart.height = Math.round(cH*cDpr); };
+    cResize(); addEventListener('resize', cResize);
+    const pv = $('#pivot'), pvBox = pv.parentElement.classList.contains('pin-spacer') ? pv.parentElement : pv;   // the pin spacer spans the whole pinned scroll
+    ScrollTrigger.create({ trigger:pvBox, start:'top bottom', end:'bottom top', onToggle:s => { live = s.isActive; } });
+    const N = 90, rev = u => .05 + .95*Math.pow(u, 2.1) - Math.sin(u*17)*.035*(1 - u);   // a few dips, then the climb
+    gsap.ticker.add(() => {
+      if (!live || !cW) return;
+      const e = smooth(.22, .86, YS.pivot), x0 = cW*.02, x1 = cW*.98, yb = cH*.94, yt = cH*.16;
+      const X = u => x0 + (x1 - x0)*u, Y = v => yb - (yb - yt)*v;
+      cx.setTransform(cDpr, 0, 0, cDpr, 0, 0); cx.clearRect(0, 0, cW, cH);
+      cx.globalAlpha = smooth(.05, .25, YS.pivot);
+      cx.strokeStyle = 'rgba(255,255,255,.06)'; cx.lineWidth = 1;
+      for (let i = 0; i < 4; i++){ const y = Y(i/3); cx.beginPath(); cx.moveTo(x0, y); cx.lineTo(x1, y); cx.stroke(); }
+      const fs = MOBILE ? 11 : 13;
+      cx.strokeStyle = 'rgba(255,255,255,.3)'; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(x0, Y(.12)); cx.lineTo(X(Math.max(e, .001)), Y(.14)); cx.stroke();
+      cx.font = `500 ${fs}px Geist, sans-serif`; cx.fillStyle = 'rgba(255,255,255,.45)'; cx.textAlign = 'left'; cx.fillText('Ad spend', x0, Y(.14) + fs + 6);
+      const m = Math.round(N*e);
+      if (m >= 2){
+        cx.lineCap = 'round'; cx.lineJoin = 'round';
+        for (const [w, a] of [[MOBILE ? 12 : 16, .1], [6, .22], [2.6, 1]]){
+          cx.strokeStyle = `rgba(255,212,59,${a})`; cx.lineWidth = w; cx.beginPath();
+          for (let i = 0; i <= m; i++){ const u = i/N; cx[i ? 'lineTo' : 'moveTo'](X(u), Y(rev(u))); }
+          cx.stroke();
+        }
+        const hx = X(m/N), hy = Y(rev(m/N));
+        if (e < 1){
+          const g = cx.createRadialGradient(hx, hy, 0, hx, hy, 20); g.addColorStop(0, 'rgba(255,244,200,1)'); g.addColorStop(.3, 'rgba(255,212,59,.7)'); g.addColorStop(1, 'rgba(255,212,59,0)');
+          cx.fillStyle = g; cx.beginPath(); cx.arc(hx, hy, 20, 0, 7); cx.fill();
+          if (sparks.length < 60) sparks.push({x:hx, y:hy, vx:(Math.random() - .5)*.8, vy:-(.4 + Math.random()), l:1});
+        }
+      }
+      for (let i = sparks.length - 1; i >= 0; i--){ const p = sparks[i]; p.x += p.vx; p.y += p.vy; p.l -= .025; if (p.l <= 0){ sparks.splice(i, 1); continue; }
+        cx.fillStyle = `rgba(255,${150 + p.l*80 | 0},40,${p.l})`; cx.beginPath(); cx.arc(p.x, p.y, 1.6, 0, 7); cx.fill(); }
+      const done = smooth(.84, .92, YS.pivot);
+      if (done > 0){
+        cx.globalAlpha = done; cx.textAlign = 'right'; cx.fillStyle = '#3CCB7F';
+        cx.font = `800 ${MOBILE ? 24 : 34}px Archivo, sans-serif`; cx.fillText('5.5x', x1, yt - (MOBILE ? 22 : 30));
+        cx.font = `500 ${fs}px Geist, sans-serif`; cx.fillText('on ad spend', x1, yt - 6);
+      }
+      cx.globalAlpha = 1;
+    });
+  }
+
   /* ---------------- the whole journey: fly through the funnel ---------------- */
-  const jPin = $('.journey__pin'), stages = $$('.stage'), jEnd = $('.journey__end'), rings = $$('.tunnel i'), track = $$('.journey__track span');
+  const jPin = $('.journey__pin'), stages = $$('.stage'), jEnd = $('.journey__end'), rings = $$('.tunnel i'), track = $$('.journey__track span'), trackEl = $('.journey__track');
   if (jPin && stages.length){
     const N = stages.length, J = { p:-.35, target:-.35, vel:0, on:false };
     const place = (el, d, exit) => {
@@ -1903,6 +2024,7 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
       });
       const cur = Math.round(clamp(p, 0, N-1)), ended = p > N - .45;
       track.forEach((t, i) => { t.classList.toggle('on', !ended && i === cur); t.classList.toggle('done', ended || i < cur); });
+      if (MOBILE && trackEl && cur !== J.shown){ J.shown = cur; const t = track[cur]; trackEl.scrollTo({left: t.offsetLeft - (trackEl.clientWidth - t.offsetWidth)/2, behavior:'smooth'}); }
     };
     // v6: more scroll room per stage (was .62/.7 of a screen) and a longer hold, so each stage settles before the next
     const jST = ScrollTrigger.create({ trigger:jPin, start:'top top', end:() => '+=' + vh()*(N*(MOBILE ? 1 : 1.1) + 1), pin:true, anticipatePin:1,
@@ -1973,9 +2095,11 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
   if (rh){ const s = sliceify(rh, MOBILE ? 5 : 8); gsap.fromTo(s, {x:i => offs(s.length, MOBILE ? 60 : 160)[i], opacity:0}, {x:0, opacity:1, duration:1, stagger:.05, ease:'power4.out', scrollTrigger:{trigger:rh, start:'top 85%', once:true}}); }
   gsap.from('.receipt', {y:90, opacity:0, stagger:.08, duration:1, ease:'power3.out', clearProps:'transform,opacity',
     scrollTrigger:{trigger:'#rail', start:'top 85%', once:true}, onComplete:coverflow});
+  /* show that the receipts swipe: a little nudge sideways the first time they come into view */
+  if (rail) ScrollTrigger.create({ trigger:'#rail', start:'top 60%', once:true, onEnter:() => setTimeout(() => { rail.classList.add('nudge'); setTimeout(() => rail.classList.remove('nudge'), 2200); }, 1200) });
 
   /* cylinder turns as you scroll past it */
-  if (cyl) ScrollTrigger.create({ trigger:'#work', start:'top bottom', end:'bottom top', scrub:true, onUpdate:s => CYL.scroll = -s.progress*120 });
+  if (CYLS.length) ScrollTrigger.create({ trigger:'#work', start:'top bottom', end:'bottom top', scrub:true, onUpdate:s => CYLS.forEach(C => C.scroll = -s.progress*120) });
 
   /* team lineup pans sideways as the section passes */
   const lineup = $('#lineup');
@@ -2004,7 +2128,7 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
   $$('.sechead .lead').forEach(l => gsap.from(l, {y:24, opacity:0, duration:1, ease:'power3.out', scrollTrigger:{trigger:l, start:'top 90%', once:true}}));
 
   /* chapter change: light sections open out of the dark like a window */
-  $$('#problems, #ai-search, #clarity, #fit').forEach(el => {
+  if (!MOBILE) $$('#problems, #ai-search, #clarity, #fit').forEach(el => {   // phones: no white box sliding over the previous section
     gsap.fromTo(el, {clipPath:'inset(0% 5% 0% 5% round 48px)'}, {clipPath:'inset(0% 0% 0% 0% round 0px)', ease:'none',
       scrollTrigger:{ trigger:el, start:'top bottom', end:'top 30%', scrub:true }});
   });
@@ -2234,15 +2358,20 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
 })();
 
 </script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"./assets/three-lite.js"}}</script>
 <script type="module">
-/* Yield — WebGL layer: floating notes, the burn, the curtain note, and the thrust line.
+/* Yield — WebGL layer: floating notes, the burn, and the money that comes back at the form.
    Reads scroll state from window.YS (written by app.js). */
 import * as THREE from 'three';
 
 const YS = window.YS || { mobile:false, reduced:false };
 const canvas = document.getElementById('gl');
-if (!YS.reduced && canvas) start().catch(err => { console.warn('[yield gl]', err); canvas.style.display = 'none'; });
+/* speed: let the headline and button paint first, then start the 3D on the next idle moment */
+const boot = () => start().catch(err => { console.warn('[yield gl]', err); canvas.style.display = 'none'; });
+if (!YS.reduced && canvas){
+  const later = cb => ('requestIdleCallback' in window) ? requestIdleCallback(cb, {timeout:900}) : setTimeout(cb, 250);
+  if (document.readyState === 'complete') later(boot); else addEventListener('load', () => later(boot), {once:true});
+}
 
 async function start(){
   let renderer;
@@ -2405,8 +2534,9 @@ async function start(){
 
   /* ---------------- floating notes ---------------- */
   const cloud = new THREE.Group(); scene.add(cloud);
+  // phones: the notes frame the headline like a window, top corners, both sides and the bottom corners, never behind the nav
   const SLOTS = YS.mobile ? [
-    [-.55,.8,-1.4],[.5,.72,-.4],[.02,.94,-3.6],[-.42,.58,-4.8],[.86,.56,-2.8],[.9,.92,-4.8]
+    [-.55,.76,-1.6],[.6,.72,-2.3],[-1.18,.04,-2.2],[1.18,-.06,-1.9],[-.58,-.72,-2.3],[.62,-.76,-1.6]
   ] : [
     [.84,.46,.2],[-.84,.34,-.3],[.97,-.18,-1.3],[-.98,-.3,-1.1],[.8,-.66,-.2],[-.78,-.7,.1],
     [.6,.94,-3.4],[-.58,.95,-3.8],[.28,.98,-6.2],[-.2,-.95,-6.4],[.02,.99,-7.4]
@@ -2415,7 +2545,7 @@ async function start(){
   const order = SLOTS.map((_,i) => i).sort(() => Math.random()-.5);
   SLOTS.forEach((s, i) => {
     const n = makeNote(Math.random()*10, YS.mobile ? 120 : 240, YS.mobile ? 26 : 30);
-    const sc = (YS.mobile ? .56 : .86) * (.85 + Math.random()*.45);
+    const sc = (YS.mobile ? .5 : .86) * (.85 + Math.random()*.45);
     n.scale.setScalar(sc);
     const side = Math.floor(Math.random()*4), t = Math.random();
     const ig = side===0 ? [t,0] : side===1 ? [t,1] : side===2 ? [0,t] : [1,t];
@@ -2478,71 +2608,6 @@ async function start(){
     transparent:true, premultipliedAlpha:true, depthWrite:false, blending:THREE.AdditiveBlending
   });
   const amb = new THREE.Points(ambGeo, ambMat); amb.frustumCulled = false; amb.renderOrder = 3; scene.add(amb);
-
-  /* ---------------- thrust: embers gather into one direction ---------------- */
-  const TH = YS.mobile ? 800 : 1800;
-  const thGeo = new THREE.BufferGeometry();
-  { const p = new Float32Array(TH*3), t = new Float32Array(TH), r = new Float32Array(TH*3);
-    for (let i=0;i<TH;i++){ t[i]=Math.random(); r[i*3]=Math.random(); r[i*3+1]=Math.random(); r[i*3+2]=Math.random(); }
-    thGeo.setAttribute('position', new THREE.BufferAttribute(p,3)); thGeo.setAttribute('aT', new THREE.BufferAttribute(t,1)); thGeo.setAttribute('aR', new THREE.BufferAttribute(r,3)); }
-  const CURVE = `
-    vec2 curve(float t){
-      float x = mix(-.47, .47, t) * uView.x;
-      float y = mix(-.36, .42, pow(t, uPow)) * uView.y;
-      return vec2(x, y);
-    }`;
-  const thMat = new THREE.ShaderMaterial({
-    uniforms:{ uTime:{value:0}, uView:{value:new THREE.Vector2()}, uGather:{value:0}, uReveal:{value:0}, uAlpha:{value:0}, uLift:{value:0}, uPR:UPR, uPow:{value:YS.mobile ? 3.6 : 2.4} },
-    vertexShader:`
-      uniform float uTime, uGather, uReveal, uLift, uPR, uPow; uniform vec2 uView;
-      attribute float aT; attribute vec3 aR; varying float vHead; varying float vT; varying float vG; varying float vR; varying float vVis;
-      ${CURVE}
-      void main(){
-        float tt = fract(aT + uTime*.05);
-        float head = max(uReveal, .02);
-        float isHead = step(aR.y, .1);
-        float tc = mix(min(tt, head), head, isHead);
-        float onCurve = mix(step(tt, head), 1., isHead);
-        vec2 c = curve(tc);
-        vec2 dir = normalize(curve(min(tc+.01, 1.)) - c + 1e-5);
-        vec2 nrm = vec2(-dir.y, dir.x);
-        float hj = fract(aR.y*37.);
-        float spread = mix(.05 + .05*tc, .05 + .2*hj, isHead);
-        vec2 target = c + nrm*(aR.x-.5)*spread*2. - dir*isHead*fract(aR.z*13.)*.5;
-        vec3 sc = vec3((aR.x-.5)*uView.x*1.1, (fract(aR.y + uTime*.02*(.5+aR.z)) - .5)*uView.y*1.1, (aR.z-.5)*3.);
-        float g = smoothstep(0., 1., clamp(uGather*1.3 - aR.z*.3, 0., 1.));
-        vec3 p = mix(sc, vec3(target, (aR.z-.5)*.15), g);
-        p.y += uLift;
-        vec4 mv = modelViewMatrix * vec4(p, 1.);
-        gl_Position = projectionMatrix * mv;
-        vHead = isHead * g; vT = tt; vG = g; vR = aR.x;
-        vVis = mix(1., onCurve, g);
-        gl_PointSize = uPR * mix(10., mix(6. + 4.*tc, 7. + 9.*hj, isHead), g) * (10. / -mv.z);
-      }`,
-    fragmentShader:`
-      uniform float uTime, uAlpha; varying float vHead; varying float vT; varying float vG; varying float vR; varying float vVis;
-      void main(){
-        float r = length(gl_PointCoord-.5); float disc = smoothstep(.5,0.,r);
-        vec3 ember = mix(vec3(1.,.38,.05), vec3(1.,.6,.15), vT);
-        vec3 gold = mix(vec3(1.,.7,.12), vec3(1.,.86,.28), vT);
-        vec3 trail = mix(ember, gold, vG);
-        vec3 col = mix(trail, vec3(1.,.95,.66), vHead);
-        float fl = .65 + .35*sin(uTime*14. + vR*80.);
-        float a = disc * uAlpha * fl * vVis * mix(smoothstep(0., .05, vT), .55, vHead) * mix(.55, 1., vG);
-        gl_FragColor = vec4(col*a, a*.3);
-      }`,
-    transparent:true, premultipliedAlpha:true, depthWrite:false, blending:THREE.AdditiveBlending
-  });
-  const thrust = new THREE.Points(thGeo, thMat); thrust.frustumCulled = false; thrust.renderOrder = 4; scene.add(thrust);
-
-  // a crisp core line under the particles
-  const SEG = 220;
-  const lineGeo = new THREE.BufferGeometry();
-  lineGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(SEG*3), 3));
-  const lineMat = new THREE.LineBasicMaterial({ color:0xffd43b, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false });
-  const coreLine = new THREE.Line(lineGeo, lineMat); coreLine.frustumCulled = false; scene.add(coreLine);
-  const POW = YS.mobile ? 3.6 : 2.4;
-  function curveJS(t){ return [ (-.47 + .94*t)*viewW, (-.36 + .78*Math.pow(t, POW))*viewH ]; }
 
   /* ---------------- the lens: barrel distortion, colour fringing, and a loupe that follows the cursor ---------------- */
   const rt = new THREE.WebGLRenderTarget(4, 4, { samples: YS.mobile ? 0 : 4 });
@@ -2626,12 +2691,16 @@ async function start(){
       const u = n.userData;
       const local = clamp((b - u.start) / .3, 0, 1.35);
       const x = u.nx * halfW(u.z), y0 = u.ny * halfH(u.z);
-      const fall = Math.pow(b, 1.25) * viewH * .55 * u.fall;
+      // as a note starts to burn it drifts in behind the line being read, so the burn happens mid-screen (most of all on phones)
+      const pull = smooth(-.15, .2, (b - u.start) / .3) * smooth(0, .03, b) * (YS.mobile ? 1 : .45) * (local < 1.34 ? 1 : 0);
+      const fall = Math.pow(b, 1.25) * viewH * .55 * u.fall * (1 - pull*.85);
       const ar = ease(clamp((t - INTRO - u.delay) / 1.5));
       const fx = u.from[0]*viewW*.6, fy = u.from[1]*viewH*.6, fz = u.from[2];
+      // past the hero the notes keep drifting down through the client logos instead of lifting away, so the screen is never empty
+      const px = x + (u.nx*.32*halfW(u.z) - x)*pull, py = y0 - ho*viewH*.07 + ((u.ny*.12 - (YS.mobile?.4:.04))*halfH(u.z) - y0)*pull;
       n.position.set(
-        (x + Math.sin(t*.35 + u.ph)*.12)*ar + fx*(1-ar),
-        (y0 + Math.sin(t*.5 + u.ph)*.14 + ho*viewH*.22 - fall)*ar + fy*(1-ar),
+        (px + Math.sin(t*.35 + u.ph)*.12)*ar + fx*(1-ar),
+        (py + Math.sin(t*.5 + u.ph)*.14 - fall)*ar + fy*(1-ar),
         (u.z + Math.sin(t*.3 + u.ph)*.2)*ar + fz*(1-ar)
       );
       n.rotation.set(
@@ -2646,28 +2715,13 @@ async function start(){
       if (n.visible) anyNote = true;
     }
 
-    /* ambient embers: after the burn, through the calculator, fading as the thrust takes over */
+    /* ambient embers: after the burn, fading out through the turn */
     ambMat.uniforms.uTime.value = t;
     ambMat.uniforms.uView.value.set(viewW, viewH);
     ambMat.uniforms.uMouse.value.set(mx*viewW*.5, my*viewH*.5);
     const ambA = smooth(.55, .9, b) * (1 - smooth(.35, .75, YS.pivot));
     ambMat.uniforms.uAlpha.value = ambA;
     amb.visible = ambA > .01;
-
-    /* thrust */
-    const p = YS.pivot, out = YS.pivotOut;
-    const gather = smooth(.05, .45, p), reveal = smooth(.15, .8, p);
-    const thA = smooth(0, .15, p) * (1 - smooth(.5, 1, out));
-    const lift = out * viewH;
-    const TU = thMat.uniforms;
-    TU.uTime.value = t; TU.uView.value.set(viewW, viewH); TU.uGather.value = gather; TU.uReveal.value = reveal;
-    TU.uAlpha.value = thA; TU.uLift.value = lift;
-    thrust.visible = thA > .01;
-    const lp = lineGeo.attributes.position.array;
-    for (let i=0;i<SEG;i++){ const [x,y] = curveJS(i/(SEG-1) * reveal); lp[i*3]=x; lp[i*3+1]=y+lift; lp[i*3+2]=0; }
-    lineGeo.attributes.position.needsUpdate = true;
-    lineMat.opacity = smooth(.45, .75, gather) * thA * .9;
-    coreLine.visible = lineMat.opacity > .01;
 
     /* friends arrive as the closing section comes in */
     const cp = YS.cta || 0; let anyFriend = false;
@@ -2680,7 +2734,7 @@ async function start(){
       const U = n.material.uniforms; U.uOpacity.value = smooth(0, .2, a); U.uTime.value = t + u.ph; U.uBurn.value = 0; U.uFlutter.value = 1 + vel;
     }
 
-    if (!anyNote && !anyFriend && !amb.visible && !thrust.visible && ho > .99 && b > .99){ renderer.clear(); return; }
+    if (!anyNote && !anyFriend && !amb.visible && ho > .99 && b > .99){ renderer.clear(); return; }
     present(t, vel);
   }
   if (window.gsap) gsap.ticker.add(frame);

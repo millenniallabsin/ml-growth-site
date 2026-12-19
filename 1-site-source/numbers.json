@@ -2,7 +2,7 @@
   "_readme": "The only place headline numbers live. Every figure on the page, in llms.txt and in structured data comes from here. Each needs a definition, a source and a date, and must match the numbers on millenniallabs.in.",
   "as_of": "September 2026",
   "figures": [
-    {"key": "revenue", "value": "₹45 Cr+", "tag": "YLD", "arrow": "▲", "label": "revenue generated for clients",
+    {"key": "revenue", "value": "₹45 Cr+", "tag": "RESULTS", "arrow": "▲", "label": "revenue generated for clients",
      "definition": "Tracked revenue from campaigns run by Millennial Labs for its clients since 2019.",
      "source": "millenniallabs.in/performancemarketing", "status": "needs sign-off"},
     {"key": "spend", "value": "₹6 Cr+", "tag": "SPEND", "arrow": "•", "label": "ad spend managed",
