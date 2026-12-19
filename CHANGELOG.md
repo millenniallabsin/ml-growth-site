@@ -2,6 +2,21 @@
 
 Newest first. Add an entry for every change you hand back: the date, what changed, and anything someone has to do next (deploy, approve, connect).
 
+## v7, 19 Dec 2026: mobile design corrections (15 screenshots)
+
+- Hero: centred, smaller headline on phones; the floating notes now frame the text (top, sides, bottom) instead of sitting on it, and keep drifting down past the client logos.
+- The leak: same money burn, but on phones the burning notes move to just under the line being read so the burn is visible. Each line now burns in (ember glow) and burns away upward instead of the slice tear.
+- The turn: the gold sparkle trail is gone. A glowing revenue line climbs past flat ad spend behind "We run the whole journey" and ends on "5.5x on ad spend" (the Decisions number).
+- Journey: tighter heading, stage images sit above the text (no overlap), "image coming soon" boxes hidden, stage bar full width with the current stage scrolled into view.
+- Problem wall: chips wrap instead of running off the edge. Light sections no longer use the white slide-over on phones.
+- AI section: the chat shows in full straight away on phones.
+- Receipts: yellow "Swipe to see more results" hint that nudges once.
+- Creative: two rings spinning in opposite directions, auto-rotating on phones, tighter spacing.
+- Kevin's photo: the "Six questions" tag moved below his face.
+- Speed: three.js trimmed to what the money layer uses (~420 KB to ~130 KB gzipped, served from /assets), 3D starts after the page loads, bill textures 1600 to 800 px (536 KB to 142 KB), fewer font weights. The 3D money stays on phones.
+- Ticker: "YLD" label now "RESULTS".
+- Next: review the PR, merge to main to go live. Text corrections come next.
+
 ## v6 (in progress, Dec 2026): fixes from the V3 feedback
 
 - Journey tunnel: each of the 8 stages gets about 60% more scroll room and holds longer before flying to the next. The stage names at the top (See, Search, Ask...) are now clickable and jump to that stage.

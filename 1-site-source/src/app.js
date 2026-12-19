@@ -126,7 +126,7 @@
   }
   async function playChat(i){
     const run = ++chatRun, c = CHATS[i], live = () => run === chatRun;
-    if (REDUCED){ showFinal(i); return; }
+    if (REDUCED || MOBILE){ showFinal(i); return; }   // phones: the whole answer at once, no typing to wait for
     setTab(i);
     userEl.style.visibility = 'hidden'; aEl.innerHTML = ''; stEl.hidden = true;
     actEl.classList.add('is-off'); adEl.classList.add('is-off');
@@ -218,41 +218,45 @@
     if (window.__lenis) window.__lenis.scrollTo($('#receipts .sechead'), {offset:-90, duration:1.4, onComplete:go}); else { $('#receipts').scrollIntoView({behavior:'smooth'}); setTimeout(go, 700); }
   }));
 
-  /* ---------------- creative cylinder ---------------- */
-  const cyl = $('#cyl'), cylRotEl = cyl && $('.cyl__rot', cyl), cylCards = cyl ? $$('.cyl__card', cyl) : [];
-  const CYL = { rot:0, vel:.045, scroll:0, R:600, drag:false, lastX:0, inView:false, last:null, warp:0, hover:false, holdUntil:0 };
-  function layoutCyl(){
-    if (!cyl) return;
-    const cw = cylCards[0].offsetWidth || 240, N = cylCards.length;
-    CYL.R = Math.round(N * (cw + 20) / (2*Math.PI));
-    cylCards.forEach((c, i) => { c._a = i*360/N; c.style.transform = `translate(-50%,-50%) rotateY(${c._a}deg) translateZ(${CYL.R}px)`; });
-    CYL.last = null; CYL.inView = true; renderCyl(true);
+  /* ---------------- creative cylinders: two rings turning in opposite directions ---------------- */
+  const CYLS = $$('.cyl').map((el, k) => ({ el, rotEl:$('.cyl__rot', el), cards:$$('.cyl__card', el), dir: el.classList.contains('cyl--rev') ? -1 : 1,
+    rot:k*18, vel:0, scroll:0, R:600, drag:false, lastX:0, inView:false, last:null, warp:0, hover:false, holdUntil:0 }));
+  const CYL_SPEED = MOBILE ? .16 : .06;   // degrees a frame; phones turn faster so the ring visibly moves on its own
+  function layoutCyl(C){
+    const cw = C.cards[0].offsetWidth || 240, N = C.cards.length;
+    C.R = Math.round(N * (cw + 20) / (2*Math.PI));
+    C.cards.forEach((c, i) => { c._a = i*360/N; c.style.transform = `translate(-50%,-50%) rotateY(${c._a}deg) translateZ(${C.R}px)`; });
+    C.last = null; C.inView = true; renderCyl(C, true);
   }
-  function renderCyl(force){
-    if (!cyl) return;
-    if (!force){ const b = cyl.getBoundingClientRect(); CYL.inView = b.bottom > -100 && b.top < innerHeight + 100; }
-    if (!CYL.inView) return;
-    if (!CYL.drag){ const hold = CYL.hover || performance.now() < CYL.holdUntil; CYL.rot += CYL.vel; CYL.vel += ((hold ? 0 : .045) - CYL.vel) * (hold ? .08 : .03); }   // v6: stays still while someone looks
-    CYL.warp += (clamp((YS.velocity || 0) * .45, -12, 12) - CYL.warp) * .12;     // the ring tilts with scroll speed
-    const r = CYL.rot + CYL.scroll, key = r + CYL.warp*7;
-    if (CYL.last !== null && Math.abs(key - CYL.last) < .02) return;
-    CYL.last = key;
-    cylRotEl.style.transform = `translateZ(${-CYL.R}px) rotateX(${(-4 - CYL.warp).toFixed(2)}deg) rotateY(${r.toFixed(2)}deg)`;
-    cylCards.forEach(c => {
+  function renderCyl(C, force){
+    if (!force){ const b = C.el.getBoundingClientRect(); C.inView = b.bottom > -100 && b.top < innerHeight + 100; }
+    if (!C.inView) return;
+    const auto = CYL_SPEED * C.dir;
+    if (!C.drag){ const hold = C.hover || performance.now() < C.holdUntil; C.rot += C.vel; C.vel += ((hold ? 0 : auto) - C.vel) * (hold ? .08 : .03); }   // stays still while someone looks
+    C.warp += (clamp((YS.velocity || 0) * .45, -12, 12) - C.warp) * .12;     // the ring tilts with scroll speed
+    const r = C.rot + C.scroll*C.dir, key = r + C.warp*7;
+    if (C.last !== null && Math.abs(key - C.last) < .02) return;
+    C.last = key;
+    C.rotEl.style.transform = `translateZ(${-C.R}px) rotateX(${(-4 - C.warp).toFixed(2)}deg) rotateY(${r.toFixed(2)}deg)`;
+    C.cards.forEach(c => {
       const a = ((c._a + r) % 360 + 360) % 360, cos = Math.cos(a*Math.PI/180);
       const dim = +(.7 - .7*Math.max(0, cos)).toFixed(2);
       if (c._dim !== dim){ c._dim = dim; c.style.setProperty('--dim', dim); }
     });
   }
-  if (cyl && !REDUCED){
-    layoutCyl(); addEventListener('resize', layoutCyl);
-    cyl.addEventListener('pointerdown', e => { CYL.drag = true; CYL.lastX = e.clientX; CYL.vel = 0; cyl.classList.add('drag'); cyl.setPointerCapture && cyl.setPointerCapture(e.pointerId); });
-    cyl.addEventListener('pointermove', e => { if (!CYL.drag) return; const dx = e.clientX - CYL.lastX; CYL.lastX = e.clientX; CYL.rot += dx*.18; CYL.vel = dx*.18; });
-    const end = () => { if (!CYL.drag) return; CYL.drag = false; cyl.classList.remove('drag'); CYL.vel = Math.max(-4, Math.min(4, CYL.vel)); CYL.holdUntil = performance.now() + 5000; };
-    cyl.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') CYL.hover = true; });
-    cyl.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') CYL.hover = false; });
-    cyl.addEventListener('pointerup', end); cyl.addEventListener('pointercancel', end); cyl.addEventListener('lostpointercapture', end);
-    (function loop(){ renderCyl(); requestAnimationFrame(loop); })();
+  if (CYLS.length && !REDUCED){
+    CYLS.forEach(C => {
+      layoutCyl(C); C.vel = CYL_SPEED * C.dir;
+      const cyl = C.el;
+      cyl.addEventListener('pointerdown', e => { C.drag = true; C.lastX = e.clientX; C.vel = 0; cyl.classList.add('drag'); cyl.setPointerCapture && cyl.setPointerCapture(e.pointerId); });
+      cyl.addEventListener('pointermove', e => { if (!C.drag) return; const dx = e.clientX - C.lastX; C.lastX = e.clientX; C.rot += dx*.18; C.vel = dx*.18; });
+      const end = () => { if (!C.drag) return; C.drag = false; cyl.classList.remove('drag'); C.vel = Math.max(-4, Math.min(4, C.vel)); C.holdUntil = performance.now() + (MOBILE ? 2500 : 5000); };
+      cyl.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') C.hover = true; });
+      cyl.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') C.hover = false; });
+      cyl.addEventListener('pointerup', end); cyl.addEventListener('pointercancel', end); cyl.addEventListener('lostpointercapture', end);
+    });
+    addEventListener('resize', () => CYLS.forEach(layoutCyl));
+    (function loop(){ CYLS.forEach(C => renderCyl(C)); requestAnimationFrame(loop); })();
   }
 
   /* ---------------- nav theme + the story bar (works with or without motion) ---------------- */
@@ -324,17 +328,15 @@
   ScrollTrigger.create({ trigger:'#top', start:'top top', end:'bottom top', scrub:true, onUpdate:s => YS.heroOut = s.progress });
   gsap.to('.hero__stage', {yPercent:-12, opacity:.2, ease:'none', scrollTrigger:{trigger:'#top', start:'top top', end:'bottom top', scrub:true}});
 
-  /* the leak: each line tears in, then tears away */
+  /* the leak: each line glows in like an ember, then chars and burns away from the bottom up (CSS reads --heat, --blur, --char) */
   const lines = $$('.burn__lines li'), thesis = $('.burn__thesis');
   const burnEls = [...lines, thesis].filter(Boolean);
-  const SL = MOBILE ? 4 : 5, AMP = MOBILE ? 40 : 80;   // v6: calmer tears
-  const burnSl = burnEls.map(el => sliceify(el, SL));
   const burnTl = gsap.timeline({ defaults:{ease:'none'}, scrollTrigger:{
     trigger:'#problem', start:'top top', end:() => '+=' + vh()*(MOBILE?1.3:1.5), pin:true, scrub:.6,   // v6: was 2 / 2.4 screens
     onUpdate:s => { YS.burn = s.progress; } }});
-  const tearIn = (k, t) => { const s = burnSl[k]; burnTl.set(burnEls[k], {opacity:1}, t).fromTo(s, {x:i => offs(s.length, AMP)[i], opacity:0}, {x:0, opacity:1, duration:.5, stagger:.03, ease:'power3.out'}, t); };
-  const tearOut = (k, t) => { const s = burnSl[k]; burnTl.to(s, {x:i => offs(s.length, AMP*1.3)[i], opacity:0, duration:.42, stagger:.025, ease:'power2.in'}, t).set(burnEls[k], {opacity:0}, t + .6); };
-  tearOut(0, 1.9); tearIn(1, 2.35); tearOut(1, 4.1); tearIn(2, 4.55); tearOut(2, 6.2); tearIn(3, 6.65);
+  const burnIn = (k, t) => burnTl.fromTo(burnEls[k], {opacity:0, '--heat':1, '--blur':7, '--char':0}, {opacity:1, '--heat':0, '--blur':0, duration:.6, ease:'power2.out'}, t);
+  const burnOut = (k, t) => burnTl.fromTo(burnEls[k], {'--heat':0, '--char':0}, {'--heat':1, '--char':1, duration:.55, ease:'power1.in'}, t).to(burnEls[k], {opacity:0, duration:.15}, t + .5);
+  burnOut(0, 1.9); burnIn(1, 2.45); burnOut(1, 4.1); burnIn(2, 4.65); burnOut(2, 6.2); burnIn(3, 6.75);
   burnTl.to({}, {duration:.9}, 7.2);
 
   /* the turn: the promise lights up word by word as you read it */
@@ -344,18 +346,65 @@
   const pivTl = gsap.timeline({ defaults:{ease:'none'}, scrollTrigger:{
     trigger:'#pivot', start:'top top', end:() => '+=' + vh()*(MOBILE?1.2:1.4), pin:true, scrub:.6,   // v6: was 2 / 2.4 screens
     onUpdate:s => YS.pivot = s.progress }});
+  // the first line fully fades out before the headline comes in, so the two never overlap
   pivTl.fromTo('.pivot__a', {opacity:0, y:30}, {opacity:1, y:0, duration:1, ease:'power2.out'}, .2)
-    .fromTo('.pivot__b', {opacity:0, y:60, scale:.94}, {opacity:1, y:0, scale:1, duration:1.2, ease:'power2.out'}, 1.8)
-    .to('.pivot__a', {opacity:.35, duration:1}, 1.8)
-    .fromTo('.pivot__c', {opacity:0, y:24}, {opacity:1, y:0, duration:.6, ease:'power2.out'}, 3.2)
-    .fromTo(pw, {opacity:.16}, {opacity:1, duration:.25, stagger:2.2/Math.max(1, pw.length)}, 3.5)
+    .to('.pivot__a', {opacity:0, y:-24, duration:.6, ease:'power2.in'}, 1.7)
+    .fromTo('.pivot__b', {opacity:0, y:50, scale:.96}, {opacity:1, y:0, scale:1, duration:1.1, ease:'power2.out'}, 2.35)
+    .fromTo('.pivot__c', {opacity:0, y:24}, {opacity:1, y:0, duration:.6, ease:'power2.out'}, 3.4)
+    .fromTo(pw, {opacity:.16}, {opacity:1, duration:.25, stagger:2/Math.max(1, pw.length)}, 3.7)
     .to({}, {duration:1}, 6);
-  ScrollTrigger.create({ trigger:'#services', start:'top bottom', end:'top top', scrub:true,
-    onUpdate:s => YS.pivotOut = s.progress,
+  ScrollTrigger.create({ trigger:'#services', start:'top bottom', end:'top top',
     onLeave:() => { YS.glOn = false; }, onEnterBack:() => { YS.glOn = true; } });
 
+  /* the turn's growth chart: a glowing revenue line climbs past flat ad spend while you read */
+  const chart = $('.pivot__chart');
+  if (chart){
+    const cx = chart.getContext('2d'); let cW = 0, cH = 0, cDpr = 1, live = false, sparks = [];
+    const cResize = () => { cDpr = Math.min(devicePixelRatio || 1, 2); cW = chart.clientWidth; cH = chart.clientHeight; chart.width = Math.round(cW*cDpr); chart.height = Math.round(cH*cDpr); };
+    cResize(); addEventListener('resize', cResize);
+    const pv = $('#pivot'), pvBox = pv.parentElement.classList.contains('pin-spacer') ? pv.parentElement : pv;   // the pin spacer spans the whole pinned scroll
+    ScrollTrigger.create({ trigger:pvBox, start:'top bottom', end:'bottom top', onToggle:s => { live = s.isActive; } });
+    const N = 90, rev = u => .05 + .95*Math.pow(u, 2.1) - Math.sin(u*17)*.035*(1 - u);   // a few dips, then the climb
+    gsap.ticker.add(() => {
+      if (!live || !cW) return;
+      const e = smooth(.22, .86, YS.pivot), x0 = cW*.02, x1 = cW*.98, yb = cH*.94, yt = cH*.16;
+      const X = u => x0 + (x1 - x0)*u, Y = v => yb - (yb - yt)*v;
+      cx.setTransform(cDpr, 0, 0, cDpr, 0, 0); cx.clearRect(0, 0, cW, cH);
+      cx.globalAlpha = smooth(.05, .25, YS.pivot);
+      cx.strokeStyle = 'rgba(255,255,255,.06)'; cx.lineWidth = 1;
+      for (let i = 0; i < 4; i++){ const y = Y(i/3); cx.beginPath(); cx.moveTo(x0, y); cx.lineTo(x1, y); cx.stroke(); }
+      const fs = MOBILE ? 11 : 13;
+      cx.strokeStyle = 'rgba(255,255,255,.3)'; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(x0, Y(.12)); cx.lineTo(X(Math.max(e, .001)), Y(.14)); cx.stroke();
+      cx.font = `500 ${fs}px Geist, sans-serif`; cx.fillStyle = 'rgba(255,255,255,.45)'; cx.textAlign = 'left'; cx.fillText('Ad spend', x0, Y(.14) + fs + 6);
+      const m = Math.round(N*e);
+      if (m >= 2){
+        cx.lineCap = 'round'; cx.lineJoin = 'round';
+        for (const [w, a] of [[MOBILE ? 12 : 16, .1], [6, .22], [2.6, 1]]){
+          cx.strokeStyle = `rgba(255,212,59,${a})`; cx.lineWidth = w; cx.beginPath();
+          for (let i = 0; i <= m; i++){ const u = i/N; cx[i ? 'lineTo' : 'moveTo'](X(u), Y(rev(u))); }
+          cx.stroke();
+        }
+        const hx = X(m/N), hy = Y(rev(m/N));
+        if (e < 1){
+          const g = cx.createRadialGradient(hx, hy, 0, hx, hy, 20); g.addColorStop(0, 'rgba(255,244,200,1)'); g.addColorStop(.3, 'rgba(255,212,59,.7)'); g.addColorStop(1, 'rgba(255,212,59,0)');
+          cx.fillStyle = g; cx.beginPath(); cx.arc(hx, hy, 20, 0, 7); cx.fill();
+          if (sparks.length < 60) sparks.push({x:hx, y:hy, vx:(Math.random() - .5)*.8, vy:-(.4 + Math.random()), l:1});
+        }
+      }
+      for (let i = sparks.length - 1; i >= 0; i--){ const p = sparks[i]; p.x += p.vx; p.y += p.vy; p.l -= .025; if (p.l <= 0){ sparks.splice(i, 1); continue; }
+        cx.fillStyle = `rgba(255,${150 + p.l*80 | 0},40,${p.l})`; cx.beginPath(); cx.arc(p.x, p.y, 1.6, 0, 7); cx.fill(); }
+      const done = smooth(.84, .92, YS.pivot);
+      if (done > 0){
+        cx.globalAlpha = done; cx.textAlign = 'right'; cx.fillStyle = '#3CCB7F';
+        cx.font = `800 ${MOBILE ? 24 : 34}px Archivo, sans-serif`; cx.fillText('5.5x', x1, yt - (MOBILE ? 22 : 30));
+        cx.font = `500 ${fs}px Geist, sans-serif`; cx.fillText('on ad spend', x1, yt - 6);
+      }
+      cx.globalAlpha = 1;
+    });
+  }
+
   /* ---------------- the whole journey: fly through the funnel ---------------- */
-  const jPin = $('.journey__pin'), stages = $$('.stage'), jEnd = $('.journey__end'), rings = $$('.tunnel i'), track = $$('.journey__track span');
+  const jPin = $('.journey__pin'), stages = $$('.stage'), jEnd = $('.journey__end'), rings = $$('.tunnel i'), track = $$('.journey__track span'), trackEl = $('.journey__track');
   if (jPin && stages.length){
     const N = stages.length, J = { p:-.35, target:-.35, vel:0, on:false };
     const place = (el, d, exit) => {
@@ -380,6 +429,7 @@
       });
       const cur = Math.round(clamp(p, 0, N-1)), ended = p > N - .45;
       track.forEach((t, i) => { t.classList.toggle('on', !ended && i === cur); t.classList.toggle('done', ended || i < cur); });
+      if (MOBILE && trackEl && cur !== J.shown){ J.shown = cur; const t = track[cur]; trackEl.scrollTo({left: t.offsetLeft - (trackEl.clientWidth - t.offsetWidth)/2, behavior:'smooth'}); }
     };
     // v6: more scroll room per stage (was .62/.7 of a screen) and a longer hold, so each stage settles before the next
     const jST = ScrollTrigger.create({ trigger:jPin, start:'top top', end:() => '+=' + vh()*(N*(MOBILE ? 1 : 1.1) + 1), pin:true, anticipatePin:1,
@@ -450,9 +500,11 @@
   if (rh){ const s = sliceify(rh, MOBILE ? 5 : 8); gsap.fromTo(s, {x:i => offs(s.length, MOBILE ? 60 : 160)[i], opacity:0}, {x:0, opacity:1, duration:1, stagger:.05, ease:'power4.out', scrollTrigger:{trigger:rh, start:'top 85%', once:true}}); }
   gsap.from('.receipt', {y:90, opacity:0, stagger:.08, duration:1, ease:'power3.out', clearProps:'transform,opacity',
     scrollTrigger:{trigger:'#rail', start:'top 85%', once:true}, onComplete:coverflow});
+  /* show that the receipts swipe: a little nudge sideways the first time they come into view */
+  if (rail) ScrollTrigger.create({ trigger:'#rail', start:'top 60%', once:true, onEnter:() => setTimeout(() => { rail.classList.add('nudge'); setTimeout(() => rail.classList.remove('nudge'), 2200); }, 1200) });
 
   /* cylinder turns as you scroll past it */
-  if (cyl) ScrollTrigger.create({ trigger:'#work', start:'top bottom', end:'bottom top', scrub:true, onUpdate:s => CYL.scroll = -s.progress*120 });
+  if (CYLS.length) ScrollTrigger.create({ trigger:'#work', start:'top bottom', end:'bottom top', scrub:true, onUpdate:s => CYLS.forEach(C => C.scroll = -s.progress*120) });
 
   /* team lineup pans sideways as the section passes */
   const lineup = $('#lineup');
@@ -481,7 +533,7 @@
   $$('.sechead .lead').forEach(l => gsap.from(l, {y:24, opacity:0, duration:1, ease:'power3.out', scrollTrigger:{trigger:l, start:'top 90%', once:true}}));
 
   /* chapter change: light sections open out of the dark like a window */
-  $$('#problems, #ai-search, #clarity, #fit').forEach(el => {
+  if (!MOBILE) $$('#problems, #ai-search, #clarity, #fit').forEach(el => {   // phones: no white box sliding over the previous section
     gsap.fromTo(el, {clipPath:'inset(0% 5% 0% 5% round 48px)'}, {clipPath:'inset(0% 0% 0% 0% round 0px)', ease:'none',
       scrollTrigger:{ trigger:el, start:'top bottom', end:'top 30%', scrub:true }});
   });

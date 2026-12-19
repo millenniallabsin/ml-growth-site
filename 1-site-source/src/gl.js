@@ -1,10 +1,15 @@
-/* Yield — WebGL layer: floating notes, the burn, the curtain note, and the thrust line.
+/* Yield — WebGL layer: floating notes, the burn, and the money that comes back at the form.
    Reads scroll state from window.YS (written by app.js). */
 import * as THREE from 'three';
 
 const YS = window.YS || { mobile:false, reduced:false };
 const canvas = document.getElementById('gl');
-if (!YS.reduced && canvas) start().catch(err => { console.warn('[yield gl]', err); canvas.style.display = 'none'; });
+/* speed: let the headline and button paint first, then start the 3D on the next idle moment */
+const boot = () => start().catch(err => { console.warn('[yield gl]', err); canvas.style.display = 'none'; });
+if (!YS.reduced && canvas){
+  const later = cb => ('requestIdleCallback' in window) ? requestIdleCallback(cb, {timeout:900}) : setTimeout(cb, 250);
+  if (document.readyState === 'complete') later(boot); else addEventListener('load', () => later(boot), {once:true});
+}
 
 async function start(){
   let renderer;
@@ -167,8 +172,9 @@ async function start(){
 
   /* ---------------- floating notes ---------------- */
   const cloud = new THREE.Group(); scene.add(cloud);
+  // phones: the notes frame the headline like a window, top corners, both sides and the bottom corners, never behind the nav
   const SLOTS = YS.mobile ? [
-    [-.55,.8,-1.4],[.5,.72,-.4],[.02,.94,-3.6],[-.42,.58,-4.8],[.86,.56,-2.8],[.9,.92,-4.8]
+    [-.55,.76,-1.6],[.6,.72,-2.3],[-1.18,.04,-2.2],[1.18,-.06,-1.9],[-.58,-.72,-2.3],[.62,-.76,-1.6]
   ] : [
     [.84,.46,.2],[-.84,.34,-.3],[.97,-.18,-1.3],[-.98,-.3,-1.1],[.8,-.66,-.2],[-.78,-.7,.1],
     [.6,.94,-3.4],[-.58,.95,-3.8],[.28,.98,-6.2],[-.2,-.95,-6.4],[.02,.99,-7.4]
@@ -177,7 +183,7 @@ async function start(){
   const order = SLOTS.map((_,i) => i).sort(() => Math.random()-.5);
   SLOTS.forEach((s, i) => {
     const n = makeNote(Math.random()*10, YS.mobile ? 120 : 240, YS.mobile ? 26 : 30);
-    const sc = (YS.mobile ? .56 : .86) * (.85 + Math.random()*.45);
+    const sc = (YS.mobile ? .5 : .86) * (.85 + Math.random()*.45);
     n.scale.setScalar(sc);
     const side = Math.floor(Math.random()*4), t = Math.random();
     const ig = side===0 ? [t,0] : side===1 ? [t,1] : side===2 ? [0,t] : [1,t];
@@ -240,71 +246,6 @@ async function start(){
     transparent:true, premultipliedAlpha:true, depthWrite:false, blending:THREE.AdditiveBlending
   });
   const amb = new THREE.Points(ambGeo, ambMat); amb.frustumCulled = false; amb.renderOrder = 3; scene.add(amb);
-
-  /* ---------------- thrust: embers gather into one direction ---------------- */
-  const TH = YS.mobile ? 800 : 1800;
-  const thGeo = new THREE.BufferGeometry();
-  { const p = new Float32Array(TH*3), t = new Float32Array(TH), r = new Float32Array(TH*3);
-    for (let i=0;i<TH;i++){ t[i]=Math.random(); r[i*3]=Math.random(); r[i*3+1]=Math.random(); r[i*3+2]=Math.random(); }
-    thGeo.setAttribute('position', new THREE.BufferAttribute(p,3)); thGeo.setAttribute('aT', new THREE.BufferAttribute(t,1)); thGeo.setAttribute('aR', new THREE.BufferAttribute(r,3)); }
-  const CURVE = `
-    vec2 curve(float t){
-      float x = mix(-.47, .47, t) * uView.x;
-      float y = mix(-.36, .42, pow(t, uPow)) * uView.y;
-      return vec2(x, y);
-    }`;
-  const thMat = new THREE.ShaderMaterial({
-    uniforms:{ uTime:{value:0}, uView:{value:new THREE.Vector2()}, uGather:{value:0}, uReveal:{value:0}, uAlpha:{value:0}, uLift:{value:0}, uPR:UPR, uPow:{value:YS.mobile ? 3.6 : 2.4} },
-    vertexShader:`
-      uniform float uTime, uGather, uReveal, uLift, uPR, uPow; uniform vec2 uView;
-      attribute float aT; attribute vec3 aR; varying float vHead; varying float vT; varying float vG; varying float vR; varying float vVis;
-      ${CURVE}
-      void main(){
-        float tt = fract(aT + uTime*.05);
-        float head = max(uReveal, .02);
-        float isHead = step(aR.y, .1);
-        float tc = mix(min(tt, head), head, isHead);
-        float onCurve = mix(step(tt, head), 1., isHead);
-        vec2 c = curve(tc);
-        vec2 dir = normalize(curve(min(tc+.01, 1.)) - c + 1e-5);
-        vec2 nrm = vec2(-dir.y, dir.x);
-        float hj = fract(aR.y*37.);
-        float spread = mix(.05 + .05*tc, .05 + .2*hj, isHead);
-        vec2 target = c + nrm*(aR.x-.5)*spread*2. - dir*isHead*fract(aR.z*13.)*.5;
-        vec3 sc = vec3((aR.x-.5)*uView.x*1.1, (fract(aR.y + uTime*.02*(.5+aR.z)) - .5)*uView.y*1.1, (aR.z-.5)*3.);
-        float g = smoothstep(0., 1., clamp(uGather*1.3 - aR.z*.3, 0., 1.));
-        vec3 p = mix(sc, vec3(target, (aR.z-.5)*.15), g);
-        p.y += uLift;
-        vec4 mv = modelViewMatrix * vec4(p, 1.);
-        gl_Position = projectionMatrix * mv;
-        vHead = isHead * g; vT = tt; vG = g; vR = aR.x;
-        vVis = mix(1., onCurve, g);
-        gl_PointSize = uPR * mix(10., mix(6. + 4.*tc, 7. + 9.*hj, isHead), g) * (10. / -mv.z);
-      }`,
-    fragmentShader:`
-      uniform float uTime, uAlpha; varying float vHead; varying float vT; varying float vG; varying float vR; varying float vVis;
-      void main(){
-        float r = length(gl_PointCoord-.5); float disc = smoothstep(.5,0.,r);
-        vec3 ember = mix(vec3(1.,.38,.05), vec3(1.,.6,.15), vT);
-        vec3 gold = mix(vec3(1.,.7,.12), vec3(1.,.86,.28), vT);
-        vec3 trail = mix(ember, gold, vG);
-        vec3 col = mix(trail, vec3(1.,.95,.66), vHead);
-        float fl = .65 + .35*sin(uTime*14. + vR*80.);
-        float a = disc * uAlpha * fl * vVis * mix(smoothstep(0., .05, vT), .55, vHead) * mix(.55, 1., vG);
-        gl_FragColor = vec4(col*a, a*.3);
-      }`,
-    transparent:true, premultipliedAlpha:true, depthWrite:false, blending:THREE.AdditiveBlending
-  });
-  const thrust = new THREE.Points(thGeo, thMat); thrust.frustumCulled = false; thrust.renderOrder = 4; scene.add(thrust);
-
-  // a crisp core line under the particles
-  const SEG = 220;
-  const lineGeo = new THREE.BufferGeometry();
-  lineGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(SEG*3), 3));
-  const lineMat = new THREE.LineBasicMaterial({ color:0xffd43b, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false });
-  const coreLine = new THREE.Line(lineGeo, lineMat); coreLine.frustumCulled = false; scene.add(coreLine);
-  const POW = YS.mobile ? 3.6 : 2.4;
-  function curveJS(t){ return [ (-.47 + .94*t)*viewW, (-.36 + .78*Math.pow(t, POW))*viewH ]; }
 
   /* ---------------- the lens: barrel distortion, colour fringing, and a loupe that follows the cursor ---------------- */
   const rt = new THREE.WebGLRenderTarget(4, 4, { samples: YS.mobile ? 0 : 4 });
@@ -388,12 +329,16 @@ async function start(){
       const u = n.userData;
       const local = clamp((b - u.start) / .3, 0, 1.35);
       const x = u.nx * halfW(u.z), y0 = u.ny * halfH(u.z);
-      const fall = Math.pow(b, 1.25) * viewH * .55 * u.fall;
+      // as a note starts to burn it drifts in behind the line being read, so the burn happens mid-screen (most of all on phones)
+      const pull = smooth(-.15, .2, (b - u.start) / .3) * smooth(0, .03, b) * (YS.mobile ? 1 : .45) * (local < 1.34 ? 1 : 0);
+      const fall = Math.pow(b, 1.25) * viewH * .55 * u.fall * (1 - pull*.85);
       const ar = ease(clamp((t - INTRO - u.delay) / 1.5));
       const fx = u.from[0]*viewW*.6, fy = u.from[1]*viewH*.6, fz = u.from[2];
+      // past the hero the notes keep drifting down through the client logos instead of lifting away, so the screen is never empty
+      const px = x + (u.nx*.32*halfW(u.z) - x)*pull, py = y0 - ho*viewH*.07 + ((u.ny*.12 - (YS.mobile?.4:.04))*halfH(u.z) - y0)*pull;
       n.position.set(
-        (x + Math.sin(t*.35 + u.ph)*.12)*ar + fx*(1-ar),
-        (y0 + Math.sin(t*.5 + u.ph)*.14 + ho*viewH*.22 - fall)*ar + fy*(1-ar),
+        (px + Math.sin(t*.35 + u.ph)*.12)*ar + fx*(1-ar),
+        (py + Math.sin(t*.5 + u.ph)*.14 - fall)*ar + fy*(1-ar),
         (u.z + Math.sin(t*.3 + u.ph)*.2)*ar + fz*(1-ar)
       );
       n.rotation.set(
@@ -408,28 +353,13 @@ async function start(){
       if (n.visible) anyNote = true;
     }
 
-    /* ambient embers: after the burn, through the calculator, fading as the thrust takes over */
+    /* ambient embers: after the burn, fading out through the turn */
     ambMat.uniforms.uTime.value = t;
     ambMat.uniforms.uView.value.set(viewW, viewH);
     ambMat.uniforms.uMouse.value.set(mx*viewW*.5, my*viewH*.5);
     const ambA = smooth(.55, .9, b) * (1 - smooth(.35, .75, YS.pivot));
     ambMat.uniforms.uAlpha.value = ambA;
     amb.visible = ambA > .01;
-
-    /* thrust */
-    const p = YS.pivot, out = YS.pivotOut;
-    const gather = smooth(.05, .45, p), reveal = smooth(.15, .8, p);
-    const thA = smooth(0, .15, p) * (1 - smooth(.5, 1, out));
-    const lift = out * viewH;
-    const TU = thMat.uniforms;
-    TU.uTime.value = t; TU.uView.value.set(viewW, viewH); TU.uGather.value = gather; TU.uReveal.value = reveal;
-    TU.uAlpha.value = thA; TU.uLift.value = lift;
-    thrust.visible = thA > .01;
-    const lp = lineGeo.attributes.position.array;
-    for (let i=0;i<SEG;i++){ const [x,y] = curveJS(i/(SEG-1) * reveal); lp[i*3]=x; lp[i*3+1]=y+lift; lp[i*3+2]=0; }
-    lineGeo.attributes.position.needsUpdate = true;
-    lineMat.opacity = smooth(.45, .75, gather) * thA * .9;
-    coreLine.visible = lineMat.opacity > .01;
 
     /* friends arrive as the closing section comes in */
     const cp = YS.cta || 0; let anyFriend = false;
@@ -442,7 +372,7 @@ async function start(){
       const U = n.material.uniforms; U.uOpacity.value = smooth(0, .2, a); U.uTime.value = t + u.ph; U.uBurn.value = 0; U.uFlutter.value = 1 + vel;
     }
 
-    if (!anyNote && !anyFriend && !amb.visible && !thrust.visible && ho > .99 && b > .99){ renderer.clear(); return; }
+    if (!anyNote && !anyFriend && !amb.visible && ho > .99 && b > .99){ renderer.clear(); return; }
     present(t, vel);
   }
   if (window.gsap) gsap.ticker.add(frame);
