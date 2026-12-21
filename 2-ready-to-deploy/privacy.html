@@ -810,6 +810,15 @@ background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-r
 .journey.is-flat .stage__art > *{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;box-shadow:none;transform:none!important}
 .journey.is-flat .stage__art img,.journey.is-flat .stage__ph{width:34vw;max-width:170px}
 .journey.is-flat .stage__ph{padding:10px;gap:6px}
+.journey.is-flat .stage__art > :first-child{transform:rotate(-5deg) translateY(6px)!important}
+.journey.is-flat .stage__art > :nth-child(2){transform:rotate(3.5deg) translateY(-8px)!important}
+.journey.is-flat .stage:nth-child(2n) .stage__art > :first-child{transform:rotate(3deg) translateY(-6px)!important}
+.journey.is-flat .stage:nth-child(2n) .stage__art > :nth-child(2){transform:rotate(-6deg) translateY(10px)!important}
+.journey.is-flat .stage:nth-child(3n) .stage__art > :first-child{transform:rotate(-2deg) translateY(12px)!important}
+.journey.is-flat .stage:nth-child(3n) .stage__art > :nth-child(2){transform:rotate(7deg) translateY(-4px)!important}
+.journey.is-flat .stage .stage__art:has(.stage__mock--q) > :first-child{transform:rotate(-3deg) translateX(-14px)!important}
+.journey.is-flat .stage .stage__art:has(.stage__mock--q) > :nth-child(2){transform:rotate(2.5deg) translateX(16px)!important}
+.journey.is-flat .stage__art > *{box-shadow:0 18px 40px -18px rgba(0,0,0,.9)}
 .journey.is-flat .stage__ph b{font-size:.74rem}
 .journey.is-flat .stage__ph span{font-size:.52rem}
 .journey.is-flat .stage__mock--search{width:60vw}

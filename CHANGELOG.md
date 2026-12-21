@@ -2,6 +2,12 @@
 
 Newest first. Add an entry for every change you hand back: the date, what changed, and anything someone has to do next (deploy, approve, connect).
 
+## v8.1, 21 Dec 2026: tweaks
+
+- The money is fully gone before the turn: it stops falling after the pain lines and fades out during "More ad spend isn't always the answer", so "We run the whole journey" opens on a clean screen with only the growth line.
+- Hero notes are scattered instead of sitting in an oval: one behind "Creative", one peeking out behind the Get Quote button, the rest at uneven spots.
+- Journey cards on phones: the two pictures on each card sit at irregular angles and heights.
+
 ## v8, 21 Dec 2026: mobile feedback round two
 
 - Hero money: no fly-in. The notes fade in and float where they are. The first swipe lets them go and they fall like paper: each one sways, tilts and tumbles at its own pace, with motion blur along the way it moves, and a hard swipe pushes them down faster. They keep falling behind the leak lines, then clear before the turn.
