@@ -2,6 +2,20 @@
 
 Newest first. Add an entry for every change you hand back: the date, what changed, and anything someone has to do next (deploy, approve, connect).
 
+## v8, 21 Dec 2026: mobile feedback round two
+
+- Hero money: no fly-in. The notes fade in and float where they are. The first swipe lets them go and they fall like paper: each one sways, tilts and tumbles at its own pace, with motion blur along the way it moves, and a hard swipe pushes them down faster. They keep falling behind the leak lines, then clear before the turn.
+- Burning removed everywhere: no burning notes, no ember text, no glowing red specks after the leak. The leak lines now simply rise in and out.
+- The turn: "First, fix where customers drop off." is already on screen as the section arrives, so there is no empty black screen to wait through. The turn and the leak are shorter to scroll.
+- Journey on phones: the 3D tunnel is replaced by a row of cards you swipe left and right, with the stage names (See, Search, Ask...) as tabs above. About eight screens less scrolling. Desktop keeps the tunnel.
+- Image placeholders are back on the journey cards ("Image coming soon"), so you can see where each creative goes.
+- Problem wall: 12 problems cut to 8. Removed: "The more I spend, the worse it gets.", "I want to show up first on Google.", "My followers don't turn into customers.", "I've already tried three agencies."
+- AI stats: four tiles, 2 x 2 on phones.
+- Creative work on phones: two flat rows you swipe sideways (no 3D ring, no up-and-down tilt when held). Receipts lose the 3D tilt on phones.
+- Four moves: 2 x 2 tiles on phones (Audit, Plan on top; Launch, Compound below).
+- Speed on phones: the money layer draws straight to the screen (no lens pass), fewer 3D effects while scrolling. three-lite rebuilt with the classes gl.js now uses.
+- Next: team section changes (waiting on what to change). Merge to main to go live.
+
 ## v7, 19 Dec 2026: mobile design corrections (15 screenshots)
 
 - Hero: centred, smaller headline on phones; the floating notes now frame the text (top, sides, bottom) instead of sitting on it, and keep drifting down past the client logos.
