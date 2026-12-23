@@ -737,11 +737,7 @@ body{font-size:1rem}
 .receipts .sechead h2{font-size:clamp(3.2rem,20vw,5rem)}
 .fitquote{border-radius:22px}
 }
-.burn__lines li,.burn__thesis{--heat:0;--blur:0;--char:0;color:#fff;color:color-mix(in srgb,#fff,#ff8a2a calc(var(--heat) * 100%));
-filter:blur(calc(var(--blur) * 1px));
-text-shadow:0 0 calc(var(--heat) * 30px) rgba(255,110,20,calc(var(--heat) * .9)),0 6px 40px rgba(0,0,0,.6);
--webkit-mask-image:linear-gradient(to top,transparent calc(var(--char) * 125% - 25%),#000 calc(var(--char) * 125%));
-mask-image:linear-gradient(to top,transparent calc(var(--char) * 125% - 25%),#000 calc(var(--char) * 125%))}
+.burn__lines li,.burn__thesis{color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.6)}
 .pivot__ab{display:grid;justify-items:center;gap:20px}
 html.js:not(.rm) .pivot__ab > *{grid-area:1/1;align-self:center}
 .pivot__pin{align-items:flex-start}
@@ -749,7 +745,6 @@ html.js:not(.rm) .pivot__ab > *{grid-area:1/1;align-self:center}
 .pivot__b{font-size:clamp(3rem,6.6vw,7rem)}
 .pivot__chart{position:absolute;left:0;right:0;margin-inline:auto;bottom:9vh;height:40vh;width:min(1120px,calc(100% - 2*var(--gutter)));z-index:21;pointer-events:none}
 html.rm .pivot__chart,html:not(.js) .pivot__chart{display:none}
-.stage__ph{display:none!important}
 .rail__hint{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:9px 16px;border-radius:999px;background:var(--sun);color:#000;font:600 .88rem var(--f-body)}
 .rail__hint svg{width:15px;height:15px}
 .rail.nudge .receipt{animation:railNudge 1.1s var(--ease) 2}
@@ -773,7 +768,6 @@ html.rm .pivot__chart,html:not(.js) .pivot__chart{display:none}
 .journey__pin{margin-top:0}
 .stage{top:50%}
 .stage__art{position:relative;inset:auto;display:flex;justify-content:center;align-items:center;gap:12px;margin:0 auto 18px;min-height:0}
-.stage__art:not(:has(> :not(.stage__ph))){display:none}
 .stage__art > *{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important}
 .stage__art > :first-child{transform:rotate(-4deg)}
 .stage__art > :nth-child(2){transform:rotate(4deg)}
@@ -802,6 +796,60 @@ html.rm .pivot__chart,html:not(.js) .pivot__chart{display:none}
 }
 @media (min-width:641px) and (max-width:1280px){.cta__kevin figcaption{left:calc(100% - 6px);top:46%}}
 @media (min-width:641px){.cyl + .cyl{margin-top:-40px}}
+.stats > div{background:var(--mist);border-radius:18px;padding:22px 16px}
+.stage__ph{background:rgba(255,255,255,.05)}
+.journey.is-flat .journey__pin{height:auto;overflow:visible;perspective:none;margin-top:22px;display:flex;flex-direction:column}
+.journey.is-flat .journey__track{order:-1}
+.journey.is-flat .warp,.journey.is-flat .tunnel{display:none}
+.journey.is-flat .journey__track{position:relative;left:auto;right:auto;top:auto;transform:none;margin:0 16px 14px;display:flex}
+.journey.is-flat .stages{position:static;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 8vw 18px;scrollbar-width:none;overscroll-behavior-x:contain;transform-style:flat}
+.journey.is-flat .stages::-webkit-scrollbar{display:none}
+.journey.is-flat .stage{position:relative;left:auto;top:auto;flex:0 0 84vw;width:84vw;transform:none!important;opacity:1!important;visibility:visible!important;scroll-snap-align:center;
+background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:18px 16px 22px;will-change:auto}
+.journey.is-flat .stage__art{position:relative;inset:auto;display:flex;justify-content:center;align-items:center;gap:10px;margin:0 auto 16px;min-height:0}
+.journey.is-flat .stage__art > *{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;box-shadow:none;transform:none!important}
+.journey.is-flat .stage__art img,.journey.is-flat .stage__ph{width:34vw;max-width:170px}
+.journey.is-flat .stage__ph{padding:10px;gap:6px}
+.journey.is-flat .stage__art > :first-child{transform:rotate(-5deg) translateY(6px)!important}
+.journey.is-flat .stage__art > :nth-child(2){transform:rotate(3.5deg) translateY(-8px)!important}
+.journey.is-flat .stage:nth-child(2n) .stage__art > :first-child{transform:rotate(3deg) translateY(-6px)!important}
+.journey.is-flat .stage:nth-child(2n) .stage__art > :nth-child(2){transform:rotate(-6deg) translateY(10px)!important}
+.journey.is-flat .stage:nth-child(3n) .stage__art > :first-child{transform:rotate(-2deg) translateY(12px)!important}
+.journey.is-flat .stage:nth-child(3n) .stage__art > :nth-child(2){transform:rotate(7deg) translateY(-4px)!important}
+.journey.is-flat .stage .stage__art:has(.stage__mock--q) > :first-child{transform:rotate(-3deg) translateX(-14px)!important}
+.journey.is-flat .stage .stage__art:has(.stage__mock--q) > :nth-child(2){transform:rotate(2.5deg) translateX(16px)!important}
+.journey.is-flat .stage__art > *{box-shadow:0 18px 40px -18px rgba(0,0,0,.9)}
+.journey.is-flat .stage__ph b{font-size:.74rem}
+.journey.is-flat .stage__ph span{font-size:.52rem}
+.journey.is-flat .stage__mock--search{width:60vw}
+.journey.is-flat .stage__mock--q,.journey.is-flat .stage__mock--a{max-width:34vw}
+.journey.is-flat .stage__art:has(.stage__mock--q){flex-direction:column;gap:8px}
+.journey.is-flat .stage__art:has(.stage__mock--q) > *{max-width:66vw}
+.journey.is-flat .stage h3{font-size:clamp(1.9rem,8.6vw,2.5rem);text-shadow:none}
+.journey.is-flat .stage__what{font-size:.96rem;text-shadow:none}
+.journey.is-flat .journey__end{position:relative;left:auto;top:auto;width:auto;transform:none!important;opacity:1!important;visibility:visible!important;margin:30px auto 10px;padding-inline:var(--gutter)}
+.journey.is-flat .journey__end h3{font-size:clamp(2rem,9vw,2.6rem)}
+.cyl.is-flat{height:auto;perspective:none;cursor:auto;touch-action:auto;margin-top:22px}
+.cyl.is-flat + .cyl.is-flat{margin-top:10px}
+.cyl.is-flat::before,.cyl.is-flat::after{display:none}
+.cyl.is-flat .cyl__rot{position:static;width:auto;height:auto;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gutter);transform:none!important;scrollbar-width:none;overscroll-behavior-x:contain}
+.cyl.is-flat .cyl__rot::-webkit-scrollbar{display:none}
+.cyl.is-flat .cyl__card{position:relative;flex:0 0 44vw;width:44vw;transform:none!important;scroll-snap-align:start;backface-visibility:visible}
+.cyl.is-flat .cyl__card::after{display:none}
+@media (max-width:640px){
+.stats{grid-template-columns:1fr 1fr;gap:10px;row-gap:10px}
+.stats > div{padding:16px 12px;border-radius:16px;gap:6px}
+.stats dt{font-size:1.9rem}
+.stats dd{font-size:.8rem;line-height:1.4}
+.stats cite{font-size:.56rem}
+.steps{grid-template-columns:1fr 1fr;gap:10px;row-gap:10px}
+.steps li{border-top:0;padding:12px 10px 16px;gap:8px;background:var(--mist);border-radius:18px}
+.steps li::after{display:none}
+.steps li::before{font-size:.66rem}
+.steps img{max-width:none;width:100%;border-radius:12px;margin-bottom:2px}
+.steps h3{font-size:1.35rem}
+.steps p{font-size:.84rem;line-height:1.45}
+}
 @media (prefers-reduced-motion:reduce){
 *{animation:none!important;transition:none!important}
 }
@@ -1055,16 +1103,12 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
       <ul class="pwall" role="list">
         <li><button type="button" class="pchip" id="pb0-tab" aria-controls="pb0" aria-pressed="true">My ads get clicks, not customers.</button></li>
         <li><button type="button" class="pchip" id="pb1-tab" aria-controls="pb1" aria-pressed="false">My business isn&#x27;t scaling after a point.</button></li>
-        <li><button type="button" class="pchip" id="pb2-tab" aria-controls="pb2" aria-pressed="false">The more I spend, the worse it gets.</button></li>
-        <li><button type="button" class="pchip" id="pb3-tab" aria-controls="pb3" aria-pressed="false">I get leads. Most of them are junk.</button></li>
-        <li><button type="button" class="pchip" id="pb4-tab" aria-controls="pb4" aria-pressed="false">My website gets traffic but no sales.</button></li>
-        <li><button type="button" class="pchip" id="pb5-tab" aria-controls="pb5" aria-pressed="false">I can&#x27;t tell which ads actually work.</button></li>
-        <li><button type="button" class="pchip" id="pb6-tab" aria-controls="pb6" aria-pressed="false">ChatGPT recommends my competitors, not me.</button></li>
-        <li><button type="button" class="pchip" id="pb7-tab" aria-controls="pb7" aria-pressed="false">I want to show up first on Google.</button></li>
-        <li><button type="button" class="pchip" id="pb8-tab" aria-controls="pb8" aria-pressed="false">People say my products are too expensive.</button></li>
-        <li><button type="button" class="pchip" id="pb9-tab" aria-controls="pb9" aria-pressed="false">My followers don&#x27;t turn into customers.</button></li>
-        <li><button type="button" class="pchip" id="pb10-tab" aria-controls="pb10" aria-pressed="false">My ads don&#x27;t work outside the big cities.</button></li>
-        <li><button type="button" class="pchip" id="pb11-tab" aria-controls="pb11" aria-pressed="false">I&#x27;ve already tried three agencies.</button></li>
+        <li><button type="button" class="pchip" id="pb2-tab" aria-controls="pb2" aria-pressed="false">I get leads. Most of them are junk.</button></li>
+        <li><button type="button" class="pchip" id="pb3-tab" aria-controls="pb3" aria-pressed="false">My website gets traffic but no sales.</button></li>
+        <li><button type="button" class="pchip" id="pb4-tab" aria-controls="pb4" aria-pressed="false">I can&#x27;t tell which ads actually work.</button></li>
+        <li><button type="button" class="pchip" id="pb5-tab" aria-controls="pb5" aria-pressed="false">ChatGPT recommends my competitors, not me.</button></li>
+        <li><button type="button" class="pchip" id="pb6-tab" aria-controls="pb6" aria-pressed="false">People say my products are too expensive.</button></li>
+        <li><button type="button" class="pchip" id="pb7-tab" aria-controls="pb7" aria-pressed="false">My ads don&#x27;t work outside the big cities.</button></li>
       </ul>
       <div class="pboard">
       <article class="ppanel" id="pb0" aria-labelledby="pb0-tab">
@@ -1080,64 +1124,40 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
         <div class="pproof"><p class="mono">Premium carpets &amp; rugs</p><p class="pproof__res">ROAS went from 5 to an average of 10.67.</p><a class="pproof__link" href="#receipt-003" data-receipt="003">See receipt No. 003 <span aria-hidden="true">→</span></a></div>
       </article>
       <article class="ppanel" id="pb2" aria-labelledby="pb2-tab" hidden>
-        <h3 class="ppanel__q">“The more I spend, the worse it gets.”</h3>
-        <p class="ppanel__first">Split the messaging by audience, bring past buyers back, and build lookalikes from your best customers, not all of them.</p>
-        <ul class="ppanel__levers" hidden><li>Paid ads</li></ul>
-        <div class="pproof"><p class="mono">Creative-education platform</p><p class="pproof__res">Signups went from 30 to 370 a day, at ₹180 each.</p><a class="pproof__link" href="#receipt-004" data-receipt="004">See receipt No. 004 <span aria-hidden="true">→</span></a></div>
-      </article>
-      <article class="ppanel" id="pb3" aria-labelledby="pb3-tab" hidden>
         <h3 class="ppanel__q">“I get leads. Most of them are junk.”</h3>
         <p class="ppanel__first">Make the form ask harder questions and move spend to where decision-makers actually are. Fewer leads, better ones.</p>
         <ul class="ppanel__levers" hidden><li>Paid ads</li><li>Website</li></ul>
         <div class="pproof"><p class="mono">B2B video production company</p><p class="pproof__res">36 qualified leads with ₹5L+ budgets, ₹20L+ closed in a month.</p><a class="pproof__link" href="#receipt-006" data-receipt="006">See receipt No. 006 <span aria-hidden="true">→</span></a></div>
       </article>
-      <article class="ppanel" id="pb4" aria-labelledby="pb4-tab" hidden>
+      <article class="ppanel" id="pb3" aria-labelledby="pb3-tab" hidden>
         <h3 class="ppanel__q">“My website gets traffic but no sales.”</h3>
         <p class="ppanel__first">Fix the store before buying more traffic: speed, product pages, checkout, and a reason to add one more item.</p>
         <ul class="ppanel__levers" hidden><li>Website</li></ul>
         <div class="pproof"><p class="mono">D2C natural hair care</p><p class="pproof__res">From zero sales to ₹10L in month one, on ₹2L of ad spend.</p><a class="pproof__link" href="#receipt-005" data-receipt="005">See receipt No. 005 <span aria-hidden="true">→</span></a></div>
       </article>
-      <article class="ppanel" id="pb5" aria-labelledby="pb5-tab" hidden>
+      <article class="ppanel" id="pb4" aria-labelledby="pb4-tab" hidden>
         <h3 class="ppanel__q">“I can&#x27;t tell which ads actually work.”</h3>
         <p class="ppanel__first">Server-side tracking into one dashboard, so every rupee is tied to an order, an enrolment or a lead.</p>
         <ul class="ppanel__levers" hidden><li>Measurement</li></ul>
         <div class="pproof"><p class="mono">D2C cookware &amp; home décor</p><p class="pproof__res">Fixed the tracking with a move to Shopify, then hit 7.66x ROAS.</p><a class="pproof__link" href="#receipt-002" data-receipt="002">See receipt No. 002 <span aria-hidden="true">→</span></a></div>
       </article>
-      <article class="ppanel" id="pb6" aria-labelledby="pb6-tab" hidden>
+      <article class="ppanel" id="pb5" aria-labelledby="pb5-tab" hidden>
         <h3 class="ppanel__q">“ChatGPT recommends my competitors, not me.”</h3>
         <p class="ppanel__first">Check what AI assistants say about your category today, then build the answer-first pages and mentions they quote.</p>
         <ul class="ppanel__levers" hidden><li>AEO + GEO</li></ul>
         <div class="pproof"><p class="mono">Your brand</p><p class="pproof__res">Your reply includes what ChatGPT and Google&#x27;s AI say about your category today.</p><a class="pproof__link" href="#start" data-to-form data-from-wall data-cta="problem-proof" data-where="problems">Get Quote <span aria-hidden="true">→</span></a></div>
       </article>
-      <article class="ppanel" id="pb7" aria-labelledby="pb7-tab" hidden>
-        <h3 class="ppanel__q">“I want to show up first on Google.”</h3>
-        <p class="ppanel__first">Fix the technical base, then build pages that answer what your buyers actually type, and earn the links that prove it.</p>
-        <ul class="ppanel__levers" hidden><li>SEO</li></ul>
-        <div class="pproof"><p class="mono">Your brand</p><p class="pproof__res">Your reply maps the searches worth winning first.</p><a class="pproof__link" href="#start" data-to-form data-from-wall data-cta="problem-proof" data-where="problems">Get Quote <span aria-hidden="true">→</span></a></div>
-      </article>
-      <article class="ppanel" id="pb8" aria-labelledby="pb8-tab" hidden>
+      <article class="ppanel" id="pb6" aria-labelledby="pb6-tab" hidden>
         <h3 class="ppanel__q">“People say my products are too expensive.”</h3>
         <p class="ppanel__first">Lead with your best products, show why they cost what they do, and bundle so the basket grows.</p>
         <ul class="ppanel__levers" hidden><li>Paid ads</li><li>Creative</li></ul>
         <div class="pproof"><p class="mono">D2C home décor</p><p class="pproof__res">ROAS went from 1.96 to 3.0 by leading with premium products.</p><a class="pproof__link" href="#receipt-008" data-receipt="008">See receipt No. 008 <span aria-hidden="true">→</span></a></div>
       </article>
-      <article class="ppanel" id="pb9" aria-labelledby="pb9-tab" hidden>
-        <h3 class="ppanel__q">“My followers don&#x27;t turn into customers.”</h3>
-        <p class="ppanel__first">Keep the content and build the bridge: retargeting, offers for followers, and WhatsApp and email that bring them back.</p>
-        <ul class="ppanel__levers" hidden><li>Paid ads</li><li>Retention</li></ul>
-        <div class="pproof"><p class="mono">D2C cookware &amp; home décor</p><p class="pproof__res">150K+ followers turned into a 7.66x ROAS store.</p><a class="pproof__link" href="#receipt-002" data-receipt="002">See receipt No. 002 <span aria-hidden="true">→</span></a></div>
-      </article>
-      <article class="ppanel" id="pb10" aria-labelledby="pb10-tab" hidden>
+      <article class="ppanel" id="pb7" aria-labelledby="pb7-tab" hidden>
         <h3 class="ppanel__q">“My ads don&#x27;t work outside the big cities.”</h3>
         <p class="ppanel__first">Go local: regional-language creatives, city-level targeting and a landing page that speaks the buyer&#x27;s language.</p>
         <ul class="ppanel__levers" hidden><li>Paid ads</li><li>Creative</li></ul>
         <div class="pproof"><p class="mono">EdTech platform, Tier 2 &amp; 3 India</p><p class="pproof__res">From ₹0 to ₹1.13 Cr in 13 months, at 9x ROAS.</p><a class="pproof__link" href="#receipt-001" data-receipt="001">See receipt No. 001 <span aria-hidden="true">→</span></a></div>
-      </article>
-      <article class="ppanel" id="pb11" aria-labelledby="pb11-tab" hidden>
-        <h3 class="ppanel__q">“I&#x27;ve already tried three agencies.”</h3>
-        <p class="ppanel__first">Start with an audit, not a retainer. We&#x27;ll tell you what went wrong, and whether we can fix it.</p>
-        <ul class="ppanel__levers" hidden><li>Audit first</li></ul>
-        <div class="pproof"><p class="mono">Wellness brand</p><p class="pproof__res">Came to us after a previous agency. 5x ROAS in two weeks.</p><a class="pproof__link" href="#receipt-007" data-receipt="007">See receipt No. 007 <span aria-hidden="true">→</span></a></div>
       </article>
         <a class="btn btn--sun pboard__cta" href="#start" data-to-form data-from-wall data-cta="problem-wall" data-where="problems">Get Quote
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
@@ -1755,7 +1775,7 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
   /* ---------------- receipts: a coverflow of paper ---------------- */
   const rail = $('#rail');
   const coverflow = () => {
-    if (!rail) return;
+    if (!rail || MOBILE) return;   // v8 phones: flat paper, no 3D tilt
     const rr = rail.getBoundingClientRect(), cx = rr.left + rr.width/2, half = rr.width/2 || 1;
     $$('.receipt', rail).forEach(r => {
       const b = r.getBoundingClientRect(), o = clamp(((b.left + b.width/2) - cx) / half, -1.3, 1.3), a = Math.abs(o);
@@ -1770,7 +1790,7 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
     addEventListener('pointermove', e => { if(!down) return; const dx=e.clientX-sx; if (Math.abs(dx)>3){ moved=true; rail.classList.add('drag'); } rail.scrollLeft = sl-dx; });
     addEventListener('pointerup', () => { down=false; rail.classList.remove('drag'); });
     rail.addEventListener('click', e => { if (moved){ e.preventDefault(); e.stopPropagation(); } }, true);
-    if (!REDUCED){
+    if (!REDUCED && !MOBILE){
       rail.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(coverflow); }, {passive:true});
       addEventListener('resize', coverflow); coverflow();
     }
@@ -1814,7 +1834,7 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
   }));
 
   /* ---------------- creative cylinders: two rings turning in opposite directions ---------------- */
-  const CYLS = $$('.cyl').map((el, k) => ({ el, rotEl:$('.cyl__rot', el), cards:$$('.cyl__card', el), dir: el.classList.contains('cyl--rev') ? -1 : 1,
+  const CYLS = (MOBILE ? [] : $$('.cyl')).map((el, k) => ({ el, rotEl:$('.cyl__rot', el), cards:$$('.cyl__card', el), dir: el.classList.contains('cyl--rev') ? -1 : 1,
     rot:k*18, vel:0, scroll:0, R:600, drag:false, lastX:0, inView:false, last:null, warp:0, hover:false, holdUntil:0 }));
   const CYL_SPEED = MOBILE ? .16 : .06;   // degrees a frame; phones turn faster so the ring visibly moves on its own
   function layoutCyl(C){
@@ -1853,6 +1873,28 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
     addEventListener('resize', () => CYLS.forEach(layoutCyl));
     (function loop(){ CYLS.forEach(C => renderCyl(C)); requestAnimationFrame(loop); })();
   }
+
+  /* ---------------- v8 phones: the journey is a row of cards you swipe left and right, no 3D tunnel ---------------- */
+  const jFlat = MOBILE && !REDUCED && $('.journey');
+  if (jFlat){
+    jFlat.classList.add('is-flat');
+    const list = $('.stages', jFlat), st = $$('.stage', jFlat), tr = $$('.journey__track span', jFlat), trEl = $('.journey__track', jFlat);
+    const go = i => { const c = st[i]; list.scrollTo({left: c.offsetLeft - (list.clientWidth - c.offsetWidth)/2, behavior:'smooth'}); };
+    tr.forEach((t, i) => { t.setAttribute('role', 'button'); t.title = 'Go to ' + t.textContent; t.addEventListener('click', () => go(i)); });
+    let on = -1, raf = 0;
+    const mark = () => {
+      const mid = list.scrollLeft + list.clientWidth/2; let k = 0, best = 1e9;
+      st.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth/2 - mid); if (d < best){ best = d; k = i; } });
+      if (k === on) return; on = k;
+      tr.forEach((t, i) => { t.classList.toggle('on', i === k); t.classList.toggle('done', i < k); });
+      const t = tr[k]; trEl.scrollTo({left: t.offsetLeft - (trEl.clientWidth - t.offsetWidth)/2, behavior:'smooth'});
+    };
+    list.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); }, {passive:true});
+    mark();
+  }
+  /* v8 phones: the creative rings become two flat rows you swipe sideways (the 3D ring lagged and moved when held) */
+  if (MOBILE && !REDUCED) $$('.cyl').forEach(c => c.classList.add('is-flat'));
+  if (MOBILE && !REDUCED){ const wf = $('.work__foot .mono'); if (wf) wf.textContent = 'Swipe to see more'; }
 
   /* ---------------- nav theme + the story bar (works with or without motion) ---------------- */
   const nav = $('#nav'), bar = $('#storybar');
@@ -1923,31 +1965,30 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
   ScrollTrigger.create({ trigger:'#top', start:'top top', end:'bottom top', scrub:true, onUpdate:s => YS.heroOut = s.progress });
   gsap.to('.hero__stage', {yPercent:-12, opacity:.2, ease:'none', scrollTrigger:{trigger:'#top', start:'top top', end:'bottom top', scrub:true}});
 
-  /* the leak: each line glows in like an ember, then chars and burns away from the bottom up (CSS reads --heat, --blur, --char) */
+  /* the leak: one line at a time, while the money falls behind it (v8: no burning, the words simply rise in and out) */
   const lines = $$('.burn__lines li'), thesis = $('.burn__thesis');
   const burnEls = [...lines, thesis].filter(Boolean);
   const burnTl = gsap.timeline({ defaults:{ease:'none'}, scrollTrigger:{
-    trigger:'#problem', start:'top top', end:() => '+=' + vh()*(MOBILE?1.3:1.5), pin:true, scrub:.6,   // v6: was 2 / 2.4 screens
+    trigger:'#problem', start:'top top', end:() => '+=' + vh()*(MOBILE?1.2:1.5), pin:true, scrub:.6,
     onUpdate:s => { YS.burn = s.progress; } }});
-  const burnIn = (k, t) => burnTl.fromTo(burnEls[k], {opacity:0, '--heat':1, '--blur':7, '--char':0}, {opacity:1, '--heat':0, '--blur':0, duration:.6, ease:'power2.out'}, t);
-  const burnOut = (k, t) => burnTl.fromTo(burnEls[k], {'--heat':0, '--char':0}, {'--heat':1, '--char':1, duration:.55, ease:'power1.in'}, t).to(burnEls[k], {opacity:0, duration:.15}, t + .5);
-  burnOut(0, 1.9); burnIn(1, 2.45); burnOut(1, 4.1); burnIn(2, 4.65); burnOut(2, 6.2); burnIn(3, 6.75);
-  burnTl.to({}, {duration:.9}, 7.2);
+  const lineIn = (k, t) => burnTl.fromTo(burnEls[k], {opacity:0, y:40}, {opacity:1, y:0, duration:.6, ease:'power2.out'}, t);
+  const lineOut = (k, t) => burnTl.to(burnEls[k], {opacity:0, y:-40, duration:.5, ease:'power2.in'}, t);
+  lineOut(0, 1.7); lineIn(1, 2.2); lineOut(1, 3.7); lineIn(2, 4.2); lineOut(2, 5.7); lineIn(3, 6.2);
+  burnTl.to({}, {duration:.4}, 6.8);
 
   /* the turn: the promise lights up word by word as you read it */
   const pc = $('.pivot__c');
   if (pc) pc.innerHTML = pc.textContent.split(/(\s+)/).map(w => /^\s+$/.test(w) || !w ? w : `<span class="w">${w}</span>`).join('');
   const pw = $$('.pivot__c .w');
   const pivTl = gsap.timeline({ defaults:{ease:'none'}, scrollTrigger:{
-    trigger:'#pivot', start:'top top', end:() => '+=' + vh()*(MOBILE?1.2:1.4), pin:true, scrub:.6,   // v6: was 2 / 2.4 screens
+    trigger:'#pivot', start:'top top', end:() => '+=' + vh()*(MOBILE?.9:1.2), pin:true, scrub:.6,   // v8: shorter again
     onUpdate:s => YS.pivot = s.progress }});
-  // the first line fully fades out before the headline comes in, so the two never overlap
-  pivTl.fromTo('.pivot__a', {opacity:0, y:30}, {opacity:1, y:0, duration:1, ease:'power2.out'}, .2)
-    .to('.pivot__a', {opacity:0, y:-24, duration:.6, ease:'power2.in'}, 1.7)
-    .fromTo('.pivot__b', {opacity:0, y:50, scale:.96}, {opacity:1, y:0, scale:1, duration:1.1, ease:'power2.out'}, 2.35)
-    .fromTo('.pivot__c', {opacity:0, y:24}, {opacity:1, y:0, duration:.6, ease:'power2.out'}, 3.4)
-    .fromTo(pw, {opacity:.16}, {opacity:1, duration:.25, stagger:2/Math.max(1, pw.length)}, 3.7)
-    .to({}, {duration:1}, 6);
+  // v8: the first line is already on screen as the section scrolls in, so there's never an empty black screen to wait through
+  pivTl.to('.pivot__a', {opacity:0, y:-24, duration:.5, ease:'power2.in'}, .7)
+    .fromTo('.pivot__b', {opacity:0, y:50, scale:.96}, {opacity:1, y:0, scale:1, duration:.9, ease:'power2.out'}, 1.15)
+    .fromTo('.pivot__c', {opacity:0, y:24}, {opacity:1, y:0, duration:.5, ease:'power2.out'}, 2)
+    .fromTo(pw, {opacity:.16}, {opacity:1, duration:.25, stagger:1.4/Math.max(1, pw.length)}, 2.2)
+    .to({}, {duration:.6}, 3.9);
   ScrollTrigger.create({ trigger:'#services', start:'top bottom', end:'top top',
     onLeave:() => { YS.glOn = false; }, onEnterBack:() => { YS.glOn = true; } });
 
@@ -1962,10 +2003,10 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
     const N = 90, rev = u => .05 + .95*Math.pow(u, 2.1) - Math.sin(u*17)*.035*(1 - u);   // a few dips, then the climb
     gsap.ticker.add(() => {
       if (!live || !cW) return;
-      const e = smooth(.22, .86, YS.pivot), x0 = cW*.02, x1 = cW*.98, yb = cH*.94, yt = cH*.16;
+      const e = smooth(.05, .8, YS.pivot), x0 = cW*.02, x1 = cW*.98, yb = cH*.94, yt = cH*.16;
       const X = u => x0 + (x1 - x0)*u, Y = v => yb - (yb - yt)*v;
       cx.setTransform(cDpr, 0, 0, cDpr, 0, 0); cx.clearRect(0, 0, cW, cH);
-      cx.globalAlpha = smooth(.05, .25, YS.pivot);
+      cx.globalAlpha = 1;
       cx.strokeStyle = 'rgba(255,255,255,.06)'; cx.lineWidth = 1;
       for (let i = 0; i < 4; i++){ const y = Y(i/3); cx.beginPath(); cx.moveTo(x0, y); cx.lineTo(x1, y); cx.stroke(); }
       const fs = MOBILE ? 11 : 13;
@@ -1988,7 +2029,7 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
       }
       for (let i = sparks.length - 1; i >= 0; i--){ const p = sparks[i]; p.x += p.vx; p.y += p.vy; p.l -= .025; if (p.l <= 0){ sparks.splice(i, 1); continue; }
         cx.fillStyle = `rgba(255,${150 + p.l*80 | 0},40,${p.l})`; cx.beginPath(); cx.arc(p.x, p.y, 1.6, 0, 7); cx.fill(); }
-      const done = smooth(.84, .92, YS.pivot);
+      const done = smooth(.78, .88, YS.pivot);
       if (done > 0){
         cx.globalAlpha = done; cx.textAlign = 'right'; cx.fillStyle = '#3CCB7F';
         cx.font = `800 ${MOBILE ? 24 : 34}px Archivo, sans-serif`; cx.fillText('5.5x', x1, yt - (MOBILE ? 22 : 30));
@@ -2000,7 +2041,7 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
 
   /* ---------------- the whole journey: fly through the funnel ---------------- */
   const jPin = $('.journey__pin'), stages = $$('.stage'), jEnd = $('.journey__end'), rings = $$('.tunnel i'), track = $$('.journey__track span'), trackEl = $('.journey__track');
-  if (jPin && stages.length){
+  if (jPin && stages.length && !MOBILE){
     const N = stages.length, J = { p:-.35, target:-.35, vel:0, on:false };
     const place = (el, d, exit) => {
       let z, op;
@@ -2360,7 +2401,7 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
 </script>
 <script type="importmap">{"imports":{"three":"./assets/three-lite.js"}}</script>
 <script type="module">
-/* Yield — WebGL layer: floating notes, the burn, and the money that comes back at the form.
+/* Yield — WebGL layer: floating notes that fall when you scroll, and the money that comes back at the form.
    Reads scroll state from window.YS (written by app.js). */
 import * as THREE from 'three';
 
@@ -2419,142 +2460,91 @@ async function start(){
     t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true;
   }
 
-  /* ---------------- shaders ---------------- */
-  const NOISE = `
-    float hash(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32); return fract(p.x*p.y); }
-    float vnoise(vec2 p){ vec2 i=floor(p), f=fract(p); vec2 u=f*f*(3.-2.*f);
-      return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x), mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),u.x), u.y); }
-    float fbm(vec2 p){ float v=0., a=.5; for(int i=0;i<5;i++){ v+=a*vnoise(p); p=p*2.03+vec2(17.1,9.2); a*=.5; } return v; }
-    float field(vec2 uv, vec2 ig, float seed){
-      float n = fbm(uv*vec2(2.3,1.)*1.7 + seed*13.7);
-      float d = length((uv-ig)*vec2(2.3,1.)) / 2.4;
-      return n*.5 + d*.5;
-    }`;
+  /* ---------------- shaders ----------------
+     v8: no burn. Each note is drawn on a slightly bigger quad so it can smear along the way it moves (motion blur):
+     the fragment shader samples the bill several times along uBlur, which gl.js sets from the note's speed every frame. */
+  const MX = .32, MY = .5;                       // spare room around the bill, in bill widths / heights, for the smear
+  const TAPS = YS.mobile ? 8 : 10;
   const noteVS = `
-    uniform float uBurn, uTime, uSeed, uFlutter; uniform vec2 uIgnite;
+    uniform float uTime, uSeed, uFlutter;
     varying vec2 vUv;
-    ${NOISE}
     void main(){
-      vUv = uv;
-      float thr = mix(-.08, 1.05, uBurn);
-      float d = field(uv, uIgnite, uSeed) - thr;
+      vUv = (uv - .5) * vec2(${(1 + 2*MX).toFixed(3)}, ${(1 + 2*MY).toFixed(3)}) + .5;
       vec3 p = position;
-      p.z += (sin(uv.x*3.2 + uTime*1.4 + uSeed*6.)*.045 + sin(uv.y*2.5 + uTime*1.1 + uSeed*3.)*.03) * uFlutter;
-      float curl = smoothstep(.14, 0., d) * step(0., d);
-      p.z += curl * .16; p.y += curl * .03;
+      p.z += (sin(vUv.x*3.2 + uTime*1.4 + uSeed*6.)*.045 + sin(vUv.y*2.5 + uTime*1.1 + uSeed*3.)*.03) * uFlutter;
       gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.);
     }`;
   const noteFS = `
-    uniform sampler2D uTex, uTexB; uniform float uBurn, uTime, uSeed, uOpacity; uniform vec2 uIgnite;
+    uniform sampler2D uTex, uTexB; uniform float uOpacity; uniform vec2 uBlur;
     varying vec2 vUv;
-    ${NOISE}
+    vec4 tap(vec2 uv, vec2 aa){
+      vec2 m = smoothstep(vec2(0.), aa, uv) * smoothstep(vec2(0.), aa, 1. - uv);
+      float inside = m.x * m.y;
+      vec3 c = gl_FrontFacing ? texture2D(uTex, clamp(uv, 0., 1.)).rgb : texture2D(uTexB, vec2(1. - clamp(uv.x, 0., 1.), clamp(uv.y, 0., 1.))).rgb * .94;
+      return vec4(c * inside, inside);
+    }
     void main(){
-      vec2 uv = vUv;
-      vec3 col = gl_FrontFacing ? texture2D(uTex, uv).rgb : texture2D(uTexB, vec2(1.-uv.x, uv.y)).rgb*.94;
-      float thr = mix(-.08, 1.05, uBurn);
-      float d = field(uv, uIgnite, uSeed) - thr;
-      float aa = fwidth(d)*1.5 + .0015;
-      float alpha = smoothstep(0., aa, d);
-      if (alpha <= .001) discard;
-      float on = smoothstep(0., .04, uBurn);
-      float flick = .72 + .28*vnoise(uv*38. + uTime*4.5);
-      float glow = (1. - smoothstep(0., .028, d)) * on;
-      float ch = (1. - smoothstep(.02, .1, d)) * on;
-      float scorch = (1. - smoothstep(.07, .22, d)) * on;
-      col = mix(col, col*vec3(.8,.62,.44), scorch*.75);
-      col = mix(col, vec3(.07,.045,.03), ch*.95);
-      vec3 fire = mix(vec3(1.,.27,.02), vec3(1.,.84,.5), glow*glow);
-      col += fire * glow * 2.3 * flick;
-      float speck = step(.9, vnoise(uv*150. + uSeed*20.)) * ch * (1.-glow) * (.5+.5*sin(uTime*7. + uv.x*60.));
-      col += vec3(1.,.36,.05) * speck;
-      float a = alpha * uOpacity;
-      gl_FragColor = vec4(col*a, a);
-    }`;
-  const emberVS = `
-    uniform float uBurn, uTime, uSeed, uSize, uPR, uLife; uniform vec2 uIgnite;
-    attribute vec2 aUv; attribute float aRnd;
-    varying float vAge; varying float vRnd;
-    ${NOISE}
-    void main(){
-      float thr = mix(-.08, 1.05, uBurn);
-      float age = (thr - field(aUv, uIgnite, uSeed)) / uLife;
-      vAge = age; vRnd = aRnd;
-      vec4 wp = modelMatrix * vec4(position, 1.);
-      float a = clamp(age, 0., 1.);
-      wp.y += a*(.45 + aRnd*1.3) + a*a*.7;
-      wp.x += sin(a*5. + aRnd*40. + uTime*1.7)*.12*a + (aRnd-.5)*.8*a;
-      wp.z += (fract(aRnd*7.31)-.5)*.9*a;
-      vec4 mv = viewMatrix * wp;
-      gl_Position = projectionMatrix * mv;
-      float alive = step(0., age) * step(age, 1.);
-      gl_PointSize = alive * uSize * uPR * (.35 + aRnd) * (1. - a*.55) * (10. / -mv.z);
-      if (alive < .5) gl_Position = vec4(2., 2., 2., 1.);
-    }`;
-  const emberFS = `
-    uniform float uTime, uOpacity;
-    varying float vAge; varying float vRnd;
-    void main(){
-      vec2 c = gl_PointCoord - .5; float r = length(c);
-      float disc = smoothstep(.5, 0., r), core = smoothstep(.2, 0., r);
-      float a = clamp(vAge, 0., 1.);
-      vec3 col = mix(vec3(1.,.9,.62), vec3(1.,.38,.05), smoothstep(0., .4, a));
-      col = mix(col, vec3(.6,.1,.02), smoothstep(.55, 1., a));
-      float fl = .55 + .45*sin(uTime*17. + vRnd*60.);
-      float al = (disc*.8 + core*.6) * (1. - smoothstep(.55, 1., a)) * fl * uOpacity;
-      gl_FragColor = vec4(col*al, al*.35);
+      vec2 aa = fwidth(vUv) * 1.5 + .001;
+      vec4 acc;
+      if (dot(uBlur, uBlur) < .00002) acc = tap(vUv, aa);
+      else {
+        acc = vec4(0.);
+        float j = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);   // per-pixel jitter hides the steps between taps
+        for (int i = 0; i < ${TAPS}; i++){
+          float k = (float(i) + j) / ${TAPS.toFixed(1)} - .5;
+          acc += tap(vUv + uBlur * k, aa);
+        }
+        acc /= ${TAPS.toFixed(1)};
+      }
+      if (acc.a <= .002) discard;
+      float a = acc.a * uOpacity;
+      gl_FragColor = vec4(acc.rgb * uOpacity, a);
     }`;
 
   const NW = 2.357;
-  const noteGeo = new THREE.PlaneGeometry(NW, 1, 36, 16);
-  function makeNote(seed, emberCount, emberSize){
+  const noteGeo = new THREE.PlaneGeometry(NW * (1 + 2*MX), 1 + 2*MY, 24, 12);
+  function makeNote(seed){
     const mat = new THREE.ShaderMaterial({
-      uniforms:{ uTex:{value:tex}, uTexB:{value:texB}, uBurn:{value:0}, uTime:{value:0}, uSeed:{value:seed}, uFlutter:{value:1}, uIgnite:{value:new THREE.Vector2(0,.5)}, uOpacity:{value:1} },
+      uniforms:{ uTex:{value:tex}, uTexB:{value:texB}, uTime:{value:0}, uSeed:{value:seed}, uFlutter:{value:1}, uOpacity:{value:0}, uBlur:{value:new THREE.Vector2()} },
       vertexShader:noteVS, fragmentShader:noteFS, transparent:true, premultipliedAlpha:true, depthWrite:false, side:THREE.DoubleSide
     });
-    const mesh = new THREE.Mesh(noteGeo, mat);
-    const pos = new Float32Array(emberCount*3), uvs = new Float32Array(emberCount*2), rnd = new Float32Array(emberCount);
-    for (let i=0;i<emberCount;i++){
-      const u = Math.random(), v = Math.random();
-      uvs[i*2] = u; uvs[i*2+1] = v; rnd[i] = Math.random();
-      pos[i*3] = (u-.5)*NW; pos[i*3+1] = (v-.5); pos[i*3+2] = 0;
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    g.setAttribute('aUv', new THREE.BufferAttribute(uvs, 2));
-    g.setAttribute('aRnd', new THREE.BufferAttribute(rnd, 1));
-    const emat = new THREE.ShaderMaterial({
-      uniforms:{ uBurn:mat.uniforms.uBurn, uTime:mat.uniforms.uTime, uSeed:mat.uniforms.uSeed, uIgnite:mat.uniforms.uIgnite,
-        uSize:{value:emberSize}, uPR:UPR, uOpacity:{value:1}, uLife:{value:.22} },
-      vertexShader:emberVS, fragmentShader:emberFS, transparent:true, premultipliedAlpha:true, depthWrite:false, blending:THREE.AdditiveBlending
-    });
-    const pts = new THREE.Points(g, emat); pts.frustumCulled = false; pts.renderOrder = 2;
-    mesh.add(pts); mesh.renderOrder = 1;
+    const mesh = new THREE.Mesh(noteGeo, mat); mesh.renderOrder = 1;
     return mesh;
+  }
+  const qInv = new THREE.Quaternion(), vTmp = new THREE.Vector3();
+  const SHUTTER = YS.mobile ? .065 : .06;          // how long the "exposure" is: longer = more smear
+  function setBlur(n, vx, vy, vz){
+    vTmp.set(vx, vy, vz).multiplyScalar(SHUTTER);
+    qInv.copy(n.quaternion).invert(); vTmp.applyQuaternion(qInv);
+    const s = n.scale.x || 1;
+    let bx = vTmp.x / (NW*s), by = vTmp.y / s;
+    const l = Math.hypot(bx, by), cap = 2*Math.min(MX, MY) * .95;
+    if (l > cap){ bx *= cap/l; by *= cap/l; }
+    n.material.uniforms.uBlur.value.set(bx, by);
   }
 
   /* ---------------- floating notes ---------------- */
   const cloud = new THREE.Group(); scene.add(cloud);
   // phones: the notes frame the headline like a window, top corners, both sides and the bottom corners, never behind the nav
+  // v8.1: scattered, not an oval. One bill sits behind "Creative", one right behind the Get Quote button
   const SLOTS = YS.mobile ? [
-    [-.55,.76,-1.6],[.6,.72,-2.3],[-1.18,.04,-2.2],[1.18,-.06,-1.9],[-.58,-.72,-2.3],[.62,-.76,-1.6]
+    [-.66,.7,-2.4],[.52,.6,-1.4],[-.4,.3,-2.8],[1.1,.06,-1.8],[.46,-.19,-2.6],[-1.05,-.52,-1.7],[.72,-.84,-2.2]
   ] : [
-    [.84,.46,.2],[-.84,.34,-.3],[.97,-.18,-1.3],[-.98,-.3,-1.1],[.8,-.66,-.2],[-.78,-.7,.1],
-    [.6,.94,-3.4],[-.58,.95,-3.8],[.28,.98,-6.2],[-.2,-.95,-6.4],[.02,.99,-7.4]
+    [.84,.46,.2],[-.3,.4,-3.4],[.9,-.05,-1.3],[-.92,-.12,-.9],[.06,-.44,-3.8],[-.66,-.78,.1],
+    [.6,.94,-3.4],[-.58,.95,-3.8],[.28,.98,-6.2],[-.2,-.95,-6.4],[.42,-.8,-1.6]
   ];
   const notes = [];
-  const order = SLOTS.map((_,i) => i).sort(() => Math.random()-.5);
+  const R = (a, b) => a + Math.random()*(b - a);
   SLOTS.forEach((s, i) => {
-    const n = makeNote(Math.random()*10, YS.mobile ? 120 : 240, YS.mobile ? 26 : 30);
+    const n = makeNote(Math.random()*10);
     const sc = (YS.mobile ? .5 : .86) * (.85 + Math.random()*.45);
     n.scale.setScalar(sc);
-    const side = Math.floor(Math.random()*4), t = Math.random();
-    const ig = side===0 ? [t,0] : side===1 ? [t,1] : side===2 ? [0,t] : [1,t];
-    n.material.uniforms.uIgnite.value.set(ig[0], ig[1]);
     n.userData = {
       nx:s[0], ny:s[1], z:s[2], r:[(Math.random()-.5)*.9, (Math.random()-.5)*1.3, (Math.random()-.5)*1.1],
-      spin:[(Math.random()-.5)*2.2, (Math.random()-.5)*2.8, (Math.random()-.5)*3.2],
-      ph:Math.random()*10, start:.03 + .5*order.indexOf(i)/(SLOTS.length-1), fall:.7 + Math.random()*.6,
-      delay: i === 0 ? 0 : .7 + i*.075, from:[(Math.random()<.5?-1:1)*(1.4+Math.random()), 1.2+Math.random()*.8, -6 - Math.random()*6]
+      ph:Math.random()*10, appear:.15 + i*.09,       // v8: no fly-in, the notes simply fade in where they float
+      st:'float', fade:0, wait:0, p:new THREE.Vector3(), v:new THREE.Vector3(), rot:new THREE.Vector3(),
+      // how this note falls: every bill flutters at its own pace, sways its own width and tumbles its own way
+      w:R(1.1, 2.3), sway:R(.25, .65), term:R(.75, 1.3), spin:[R(-1.6, 1.6), R(-1.1, 1.1)], tilt:R(.35, .7), ph2:Math.random()*10
     };
     cloud.add(n); notes.push(n);
   });
@@ -2564,50 +2554,12 @@ async function start(){
     ? [[.84,.84,-4],[-.9,-.72,-4.6],[.82,-.62,-3.6],[.1,.9,-5]]
     : [[-.9,.66,-1.8],[.9,.72,-1.4],[-.97,.04,-.6],[.98,-.06,-2.6],[-.86,-.62,.2],[.88,-.58,-.4],[.34,.96,-5.2],[-.36,.96,-4.8]];
   const friends = FR.map((s, i) => {
-    const n = makeNote(20 + i*3.1, 1, 1);
-    n.children[0].visible = false;
+    const n = makeNote(20 + i*3.1);
     n.scale.setScalar((YS.mobile ? .5 : .8) * (.85 + Math.random()*.4));
-    n.userData = { nx:s[0], ny:s[1], z:s[2], ph:Math.random()*10, d:i*.06, fx:(Math.random()-.5)*1.6,
+    n.userData = { nx:s[0], ny:s[1], z:s[2], ph:Math.random()*10, d:i*.06, fx:(Math.random()-.5)*1.6, prev:null,
       r:[(Math.random()-.5)*.8, (Math.random()-.5)*1.2, (Math.random()-.5)*1.0] };
     n.visible = false; scene.add(n); return n;
   });
-
-  /* ---------------- ambient embers ---------------- */
-  const AMB = YS.mobile ? 70 : 170;
-  const ambGeo = new THREE.BufferGeometry();
-  { const p = new Float32Array(AMB*3), r = new Float32Array(AMB*3);
-    for (let i=0;i<AMB;i++){ r[i*3]=Math.random(); r[i*3+1]=Math.random(); r[i*3+2]=Math.random(); }
-    ambGeo.setAttribute('position', new THREE.BufferAttribute(p,3)); ambGeo.setAttribute('aR', new THREE.BufferAttribute(r,3)); }
-  const ambMat = new THREE.ShaderMaterial({
-    uniforms:{ uTime:{value:0}, uView:{value:new THREE.Vector2()}, uAlpha:{value:0}, uPR:UPR, uMouse:{value:new THREE.Vector2(99,99)} },
-    vertexShader:`
-      uniform float uTime, uPR; uniform vec2 uView, uMouse; attribute vec3 aR; varying float vA; varying float vR;
-      void main(){
-        float z = (aR.z-.5)*4.;
-        float span = uView.y*1.3;
-        float y = mod(aR.y*span + uTime*(.18 + aR.x*.35), span) - span*.5;
-        float x = (aR.x-.5)*uView.x*1.15 + sin(uTime*.6 + aR.y*20.)*.25;
-        vec2 d = vec2(x,y) - uMouse; float l = length(d);
-        vec2 push = d / max(l,.001) * smoothstep(1.4, 0., l) * .9;
-        vec3 p = vec3(x + push.x, y + push.y, z);
-        vec4 mv = modelViewMatrix * vec4(p,1.);
-        gl_Position = projectionMatrix * mv;
-        vA = smoothstep(-.5, -.3, y/span) * (1.-smoothstep(.3, .5, y/span));
-        vR = aR.z;
-        gl_PointSize = uPR * (10. + aR.y*18.) * (10. / -mv.z);
-      }`,
-    fragmentShader:`
-      uniform float uTime, uAlpha; varying float vA; varying float vR;
-      void main(){
-        float r = length(gl_PointCoord-.5); float disc = smoothstep(.5,0.,r);
-        vec3 col = mix(vec3(1.,.42,.06), vec3(1.,.8,.5), vR*.6);
-        float fl = .55 + .45*sin(uTime*9. + vR*70.);
-        float a = disc * vA * uAlpha * fl;
-        gl_FragColor = vec4(col*a, a*.3);
-      }`,
-    transparent:true, premultipliedAlpha:true, depthWrite:false, blending:THREE.AdditiveBlending
-  });
-  const amb = new THREE.Points(ambGeo, ambMat); amb.frustumCulled = false; amb.renderOrder = 3; scene.add(amb);
 
   /* ---------------- the lens: barrel distortion, colour fringing, and a loupe that follows the cursor ---------------- */
   const rt = new THREE.WebGLRenderTarget(4, 4, { samples: YS.mobile ? 0 : 4 });
@@ -2646,6 +2598,7 @@ async function start(){
     lensOn += (want - lensOn) * .08;
     lx += ((YS.pointer ? YS.pointer.x : .5) - lx) * .12; ly += ((YS.pointer ? YS.pointer.y : .5) - ly) * .12;
     U.uMouse.value.set(lx, ly); U.uLens.value = lensOn;
+    if (YS.mobile){ renderer.setRenderTarget(null); renderer.render(scene, camera); return; }   // v8 phones: straight to screen, no lens pass
     renderer.setRenderTarget(rt); renderer.clear(); renderer.render(scene, camera);
     renderer.setRenderTarget(null); renderer.render(postScene, postCam);
   }
@@ -2655,9 +2608,8 @@ async function start(){
   const smooth = (e0, e1, x) => { const t = clamp((x-e0)/(e1-e0)); return t*t*(3-2*t); };
   const ease = t => 1 - Math.pow(1-t, 3);
   const T0 = performance.now();
-  const INTRO = .15;
   dispatchEvent(new Event('yield:gl-ready'));
-  let mx = 0, my = 0, hidden = false;
+  let mx = 0, my = 0, hidden = false, lastNow = performance.now(), released = false;
 
   function halfW(z){ return (10 - z) * TAN * camera.aspect; }
   function halfH(z){ return (10 - z) * TAN; }
@@ -2674,67 +2626,88 @@ async function start(){
       fN = 0; fT = 0;
     }
   }
+  /* a falling note: gravity eases it up to a terminal speed that changes as it tilts (paper flutters, it doesn't drop),
+     it sways side to side and tumbles, and a hard swipe pushes it down faster */
+  function dropFrom(n, top){
+    const u = n.userData;
+    if (top){
+      u.z = YS.mobile ? R(-2.6, -1) : R(-4.5, .2);
+      u.p.set(R(-.9, .9)*halfW(u.z), halfH(u.z) + R(.7, 1.6), u.z);
+      u.v.set(0, -R(.4, .9), 0);
+      u.rot.set(R(-1, 1), R(-1, 1), R(-.6, .6));
+      u.fade = 1;
+    } else { u.v.set(0, 0, 0); u.rot.set(n.rotation.x, n.rotation.y, n.rotation.z); }
+    u.st = 'fall'; u.t0 = performance.now()/1000;
+  }
   function frame(){
+    const now = performance.now(), dt = Math.min(.05, (now - lastNow) / 1000); lastNow = now;
     if (!YS.glOn && !YS.glCta){ if (!hidden){ canvas.style.visibility = 'hidden'; hidden = true; } return; }
     if (hidden){ canvas.style.visibility = 'visible'; hidden = false; }
     if (document.hidden) return;
-    const now = performance.now(); adapt(now);
+    adapt(now);
     const t = (now - T0) / 1000;
     mx += (YS.mouse.x - mx) * .05; my += (YS.mouse.y - my) * .05;
     const vel = Math.min(Math.abs(YS.velocity || 0) * .015, 1.2);
 
-    /* floating + burning notes */
+    /* the notes float in the hero; the first swipe lets them go, and they keep falling through the leak */
     const b = YS.burn, ho = YS.heroOut;
+    const atTop = ho < .02 && b <= 0;
+    const rain = ho > .03 && b < .62;                // money keeps leaking down the screen through the pain lines
+    if (!released && ho > .03){ released = true; notes.forEach(n => { const u = n.userData; u.wait = R(0, .45) + (u.ny + 1)*.08; }); }
+    if (released && atTop) released = false;
     cloud.rotation.y = mx * .09; cloud.rotation.x = -my * .06;
     let anyNote = false;
+    const push = Math.min(Math.abs(YS.velocity || 0) * .02, 2.4);   // a hard swipe pushes the money down faster
     for (const n of notes){
-      const u = n.userData;
-      const local = clamp((b - u.start) / .3, 0, 1.35);
-      const x = u.nx * halfW(u.z), y0 = u.ny * halfH(u.z);
-      // as a note starts to burn it drifts in behind the line being read, so the burn happens mid-screen (most of all on phones)
-      const pull = smooth(-.15, .2, (b - u.start) / .3) * smooth(0, .03, b) * (YS.mobile ? 1 : .45) * (local < 1.34 ? 1 : 0);
-      const fall = Math.pow(b, 1.25) * viewH * .55 * u.fall * (1 - pull*.85);
-      const ar = ease(clamp((t - INTRO - u.delay) / 1.5));
-      const fx = u.from[0]*viewW*.6, fy = u.from[1]*viewH*.6, fz = u.from[2];
-      // past the hero the notes keep drifting down through the client logos instead of lifting away, so the screen is never empty
-      const px = x + (u.nx*.32*halfW(u.z) - x)*pull, py = y0 - ho*viewH*.07 + ((u.ny*.12 - (YS.mobile?.4:.04))*halfH(u.z) - y0)*pull;
-      n.position.set(
-        (px + Math.sin(t*.35 + u.ph)*.12)*ar + fx*(1-ar),
-        (py + Math.sin(t*.5 + u.ph)*.14 - fall)*ar + fy*(1-ar),
-        (u.z + Math.sin(t*.3 + u.ph)*.2)*ar + fz*(1-ar)
-      );
-      n.rotation.set(
-        u.r[0] + Math.sin(t*.4 + u.ph)*.12 + b*u.spin[0] + (1-ar)*2.2,
-        u.r[1] + Math.sin(t*.33 + u.ph)*.18 + b*u.spin[1] + (1-ar)*-1.6,
-        u.r[2] + t*.03 + b*u.spin[2] + (1-ar)*1.4
-      );
-      n.material.uniforms.uOpacity.value = smooth(0, .18, ar);
-      const U = n.material.uniforms;
-      U.uBurn.value = local; U.uTime.value = t + u.ph; U.uFlutter.value = 1 + vel + local*.8;
-      n.visible = local < 1.34;
-      if (n.visible) anyNote = true;
+      const u = n.userData, U = n.material.uniforms;
+      U.uTime.value = t + u.ph; U.uFlutter.value = 1 + vel;
+      if (u.st === 'gone'){
+        if (rain) dropFrom(n, true);
+        else if (!released){ u.st = 'float'; u.fade = 0; u.z = SLOTS[notes.indexOf(n)][2]; }
+        else { n.visible = false; continue; }
+      }
+      if (u.st === 'float'){
+        if (t < u.appear){ n.visible = false; continue; }
+        u.fade = Math.min(1, u.fade + dt/1.1);
+        const x = u.nx * halfW(u.z), y = u.ny * halfH(u.z) - ho*viewH*.07;
+        n.position.set(x + Math.sin(t*.35 + u.ph)*.12, y + Math.sin(t*.5 + u.ph)*.14, u.z + Math.sin(t*.3 + u.ph)*.2);
+        n.rotation.set(u.r[0] + Math.sin(t*.4 + u.ph)*.12, u.r[1] + Math.sin(t*.33 + u.ph)*.18, u.r[2] + t*.03);
+        U.uBlur.value.set(0, 0);
+        if (released){ u.wait -= dt; if (u.wait <= 0){ u.p.copy(n.position); dropFrom(n, false); } }
+      }
+      if (b > .985 || (YS.pivot || 0) > 0){ n.visible = false; if (u.st === 'fall') u.st = 'gone'; continue; }
+      if (u.st === 'fall'){
+        const ft = now/1000 - u.t0, ph = ft*u.w + u.ph2, hz = halfH(u.z);
+        const term = u.term * hz * .5 * (.7 + .6*Math.abs(Math.sin(ph))) * (1 + push);
+        u.v.y += (-term - u.v.y) * Math.min(1, dt*1.8);
+        const vx = Math.cos(ph) * u.sway * u.w * (.8 + .4*Math.sin(ph*.37 + u.ph));   // the sway, with a slow wobble so no two swings match
+        u.v.x += (vx - u.v.x) * Math.min(1, dt*4);
+        u.p.x += u.v.x*dt; u.p.y += u.v.y*dt;
+        u.rot.x += u.spin[0]*dt*(1 + push*.5); u.rot.y += u.spin[1]*dt;
+        n.position.copy(u.p);
+        n.rotation.set(u.rot.x, u.rot.y, u.rot.z*.4 + Math.sin(ph)*u.tilt);
+        setBlur(n, u.v.x, u.v.y, 0);
+        if (u.p.y < -hz - 1.4 || Math.abs(u.p.x) > halfW(u.z) + 2.5){ u.st = 'gone'; n.visible = false; continue; }
+      }
+      U.uOpacity.value = smooth(0, 1, u.fade) * (1 - smooth(.8, .97, b));   // v8.1: every bill is gone before the turn
+      n.visible = true; anyNote = true;
     }
-
-    /* ambient embers: after the burn, fading out through the turn */
-    ambMat.uniforms.uTime.value = t;
-    ambMat.uniforms.uView.value.set(viewW, viewH);
-    ambMat.uniforms.uMouse.value.set(mx*viewW*.5, my*viewH*.5);
-    const ambA = smooth(.55, .9, b) * (1 - smooth(.35, .75, YS.pivot));
-    ambMat.uniforms.uAlpha.value = ambA;
-    amb.visible = ambA > .01;
 
     /* friends arrive as the closing section comes in */
     const cp = YS.cta || 0; let anyFriend = false;
     for (const n of friends){
       const u = n.userData, a = ease(clamp((cp*1.35 - u.d) / .8));
-      n.visible = a > .001; if (!n.visible) continue; anyFriend = true;
+      n.visible = a > .001; if (!n.visible){ u.prev = null; continue; } anyFriend = true;
       const x = u.nx*halfW(u.z), y = u.ny*halfH(u.z);
-      n.position.set(u.fx*viewW*.5*(1-a) + x*a + Math.sin(t*.35 + u.ph)*.1, -viewH*.95*(1-a) + y*a + Math.sin(t*.5 + u.ph)*.12 + (YS.ctaOut || 0)*halfH(u.z)*2, u.z);
+      const px = u.fx*viewW*.5*(1-a) + x*a + Math.sin(t*.35 + u.ph)*.1, py = -viewH*.95*(1-a) + y*a + Math.sin(t*.5 + u.ph)*.12 + (YS.ctaOut || 0)*halfH(u.z)*2;
+      n.position.set(px, py, u.z);
       n.rotation.set(u.r[0] + (1-a)*2.4 + Math.sin(t*.4 + u.ph)*.1, u.r[1] + (1-a)*-1.8 + Math.sin(t*.33 + u.ph)*.14, u.r[2] + (1-a)*1.5 + t*.02);
-      const U = n.material.uniforms; U.uOpacity.value = smooth(0, .2, a); U.uTime.value = t + u.ph; U.uBurn.value = 0; U.uFlutter.value = 1 + vel;
+      if (u.prev && dt > 0) setBlur(n, (px - u.prev[0])/dt, (py - u.prev[1])/dt, 0); else n.material.uniforms.uBlur.value.set(0, 0);
+      u.prev = [px, py];
+      const U = n.material.uniforms; U.uOpacity.value = smooth(0, .2, a); U.uTime.value = t + u.ph; U.uFlutter.value = 1 + vel;
     }
 
-    if (!anyNote && !anyFriend && !amb.visible && ho > .99 && b > .99){ renderer.clear(); return; }
+    if (!anyNote && !anyFriend){ renderer.setRenderTarget(null); renderer.clear(); return; }
     present(t, vel);
   }
   if (window.gsap) gsap.ticker.add(frame);

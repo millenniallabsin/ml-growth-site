@@ -680,12 +680,8 @@ html.js:not(.rm) .steps-wrap .rule{transform:scaleX(0)}
 }
 
 /* ================= v7: design corrections (19 Dec 2026) ================= */
-/* the leak: lines glow in like embers and burn away from the bottom up (app.js tweens --heat, --blur, --char) */
-.burn__lines li,.burn__thesis{--heat:0;--blur:0;--char:0;color:#fff;color:color-mix(in srgb,#fff,#ff8a2a calc(var(--heat) * 100%));
-  filter:blur(calc(var(--blur) * 1px));
-  text-shadow:0 0 calc(var(--heat) * 30px) rgba(255,110,20,calc(var(--heat) * .9)),0 6px 40px rgba(0,0,0,.6);
-  -webkit-mask-image:linear-gradient(to top,transparent calc(var(--char) * 125% - 25%),#000 calc(var(--char) * 125%));
-  mask-image:linear-gradient(to top,transparent calc(var(--char) * 125% - 25%),#000 calc(var(--char) * 125%))}
+/* the leak: v8 drops the ember burn on the words; app.js just fades each line up and out */
+.burn__lines li,.burn__thesis{color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.6)}
 
 /* the turn: one line at a time, with a glowing growth chart underneath */
 .pivot__ab{display:grid;justify-items:center;gap:20px}
@@ -696,8 +692,6 @@ html.js:not(.rm) .pivot__ab > *{grid-area:1/1;align-self:center}
 .pivot__chart{position:absolute;left:0;right:0;margin-inline:auto;bottom:9vh;height:40vh;width:min(1120px,calc(100% - 2*var(--gutter)));z-index:21;pointer-events:none}
 html.rm .pivot__chart,html:not(.js) .pivot__chart{display:none}
 
-/* journey: placeholders stay hidden until the real creatives arrive */
-.stage__ph{display:none!important}
 
 /* receipts: a clear swipe hint, and a nudge the first time they appear */
 .rail__hint{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:9px 16px;border-radius:999px;background:var(--sun);color:#000;font:600 .88rem var(--f-body)}
@@ -731,7 +725,6 @@ html.rm .pivot__chart,html:not(.js) .pivot__chart{display:none}
   /* journey stages: pictures above the words, never on top of them */
   .stage{top:50%}
   .stage__art{position:relative;inset:auto;display:flex;justify-content:center;align-items:center;gap:12px;margin:0 auto 18px;min-height:0}
-  .stage__art:not(:has(> :not(.stage__ph))){display:none}
   .stage__art > *{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important}
   .stage__art > :first-child{transform:rotate(-4deg)}
   .stage__art > :nth-child(2){transform:rotate(4deg)}
@@ -772,6 +765,73 @@ html.rm .pivot__chart,html:not(.js) .pivot__chart{display:none}
 }
 @media (min-width:641px) and (max-width:1280px){.cta__kevin figcaption{left:calc(100% - 6px);top:46%}}
 @media (min-width:641px){.cyl + .cyl{margin-top:-40px}}
+
+/* ================= v8: mobile feedback (21 Dec 2026) ================= */
+/* AI stats: four tiles */
+.stats > div{background:var(--mist);border-radius:18px;padding:22px 16px}
+/* placeholders read as placeholders */
+.stage__ph{background:rgba(255,255,255,.05)}
+
+/* phones: the journey is a swipe row of cards (app.js adds .is-flat) */
+.journey.is-flat .journey__pin{height:auto;overflow:visible;perspective:none;margin-top:22px;display:flex;flex-direction:column}
+.journey.is-flat .journey__track{order:-1}
+.journey.is-flat .warp,.journey.is-flat .tunnel{display:none}
+.journey.is-flat .journey__track{position:relative;left:auto;right:auto;top:auto;transform:none;margin:0 16px 14px;display:flex}
+.journey.is-flat .stages{position:static;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 8vw 18px;scrollbar-width:none;overscroll-behavior-x:contain;transform-style:flat}
+.journey.is-flat .stages::-webkit-scrollbar{display:none}
+.journey.is-flat .stage{position:relative;left:auto;top:auto;flex:0 0 84vw;width:84vw;transform:none!important;opacity:1!important;visibility:visible!important;scroll-snap-align:center;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:18px 16px 22px;will-change:auto}
+.journey.is-flat .stage__art{position:relative;inset:auto;display:flex;justify-content:center;align-items:center;gap:10px;margin:0 auto 16px;min-height:0}
+.journey.is-flat .stage__art > *{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;box-shadow:none;transform:none!important}
+.journey.is-flat .stage__art img,.journey.is-flat .stage__ph{width:34vw;max-width:170px}
+.journey.is-flat .stage__ph{padding:10px;gap:6px}
+/* v8.1: the two pictures on each card sit at slightly different, irregular angles and heights */
+.journey.is-flat .stage__art > :first-child{transform:rotate(-5deg) translateY(6px)!important}
+.journey.is-flat .stage__art > :nth-child(2){transform:rotate(3.5deg) translateY(-8px)!important}
+.journey.is-flat .stage:nth-child(2n) .stage__art > :first-child{transform:rotate(3deg) translateY(-6px)!important}
+.journey.is-flat .stage:nth-child(2n) .stage__art > :nth-child(2){transform:rotate(-6deg) translateY(10px)!important}
+.journey.is-flat .stage:nth-child(3n) .stage__art > :first-child{transform:rotate(-2deg) translateY(12px)!important}
+.journey.is-flat .stage:nth-child(3n) .stage__art > :nth-child(2){transform:rotate(7deg) translateY(-4px)!important}
+.journey.is-flat .stage .stage__art:has(.stage__mock--q) > :first-child{transform:rotate(-3deg) translateX(-14px)!important}
+.journey.is-flat .stage .stage__art:has(.stage__mock--q) > :nth-child(2){transform:rotate(2.5deg) translateX(16px)!important}
+.journey.is-flat .stage__art > *{box-shadow:0 18px 40px -18px rgba(0,0,0,.9)}
+.journey.is-flat .stage__ph b{font-size:.74rem}
+.journey.is-flat .stage__ph span{font-size:.52rem}
+.journey.is-flat .stage__mock--search{width:60vw}
+.journey.is-flat .stage__mock--q,.journey.is-flat .stage__mock--a{max-width:34vw}
+.journey.is-flat .stage__art:has(.stage__mock--q){flex-direction:column;gap:8px}
+.journey.is-flat .stage__art:has(.stage__mock--q) > *{max-width:66vw}
+.journey.is-flat .stage h3{font-size:clamp(1.9rem,8.6vw,2.5rem);text-shadow:none}
+.journey.is-flat .stage__what{font-size:.96rem;text-shadow:none}
+.journey.is-flat .journey__end{position:relative;left:auto;top:auto;width:auto;transform:none!important;opacity:1!important;visibility:visible!important;margin:30px auto 10px;padding-inline:var(--gutter)}
+.journey.is-flat .journey__end h3{font-size:clamp(2rem,9vw,2.6rem)}
+
+/* phones: creative work is two flat rows you swipe sideways */
+.cyl.is-flat{height:auto;perspective:none;cursor:auto;touch-action:auto;margin-top:22px}
+.cyl.is-flat + .cyl.is-flat{margin-top:10px}
+.cyl.is-flat::before,.cyl.is-flat::after{display:none}
+.cyl.is-flat .cyl__rot{position:static;width:auto;height:auto;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gutter);transform:none!important;scrollbar-width:none;overscroll-behavior-x:contain}
+.cyl.is-flat .cyl__rot::-webkit-scrollbar{display:none}
+.cyl.is-flat .cyl__card{position:relative;flex:0 0 44vw;width:44vw;transform:none!important;scroll-snap-align:start;backface-visibility:visible}
+.cyl.is-flat .cyl__card::after{display:none}
+
+@media (max-width:640px){
+  /* AI stats: a 2 x 2 grid of tiles */
+  .stats{grid-template-columns:1fr 1fr;gap:10px;row-gap:10px}
+  .stats > div{padding:16px 12px;border-radius:16px;gap:6px}
+  .stats dt{font-size:1.9rem}
+  .stats dd{font-size:.8rem;line-height:1.4}
+  .stats cite{font-size:.56rem}
+
+  /* four moves: 2 x 2, audit and plan on top, launch and compound below */
+  .steps{grid-template-columns:1fr 1fr;gap:10px;row-gap:10px}
+  .steps li{border-top:0;padding:12px 10px 16px;gap:8px;background:var(--mist);border-radius:18px}
+  .steps li::after{display:none}
+  .steps li::before{font-size:.66rem}
+  .steps img{max-width:none;width:100%;border-radius:12px;margin-bottom:2px}
+  .steps h3{font-size:1.35rem}
+  .steps p{font-size:.84rem;line-height:1.45}
+}
 
 /* ---------- reduced motion / no-js ---------- */
 @media (prefers-reduced-motion:reduce){

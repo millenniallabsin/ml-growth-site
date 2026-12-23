@@ -1,4 +1,4 @@
-/* Yield — WebGL layer: floating notes, the burn, and the money that comes back at the form.
+/* Yield — WebGL layer: floating notes that fall when you scroll, and the money that comes back at the form.
    Reads scroll state from window.YS (written by app.js). */
 import * as THREE from 'three';
 
@@ -57,142 +57,91 @@ async function start(){
     t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true;
   }
 
-  /* ---------------- shaders ---------------- */
-  const NOISE = `
-    float hash(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32); return fract(p.x*p.y); }
-    float vnoise(vec2 p){ vec2 i=floor(p), f=fract(p); vec2 u=f*f*(3.-2.*f);
-      return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x), mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),u.x), u.y); }
-    float fbm(vec2 p){ float v=0., a=.5; for(int i=0;i<5;i++){ v+=a*vnoise(p); p=p*2.03+vec2(17.1,9.2); a*=.5; } return v; }
-    float field(vec2 uv, vec2 ig, float seed){
-      float n = fbm(uv*vec2(2.3,1.)*1.7 + seed*13.7);
-      float d = length((uv-ig)*vec2(2.3,1.)) / 2.4;
-      return n*.5 + d*.5;
-    }`;
+  /* ---------------- shaders ----------------
+     v8: no burn. Each note is drawn on a slightly bigger quad so it can smear along the way it moves (motion blur):
+     the fragment shader samples the bill several times along uBlur, which gl.js sets from the note's speed every frame. */
+  const MX = .32, MY = .5;                       // spare room around the bill, in bill widths / heights, for the smear
+  const TAPS = YS.mobile ? 8 : 10;
   const noteVS = `
-    uniform float uBurn, uTime, uSeed, uFlutter; uniform vec2 uIgnite;
+    uniform float uTime, uSeed, uFlutter;
     varying vec2 vUv;
-    ${NOISE}
     void main(){
-      vUv = uv;
-      float thr = mix(-.08, 1.05, uBurn);
-      float d = field(uv, uIgnite, uSeed) - thr;
+      vUv = (uv - .5) * vec2(${(1 + 2*MX).toFixed(3)}, ${(1 + 2*MY).toFixed(3)}) + .5;
       vec3 p = position;
-      p.z += (sin(uv.x*3.2 + uTime*1.4 + uSeed*6.)*.045 + sin(uv.y*2.5 + uTime*1.1 + uSeed*3.)*.03) * uFlutter;
-      float curl = smoothstep(.14, 0., d) * step(0., d);
-      p.z += curl * .16; p.y += curl * .03;
+      p.z += (sin(vUv.x*3.2 + uTime*1.4 + uSeed*6.)*.045 + sin(vUv.y*2.5 + uTime*1.1 + uSeed*3.)*.03) * uFlutter;
       gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.);
     }`;
   const noteFS = `
-    uniform sampler2D uTex, uTexB; uniform float uBurn, uTime, uSeed, uOpacity; uniform vec2 uIgnite;
+    uniform sampler2D uTex, uTexB; uniform float uOpacity; uniform vec2 uBlur;
     varying vec2 vUv;
-    ${NOISE}
+    vec4 tap(vec2 uv, vec2 aa){
+      vec2 m = smoothstep(vec2(0.), aa, uv) * smoothstep(vec2(0.), aa, 1. - uv);
+      float inside = m.x * m.y;
+      vec3 c = gl_FrontFacing ? texture2D(uTex, clamp(uv, 0., 1.)).rgb : texture2D(uTexB, vec2(1. - clamp(uv.x, 0., 1.), clamp(uv.y, 0., 1.))).rgb * .94;
+      return vec4(c * inside, inside);
+    }
     void main(){
-      vec2 uv = vUv;
-      vec3 col = gl_FrontFacing ? texture2D(uTex, uv).rgb : texture2D(uTexB, vec2(1.-uv.x, uv.y)).rgb*.94;
-      float thr = mix(-.08, 1.05, uBurn);
-      float d = field(uv, uIgnite, uSeed) - thr;
-      float aa = fwidth(d)*1.5 + .0015;
-      float alpha = smoothstep(0., aa, d);
-      if (alpha <= .001) discard;
-      float on = smoothstep(0., .04, uBurn);
-      float flick = .72 + .28*vnoise(uv*38. + uTime*4.5);
-      float glow = (1. - smoothstep(0., .028, d)) * on;
-      float ch = (1. - smoothstep(.02, .1, d)) * on;
-      float scorch = (1. - smoothstep(.07, .22, d)) * on;
-      col = mix(col, col*vec3(.8,.62,.44), scorch*.75);
-      col = mix(col, vec3(.07,.045,.03), ch*.95);
-      vec3 fire = mix(vec3(1.,.27,.02), vec3(1.,.84,.5), glow*glow);
-      col += fire * glow * 2.3 * flick;
-      float speck = step(.9, vnoise(uv*150. + uSeed*20.)) * ch * (1.-glow) * (.5+.5*sin(uTime*7. + uv.x*60.));
-      col += vec3(1.,.36,.05) * speck;
-      float a = alpha * uOpacity;
-      gl_FragColor = vec4(col*a, a);
-    }`;
-  const emberVS = `
-    uniform float uBurn, uTime, uSeed, uSize, uPR, uLife; uniform vec2 uIgnite;
-    attribute vec2 aUv; attribute float aRnd;
-    varying float vAge; varying float vRnd;
-    ${NOISE}
-    void main(){
-      float thr = mix(-.08, 1.05, uBurn);
-      float age = (thr - field(aUv, uIgnite, uSeed)) / uLife;
-      vAge = age; vRnd = aRnd;
-      vec4 wp = modelMatrix * vec4(position, 1.);
-      float a = clamp(age, 0., 1.);
-      wp.y += a*(.45 + aRnd*1.3) + a*a*.7;
-      wp.x += sin(a*5. + aRnd*40. + uTime*1.7)*.12*a + (aRnd-.5)*.8*a;
-      wp.z += (fract(aRnd*7.31)-.5)*.9*a;
-      vec4 mv = viewMatrix * wp;
-      gl_Position = projectionMatrix * mv;
-      float alive = step(0., age) * step(age, 1.);
-      gl_PointSize = alive * uSize * uPR * (.35 + aRnd) * (1. - a*.55) * (10. / -mv.z);
-      if (alive < .5) gl_Position = vec4(2., 2., 2., 1.);
-    }`;
-  const emberFS = `
-    uniform float uTime, uOpacity;
-    varying float vAge; varying float vRnd;
-    void main(){
-      vec2 c = gl_PointCoord - .5; float r = length(c);
-      float disc = smoothstep(.5, 0., r), core = smoothstep(.2, 0., r);
-      float a = clamp(vAge, 0., 1.);
-      vec3 col = mix(vec3(1.,.9,.62), vec3(1.,.38,.05), smoothstep(0., .4, a));
-      col = mix(col, vec3(.6,.1,.02), smoothstep(.55, 1., a));
-      float fl = .55 + .45*sin(uTime*17. + vRnd*60.);
-      float al = (disc*.8 + core*.6) * (1. - smoothstep(.55, 1., a)) * fl * uOpacity;
-      gl_FragColor = vec4(col*al, al*.35);
+      vec2 aa = fwidth(vUv) * 1.5 + .001;
+      vec4 acc;
+      if (dot(uBlur, uBlur) < .00002) acc = tap(vUv, aa);
+      else {
+        acc = vec4(0.);
+        float j = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);   // per-pixel jitter hides the steps between taps
+        for (int i = 0; i < ${TAPS}; i++){
+          float k = (float(i) + j) / ${TAPS.toFixed(1)} - .5;
+          acc += tap(vUv + uBlur * k, aa);
+        }
+        acc /= ${TAPS.toFixed(1)};
+      }
+      if (acc.a <= .002) discard;
+      float a = acc.a * uOpacity;
+      gl_FragColor = vec4(acc.rgb * uOpacity, a);
     }`;
 
   const NW = 2.357;
-  const noteGeo = new THREE.PlaneGeometry(NW, 1, 36, 16);
-  function makeNote(seed, emberCount, emberSize){
+  const noteGeo = new THREE.PlaneGeometry(NW * (1 + 2*MX), 1 + 2*MY, 24, 12);
+  function makeNote(seed){
     const mat = new THREE.ShaderMaterial({
-      uniforms:{ uTex:{value:tex}, uTexB:{value:texB}, uBurn:{value:0}, uTime:{value:0}, uSeed:{value:seed}, uFlutter:{value:1}, uIgnite:{value:new THREE.Vector2(0,.5)}, uOpacity:{value:1} },
+      uniforms:{ uTex:{value:tex}, uTexB:{value:texB}, uTime:{value:0}, uSeed:{value:seed}, uFlutter:{value:1}, uOpacity:{value:0}, uBlur:{value:new THREE.Vector2()} },
       vertexShader:noteVS, fragmentShader:noteFS, transparent:true, premultipliedAlpha:true, depthWrite:false, side:THREE.DoubleSide
     });
-    const mesh = new THREE.Mesh(noteGeo, mat);
-    const pos = new Float32Array(emberCount*3), uvs = new Float32Array(emberCount*2), rnd = new Float32Array(emberCount);
-    for (let i=0;i<emberCount;i++){
-      const u = Math.random(), v = Math.random();
-      uvs[i*2] = u; uvs[i*2+1] = v; rnd[i] = Math.random();
-      pos[i*3] = (u-.5)*NW; pos[i*3+1] = (v-.5); pos[i*3+2] = 0;
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    g.setAttribute('aUv', new THREE.BufferAttribute(uvs, 2));
-    g.setAttribute('aRnd', new THREE.BufferAttribute(rnd, 1));
-    const emat = new THREE.ShaderMaterial({
-      uniforms:{ uBurn:mat.uniforms.uBurn, uTime:mat.uniforms.uTime, uSeed:mat.uniforms.uSeed, uIgnite:mat.uniforms.uIgnite,
-        uSize:{value:emberSize}, uPR:UPR, uOpacity:{value:1}, uLife:{value:.22} },
-      vertexShader:emberVS, fragmentShader:emberFS, transparent:true, premultipliedAlpha:true, depthWrite:false, blending:THREE.AdditiveBlending
-    });
-    const pts = new THREE.Points(g, emat); pts.frustumCulled = false; pts.renderOrder = 2;
-    mesh.add(pts); mesh.renderOrder = 1;
+    const mesh = new THREE.Mesh(noteGeo, mat); mesh.renderOrder = 1;
     return mesh;
+  }
+  const qInv = new THREE.Quaternion(), vTmp = new THREE.Vector3();
+  const SHUTTER = YS.mobile ? .065 : .06;          // how long the "exposure" is: longer = more smear
+  function setBlur(n, vx, vy, vz){
+    vTmp.set(vx, vy, vz).multiplyScalar(SHUTTER);
+    qInv.copy(n.quaternion).invert(); vTmp.applyQuaternion(qInv);
+    const s = n.scale.x || 1;
+    let bx = vTmp.x / (NW*s), by = vTmp.y / s;
+    const l = Math.hypot(bx, by), cap = 2*Math.min(MX, MY) * .95;
+    if (l > cap){ bx *= cap/l; by *= cap/l; }
+    n.material.uniforms.uBlur.value.set(bx, by);
   }
 
   /* ---------------- floating notes ---------------- */
   const cloud = new THREE.Group(); scene.add(cloud);
   // phones: the notes frame the headline like a window, top corners, both sides and the bottom corners, never behind the nav
+  // v8.1: scattered, not an oval. One bill sits behind "Creative", one right behind the Get Quote button
   const SLOTS = YS.mobile ? [
-    [-.55,.76,-1.6],[.6,.72,-2.3],[-1.18,.04,-2.2],[1.18,-.06,-1.9],[-.58,-.72,-2.3],[.62,-.76,-1.6]
+    [-.66,.7,-2.4],[.52,.6,-1.4],[-.4,.3,-2.8],[1.1,.06,-1.8],[.46,-.19,-2.6],[-1.05,-.52,-1.7],[.72,-.84,-2.2]
   ] : [
-    [.84,.46,.2],[-.84,.34,-.3],[.97,-.18,-1.3],[-.98,-.3,-1.1],[.8,-.66,-.2],[-.78,-.7,.1],
-    [.6,.94,-3.4],[-.58,.95,-3.8],[.28,.98,-6.2],[-.2,-.95,-6.4],[.02,.99,-7.4]
+    [.84,.46,.2],[-.3,.4,-3.4],[.9,-.05,-1.3],[-.92,-.12,-.9],[.06,-.44,-3.8],[-.66,-.78,.1],
+    [.6,.94,-3.4],[-.58,.95,-3.8],[.28,.98,-6.2],[-.2,-.95,-6.4],[.42,-.8,-1.6]
   ];
   const notes = [];
-  const order = SLOTS.map((_,i) => i).sort(() => Math.random()-.5);
+  const R = (a, b) => a + Math.random()*(b - a);
   SLOTS.forEach((s, i) => {
-    const n = makeNote(Math.random()*10, YS.mobile ? 120 : 240, YS.mobile ? 26 : 30);
+    const n = makeNote(Math.random()*10);
     const sc = (YS.mobile ? .5 : .86) * (.85 + Math.random()*.45);
     n.scale.setScalar(sc);
-    const side = Math.floor(Math.random()*4), t = Math.random();
-    const ig = side===0 ? [t,0] : side===1 ? [t,1] : side===2 ? [0,t] : [1,t];
-    n.material.uniforms.uIgnite.value.set(ig[0], ig[1]);
     n.userData = {
       nx:s[0], ny:s[1], z:s[2], r:[(Math.random()-.5)*.9, (Math.random()-.5)*1.3, (Math.random()-.5)*1.1],
-      spin:[(Math.random()-.5)*2.2, (Math.random()-.5)*2.8, (Math.random()-.5)*3.2],
-      ph:Math.random()*10, start:.03 + .5*order.indexOf(i)/(SLOTS.length-1), fall:.7 + Math.random()*.6,
-      delay: i === 0 ? 0 : .7 + i*.075, from:[(Math.random()<.5?-1:1)*(1.4+Math.random()), 1.2+Math.random()*.8, -6 - Math.random()*6]
+      ph:Math.random()*10, appear:.15 + i*.09,       // v8: no fly-in, the notes simply fade in where they float
+      st:'float', fade:0, wait:0, p:new THREE.Vector3(), v:new THREE.Vector3(), rot:new THREE.Vector3(),
+      // how this note falls: every bill flutters at its own pace, sways its own width and tumbles its own way
+      w:R(1.1, 2.3), sway:R(.25, .65), term:R(.75, 1.3), spin:[R(-1.6, 1.6), R(-1.1, 1.1)], tilt:R(.35, .7), ph2:Math.random()*10
     };
     cloud.add(n); notes.push(n);
   });
@@ -202,50 +151,12 @@ async function start(){
     ? [[.84,.84,-4],[-.9,-.72,-4.6],[.82,-.62,-3.6],[.1,.9,-5]]
     : [[-.9,.66,-1.8],[.9,.72,-1.4],[-.97,.04,-.6],[.98,-.06,-2.6],[-.86,-.62,.2],[.88,-.58,-.4],[.34,.96,-5.2],[-.36,.96,-4.8]];
   const friends = FR.map((s, i) => {
-    const n = makeNote(20 + i*3.1, 1, 1);
-    n.children[0].visible = false;
+    const n = makeNote(20 + i*3.1);
     n.scale.setScalar((YS.mobile ? .5 : .8) * (.85 + Math.random()*.4));
-    n.userData = { nx:s[0], ny:s[1], z:s[2], ph:Math.random()*10, d:i*.06, fx:(Math.random()-.5)*1.6,
+    n.userData = { nx:s[0], ny:s[1], z:s[2], ph:Math.random()*10, d:i*.06, fx:(Math.random()-.5)*1.6, prev:null,
       r:[(Math.random()-.5)*.8, (Math.random()-.5)*1.2, (Math.random()-.5)*1.0] };
     n.visible = false; scene.add(n); return n;
   });
-
-  /* ---------------- ambient embers ---------------- */
-  const AMB = YS.mobile ? 70 : 170;
-  const ambGeo = new THREE.BufferGeometry();
-  { const p = new Float32Array(AMB*3), r = new Float32Array(AMB*3);
-    for (let i=0;i<AMB;i++){ r[i*3]=Math.random(); r[i*3+1]=Math.random(); r[i*3+2]=Math.random(); }
-    ambGeo.setAttribute('position', new THREE.BufferAttribute(p,3)); ambGeo.setAttribute('aR', new THREE.BufferAttribute(r,3)); }
-  const ambMat = new THREE.ShaderMaterial({
-    uniforms:{ uTime:{value:0}, uView:{value:new THREE.Vector2()}, uAlpha:{value:0}, uPR:UPR, uMouse:{value:new THREE.Vector2(99,99)} },
-    vertexShader:`
-      uniform float uTime, uPR; uniform vec2 uView, uMouse; attribute vec3 aR; varying float vA; varying float vR;
-      void main(){
-        float z = (aR.z-.5)*4.;
-        float span = uView.y*1.3;
-        float y = mod(aR.y*span + uTime*(.18 + aR.x*.35), span) - span*.5;
-        float x = (aR.x-.5)*uView.x*1.15 + sin(uTime*.6 + aR.y*20.)*.25;
-        vec2 d = vec2(x,y) - uMouse; float l = length(d);
-        vec2 push = d / max(l,.001) * smoothstep(1.4, 0., l) * .9;
-        vec3 p = vec3(x + push.x, y + push.y, z);
-        vec4 mv = modelViewMatrix * vec4(p,1.);
-        gl_Position = projectionMatrix * mv;
-        vA = smoothstep(-.5, -.3, y/span) * (1.-smoothstep(.3, .5, y/span));
-        vR = aR.z;
-        gl_PointSize = uPR * (10. + aR.y*18.) * (10. / -mv.z);
-      }`,
-    fragmentShader:`
-      uniform float uTime, uAlpha; varying float vA; varying float vR;
-      void main(){
-        float r = length(gl_PointCoord-.5); float disc = smoothstep(.5,0.,r);
-        vec3 col = mix(vec3(1.,.42,.06), vec3(1.,.8,.5), vR*.6);
-        float fl = .55 + .45*sin(uTime*9. + vR*70.);
-        float a = disc * vA * uAlpha * fl;
-        gl_FragColor = vec4(col*a, a*.3);
-      }`,
-    transparent:true, premultipliedAlpha:true, depthWrite:false, blending:THREE.AdditiveBlending
-  });
-  const amb = new THREE.Points(ambGeo, ambMat); amb.frustumCulled = false; amb.renderOrder = 3; scene.add(amb);
 
   /* ---------------- the lens: barrel distortion, colour fringing, and a loupe that follows the cursor ---------------- */
   const rt = new THREE.WebGLRenderTarget(4, 4, { samples: YS.mobile ? 0 : 4 });
@@ -284,6 +195,7 @@ async function start(){
     lensOn += (want - lensOn) * .08;
     lx += ((YS.pointer ? YS.pointer.x : .5) - lx) * .12; ly += ((YS.pointer ? YS.pointer.y : .5) - ly) * .12;
     U.uMouse.value.set(lx, ly); U.uLens.value = lensOn;
+    if (YS.mobile){ renderer.setRenderTarget(null); renderer.render(scene, camera); return; }   // v8 phones: straight to screen, no lens pass
     renderer.setRenderTarget(rt); renderer.clear(); renderer.render(scene, camera);
     renderer.setRenderTarget(null); renderer.render(postScene, postCam);
   }
@@ -293,9 +205,8 @@ async function start(){
   const smooth = (e0, e1, x) => { const t = clamp((x-e0)/(e1-e0)); return t*t*(3-2*t); };
   const ease = t => 1 - Math.pow(1-t, 3);
   const T0 = performance.now();
-  const INTRO = .15;
   dispatchEvent(new Event('yield:gl-ready'));
-  let mx = 0, my = 0, hidden = false;
+  let mx = 0, my = 0, hidden = false, lastNow = performance.now(), released = false;
 
   function halfW(z){ return (10 - z) * TAN * camera.aspect; }
   function halfH(z){ return (10 - z) * TAN; }
@@ -312,67 +223,88 @@ async function start(){
       fN = 0; fT = 0;
     }
   }
+  /* a falling note: gravity eases it up to a terminal speed that changes as it tilts (paper flutters, it doesn't drop),
+     it sways side to side and tumbles, and a hard swipe pushes it down faster */
+  function dropFrom(n, top){
+    const u = n.userData;
+    if (top){
+      u.z = YS.mobile ? R(-2.6, -1) : R(-4.5, .2);
+      u.p.set(R(-.9, .9)*halfW(u.z), halfH(u.z) + R(.7, 1.6), u.z);
+      u.v.set(0, -R(.4, .9), 0);
+      u.rot.set(R(-1, 1), R(-1, 1), R(-.6, .6));
+      u.fade = 1;
+    } else { u.v.set(0, 0, 0); u.rot.set(n.rotation.x, n.rotation.y, n.rotation.z); }
+    u.st = 'fall'; u.t0 = performance.now()/1000;
+  }
   function frame(){
+    const now = performance.now(), dt = Math.min(.05, (now - lastNow) / 1000); lastNow = now;
     if (!YS.glOn && !YS.glCta){ if (!hidden){ canvas.style.visibility = 'hidden'; hidden = true; } return; }
     if (hidden){ canvas.style.visibility = 'visible'; hidden = false; }
     if (document.hidden) return;
-    const now = performance.now(); adapt(now);
+    adapt(now);
     const t = (now - T0) / 1000;
     mx += (YS.mouse.x - mx) * .05; my += (YS.mouse.y - my) * .05;
     const vel = Math.min(Math.abs(YS.velocity || 0) * .015, 1.2);
 
-    /* floating + burning notes */
+    /* the notes float in the hero; the first swipe lets them go, and they keep falling through the leak */
     const b = YS.burn, ho = YS.heroOut;
+    const atTop = ho < .02 && b <= 0;
+    const rain = ho > .03 && b < .62;                // money keeps leaking down the screen through the pain lines
+    if (!released && ho > .03){ released = true; notes.forEach(n => { const u = n.userData; u.wait = R(0, .45) + (u.ny + 1)*.08; }); }
+    if (released && atTop) released = false;
     cloud.rotation.y = mx * .09; cloud.rotation.x = -my * .06;
     let anyNote = false;
+    const push = Math.min(Math.abs(YS.velocity || 0) * .02, 2.4);   // a hard swipe pushes the money down faster
     for (const n of notes){
-      const u = n.userData;
-      const local = clamp((b - u.start) / .3, 0, 1.35);
-      const x = u.nx * halfW(u.z), y0 = u.ny * halfH(u.z);
-      // as a note starts to burn it drifts in behind the line being read, so the burn happens mid-screen (most of all on phones)
-      const pull = smooth(-.15, .2, (b - u.start) / .3) * smooth(0, .03, b) * (YS.mobile ? 1 : .45) * (local < 1.34 ? 1 : 0);
-      const fall = Math.pow(b, 1.25) * viewH * .55 * u.fall * (1 - pull*.85);
-      const ar = ease(clamp((t - INTRO - u.delay) / 1.5));
-      const fx = u.from[0]*viewW*.6, fy = u.from[1]*viewH*.6, fz = u.from[2];
-      // past the hero the notes keep drifting down through the client logos instead of lifting away, so the screen is never empty
-      const px = x + (u.nx*.32*halfW(u.z) - x)*pull, py = y0 - ho*viewH*.07 + ((u.ny*.12 - (YS.mobile?.4:.04))*halfH(u.z) - y0)*pull;
-      n.position.set(
-        (px + Math.sin(t*.35 + u.ph)*.12)*ar + fx*(1-ar),
-        (py + Math.sin(t*.5 + u.ph)*.14 - fall)*ar + fy*(1-ar),
-        (u.z + Math.sin(t*.3 + u.ph)*.2)*ar + fz*(1-ar)
-      );
-      n.rotation.set(
-        u.r[0] + Math.sin(t*.4 + u.ph)*.12 + b*u.spin[0] + (1-ar)*2.2,
-        u.r[1] + Math.sin(t*.33 + u.ph)*.18 + b*u.spin[1] + (1-ar)*-1.6,
-        u.r[2] + t*.03 + b*u.spin[2] + (1-ar)*1.4
-      );
-      n.material.uniforms.uOpacity.value = smooth(0, .18, ar);
-      const U = n.material.uniforms;
-      U.uBurn.value = local; U.uTime.value = t + u.ph; U.uFlutter.value = 1 + vel + local*.8;
-      n.visible = local < 1.34;
-      if (n.visible) anyNote = true;
+      const u = n.userData, U = n.material.uniforms;
+      U.uTime.value = t + u.ph; U.uFlutter.value = 1 + vel;
+      if (u.st === 'gone'){
+        if (rain) dropFrom(n, true);
+        else if (!released){ u.st = 'float'; u.fade = 0; u.z = SLOTS[notes.indexOf(n)][2]; }
+        else { n.visible = false; continue; }
+      }
+      if (u.st === 'float'){
+        if (t < u.appear){ n.visible = false; continue; }
+        u.fade = Math.min(1, u.fade + dt/1.1);
+        const x = u.nx * halfW(u.z), y = u.ny * halfH(u.z) - ho*viewH*.07;
+        n.position.set(x + Math.sin(t*.35 + u.ph)*.12, y + Math.sin(t*.5 + u.ph)*.14, u.z + Math.sin(t*.3 + u.ph)*.2);
+        n.rotation.set(u.r[0] + Math.sin(t*.4 + u.ph)*.12, u.r[1] + Math.sin(t*.33 + u.ph)*.18, u.r[2] + t*.03);
+        U.uBlur.value.set(0, 0);
+        if (released){ u.wait -= dt; if (u.wait <= 0){ u.p.copy(n.position); dropFrom(n, false); } }
+      }
+      if (b > .985 || (YS.pivot || 0) > 0){ n.visible = false; if (u.st === 'fall') u.st = 'gone'; continue; }
+      if (u.st === 'fall'){
+        const ft = now/1000 - u.t0, ph = ft*u.w + u.ph2, hz = halfH(u.z);
+        const term = u.term * hz * .5 * (.7 + .6*Math.abs(Math.sin(ph))) * (1 + push);
+        u.v.y += (-term - u.v.y) * Math.min(1, dt*1.8);
+        const vx = Math.cos(ph) * u.sway * u.w * (.8 + .4*Math.sin(ph*.37 + u.ph));   // the sway, with a slow wobble so no two swings match
+        u.v.x += (vx - u.v.x) * Math.min(1, dt*4);
+        u.p.x += u.v.x*dt; u.p.y += u.v.y*dt;
+        u.rot.x += u.spin[0]*dt*(1 + push*.5); u.rot.y += u.spin[1]*dt;
+        n.position.copy(u.p);
+        n.rotation.set(u.rot.x, u.rot.y, u.rot.z*.4 + Math.sin(ph)*u.tilt);
+        setBlur(n, u.v.x, u.v.y, 0);
+        if (u.p.y < -hz - 1.4 || Math.abs(u.p.x) > halfW(u.z) + 2.5){ u.st = 'gone'; n.visible = false; continue; }
+      }
+      U.uOpacity.value = smooth(0, 1, u.fade) * (1 - smooth(.8, .97, b));   // v8.1: every bill is gone before the turn
+      n.visible = true; anyNote = true;
     }
-
-    /* ambient embers: after the burn, fading out through the turn */
-    ambMat.uniforms.uTime.value = t;
-    ambMat.uniforms.uView.value.set(viewW, viewH);
-    ambMat.uniforms.uMouse.value.set(mx*viewW*.5, my*viewH*.5);
-    const ambA = smooth(.55, .9, b) * (1 - smooth(.35, .75, YS.pivot));
-    ambMat.uniforms.uAlpha.value = ambA;
-    amb.visible = ambA > .01;
 
     /* friends arrive as the closing section comes in */
     const cp = YS.cta || 0; let anyFriend = false;
     for (const n of friends){
       const u = n.userData, a = ease(clamp((cp*1.35 - u.d) / .8));
-      n.visible = a > .001; if (!n.visible) continue; anyFriend = true;
+      n.visible = a > .001; if (!n.visible){ u.prev = null; continue; } anyFriend = true;
       const x = u.nx*halfW(u.z), y = u.ny*halfH(u.z);
-      n.position.set(u.fx*viewW*.5*(1-a) + x*a + Math.sin(t*.35 + u.ph)*.1, -viewH*.95*(1-a) + y*a + Math.sin(t*.5 + u.ph)*.12 + (YS.ctaOut || 0)*halfH(u.z)*2, u.z);
+      const px = u.fx*viewW*.5*(1-a) + x*a + Math.sin(t*.35 + u.ph)*.1, py = -viewH*.95*(1-a) + y*a + Math.sin(t*.5 + u.ph)*.12 + (YS.ctaOut || 0)*halfH(u.z)*2;
+      n.position.set(px, py, u.z);
       n.rotation.set(u.r[0] + (1-a)*2.4 + Math.sin(t*.4 + u.ph)*.1, u.r[1] + (1-a)*-1.8 + Math.sin(t*.33 + u.ph)*.14, u.r[2] + (1-a)*1.5 + t*.02);
-      const U = n.material.uniforms; U.uOpacity.value = smooth(0, .2, a); U.uTime.value = t + u.ph; U.uBurn.value = 0; U.uFlutter.value = 1 + vel;
+      if (u.prev && dt > 0) setBlur(n, (px - u.prev[0])/dt, (py - u.prev[1])/dt, 0); else n.material.uniforms.uBlur.value.set(0, 0);
+      u.prev = [px, py];
+      const U = n.material.uniforms; U.uOpacity.value = smooth(0, .2, a); U.uTime.value = t + u.ph; U.uFlutter.value = 1 + vel;
     }
 
-    if (!anyNote && !anyFriend && !amb.visible && ho > .99 && b > .99){ renderer.clear(); return; }
+    if (!anyNote && !anyFriend){ renderer.setRenderTarget(null); renderer.clear(); return; }
     present(t, vel);
   }
   if (window.gsap) gsap.ticker.add(frame);

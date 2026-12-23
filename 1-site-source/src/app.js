@@ -160,7 +160,7 @@
   /* ---------------- receipts: a coverflow of paper ---------------- */
   const rail = $('#rail');
   const coverflow = () => {
-    if (!rail) return;
+    if (!rail || MOBILE) return;   // v8 phones: flat paper, no 3D tilt
     const rr = rail.getBoundingClientRect(), cx = rr.left + rr.width/2, half = rr.width/2 || 1;
     $$('.receipt', rail).forEach(r => {
       const b = r.getBoundingClientRect(), o = clamp(((b.left + b.width/2) - cx) / half, -1.3, 1.3), a = Math.abs(o);
@@ -175,7 +175,7 @@
     addEventListener('pointermove', e => { if(!down) return; const dx=e.clientX-sx; if (Math.abs(dx)>3){ moved=true; rail.classList.add('drag'); } rail.scrollLeft = sl-dx; });
     addEventListener('pointerup', () => { down=false; rail.classList.remove('drag'); });
     rail.addEventListener('click', e => { if (moved){ e.preventDefault(); e.stopPropagation(); } }, true);
-    if (!REDUCED){
+    if (!REDUCED && !MOBILE){
       rail.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(coverflow); }, {passive:true});
       addEventListener('resize', coverflow); coverflow();
     }
@@ -219,7 +219,7 @@
   }));
 
   /* ---------------- creative cylinders: two rings turning in opposite directions ---------------- */
-  const CYLS = $$('.cyl').map((el, k) => ({ el, rotEl:$('.cyl__rot', el), cards:$$('.cyl__card', el), dir: el.classList.contains('cyl--rev') ? -1 : 1,
+  const CYLS = (MOBILE ? [] : $$('.cyl')).map((el, k) => ({ el, rotEl:$('.cyl__rot', el), cards:$$('.cyl__card', el), dir: el.classList.contains('cyl--rev') ? -1 : 1,
     rot:k*18, vel:0, scroll:0, R:600, drag:false, lastX:0, inView:false, last:null, warp:0, hover:false, holdUntil:0 }));
   const CYL_SPEED = MOBILE ? .16 : .06;   // degrees a frame; phones turn faster so the ring visibly moves on its own
   function layoutCyl(C){
@@ -258,6 +258,28 @@
     addEventListener('resize', () => CYLS.forEach(layoutCyl));
     (function loop(){ CYLS.forEach(C => renderCyl(C)); requestAnimationFrame(loop); })();
   }
+
+  /* ---------------- v8 phones: the journey is a row of cards you swipe left and right, no 3D tunnel ---------------- */
+  const jFlat = MOBILE && !REDUCED && $('.journey');
+  if (jFlat){
+    jFlat.classList.add('is-flat');
+    const list = $('.stages', jFlat), st = $$('.stage', jFlat), tr = $$('.journey__track span', jFlat), trEl = $('.journey__track', jFlat);
+    const go = i => { const c = st[i]; list.scrollTo({left: c.offsetLeft - (list.clientWidth - c.offsetWidth)/2, behavior:'smooth'}); };
+    tr.forEach((t, i) => { t.setAttribute('role', 'button'); t.title = 'Go to ' + t.textContent; t.addEventListener('click', () => go(i)); });
+    let on = -1, raf = 0;
+    const mark = () => {
+      const mid = list.scrollLeft + list.clientWidth/2; let k = 0, best = 1e9;
+      st.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth/2 - mid); if (d < best){ best = d; k = i; } });
+      if (k === on) return; on = k;
+      tr.forEach((t, i) => { t.classList.toggle('on', i === k); t.classList.toggle('done', i < k); });
+      const t = tr[k]; trEl.scrollTo({left: t.offsetLeft - (trEl.clientWidth - t.offsetWidth)/2, behavior:'smooth'});
+    };
+    list.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); }, {passive:true});
+    mark();
+  }
+  /* v8 phones: the creative rings become two flat rows you swipe sideways (the 3D ring lagged and moved when held) */
+  if (MOBILE && !REDUCED) $$('.cyl').forEach(c => c.classList.add('is-flat'));
+  if (MOBILE && !REDUCED){ const wf = $('.work__foot .mono'); if (wf) wf.textContent = 'Swipe to see more'; }
 
   /* ---------------- nav theme + the story bar (works with or without motion) ---------------- */
   const nav = $('#nav'), bar = $('#storybar');
@@ -328,31 +350,30 @@
   ScrollTrigger.create({ trigger:'#top', start:'top top', end:'bottom top', scrub:true, onUpdate:s => YS.heroOut = s.progress });
   gsap.to('.hero__stage', {yPercent:-12, opacity:.2, ease:'none', scrollTrigger:{trigger:'#top', start:'top top', end:'bottom top', scrub:true}});
 
-  /* the leak: each line glows in like an ember, then chars and burns away from the bottom up (CSS reads --heat, --blur, --char) */
+  /* the leak: one line at a time, while the money falls behind it (v8: no burning, the words simply rise in and out) */
   const lines = $$('.burn__lines li'), thesis = $('.burn__thesis');
   const burnEls = [...lines, thesis].filter(Boolean);
   const burnTl = gsap.timeline({ defaults:{ease:'none'}, scrollTrigger:{
-    trigger:'#problem', start:'top top', end:() => '+=' + vh()*(MOBILE?1.3:1.5), pin:true, scrub:.6,   // v6: was 2 / 2.4 screens
+    trigger:'#problem', start:'top top', end:() => '+=' + vh()*(MOBILE?1.2:1.5), pin:true, scrub:.6,
     onUpdate:s => { YS.burn = s.progress; } }});
-  const burnIn = (k, t) => burnTl.fromTo(burnEls[k], {opacity:0, '--heat':1, '--blur':7, '--char':0}, {opacity:1, '--heat':0, '--blur':0, duration:.6, ease:'power2.out'}, t);
-  const burnOut = (k, t) => burnTl.fromTo(burnEls[k], {'--heat':0, '--char':0}, {'--heat':1, '--char':1, duration:.55, ease:'power1.in'}, t).to(burnEls[k], {opacity:0, duration:.15}, t + .5);
-  burnOut(0, 1.9); burnIn(1, 2.45); burnOut(1, 4.1); burnIn(2, 4.65); burnOut(2, 6.2); burnIn(3, 6.75);
-  burnTl.to({}, {duration:.9}, 7.2);
+  const lineIn = (k, t) => burnTl.fromTo(burnEls[k], {opacity:0, y:40}, {opacity:1, y:0, duration:.6, ease:'power2.out'}, t);
+  const lineOut = (k, t) => burnTl.to(burnEls[k], {opacity:0, y:-40, duration:.5, ease:'power2.in'}, t);
+  lineOut(0, 1.7); lineIn(1, 2.2); lineOut(1, 3.7); lineIn(2, 4.2); lineOut(2, 5.7); lineIn(3, 6.2);
+  burnTl.to({}, {duration:.4}, 6.8);
 
   /* the turn: the promise lights up word by word as you read it */
   const pc = $('.pivot__c');
   if (pc) pc.innerHTML = pc.textContent.split(/(\s+)/).map(w => /^\s+$/.test(w) || !w ? w : `<span class="w">${w}</span>`).join('');
   const pw = $$('.pivot__c .w');
   const pivTl = gsap.timeline({ defaults:{ease:'none'}, scrollTrigger:{
-    trigger:'#pivot', start:'top top', end:() => '+=' + vh()*(MOBILE?1.2:1.4), pin:true, scrub:.6,   // v6: was 2 / 2.4 screens
+    trigger:'#pivot', start:'top top', end:() => '+=' + vh()*(MOBILE?.9:1.2), pin:true, scrub:.6,   // v8: shorter again
     onUpdate:s => YS.pivot = s.progress }});
-  // the first line fully fades out before the headline comes in, so the two never overlap
-  pivTl.fromTo('.pivot__a', {opacity:0, y:30}, {opacity:1, y:0, duration:1, ease:'power2.out'}, .2)
-    .to('.pivot__a', {opacity:0, y:-24, duration:.6, ease:'power2.in'}, 1.7)
-    .fromTo('.pivot__b', {opacity:0, y:50, scale:.96}, {opacity:1, y:0, scale:1, duration:1.1, ease:'power2.out'}, 2.35)
-    .fromTo('.pivot__c', {opacity:0, y:24}, {opacity:1, y:0, duration:.6, ease:'power2.out'}, 3.4)
-    .fromTo(pw, {opacity:.16}, {opacity:1, duration:.25, stagger:2/Math.max(1, pw.length)}, 3.7)
-    .to({}, {duration:1}, 6);
+  // v8: the first line is already on screen as the section scrolls in, so there's never an empty black screen to wait through
+  pivTl.to('.pivot__a', {opacity:0, y:-24, duration:.5, ease:'power2.in'}, .7)
+    .fromTo('.pivot__b', {opacity:0, y:50, scale:.96}, {opacity:1, y:0, scale:1, duration:.9, ease:'power2.out'}, 1.15)
+    .fromTo('.pivot__c', {opacity:0, y:24}, {opacity:1, y:0, duration:.5, ease:'power2.out'}, 2)
+    .fromTo(pw, {opacity:.16}, {opacity:1, duration:.25, stagger:1.4/Math.max(1, pw.length)}, 2.2)
+    .to({}, {duration:.6}, 3.9);
   ScrollTrigger.create({ trigger:'#services', start:'top bottom', end:'top top',
     onLeave:() => { YS.glOn = false; }, onEnterBack:() => { YS.glOn = true; } });
 
@@ -367,10 +388,10 @@
     const N = 90, rev = u => .05 + .95*Math.pow(u, 2.1) - Math.sin(u*17)*.035*(1 - u);   // a few dips, then the climb
     gsap.ticker.add(() => {
       if (!live || !cW) return;
-      const e = smooth(.22, .86, YS.pivot), x0 = cW*.02, x1 = cW*.98, yb = cH*.94, yt = cH*.16;
+      const e = smooth(.05, .8, YS.pivot), x0 = cW*.02, x1 = cW*.98, yb = cH*.94, yt = cH*.16;
       const X = u => x0 + (x1 - x0)*u, Y = v => yb - (yb - yt)*v;
       cx.setTransform(cDpr, 0, 0, cDpr, 0, 0); cx.clearRect(0, 0, cW, cH);
-      cx.globalAlpha = smooth(.05, .25, YS.pivot);
+      cx.globalAlpha = 1;
       cx.strokeStyle = 'rgba(255,255,255,.06)'; cx.lineWidth = 1;
       for (let i = 0; i < 4; i++){ const y = Y(i/3); cx.beginPath(); cx.moveTo(x0, y); cx.lineTo(x1, y); cx.stroke(); }
       const fs = MOBILE ? 11 : 13;
@@ -393,7 +414,7 @@
       }
       for (let i = sparks.length - 1; i >= 0; i--){ const p = sparks[i]; p.x += p.vx; p.y += p.vy; p.l -= .025; if (p.l <= 0){ sparks.splice(i, 1); continue; }
         cx.fillStyle = `rgba(255,${150 + p.l*80 | 0},40,${p.l})`; cx.beginPath(); cx.arc(p.x, p.y, 1.6, 0, 7); cx.fill(); }
-      const done = smooth(.84, .92, YS.pivot);
+      const done = smooth(.78, .88, YS.pivot);
       if (done > 0){
         cx.globalAlpha = done; cx.textAlign = 'right'; cx.fillStyle = '#3CCB7F';
         cx.font = `800 ${MOBILE ? 24 : 34}px Archivo, sans-serif`; cx.fillText('5.5x', x1, yt - (MOBILE ? 22 : 30));
@@ -405,7 +426,7 @@
 
   /* ---------------- the whole journey: fly through the funnel ---------------- */
   const jPin = $('.journey__pin'), stages = $$('.stage'), jEnd = $('.journey__end'), rings = $$('.tunnel i'), track = $$('.journey__track span'), trackEl = $('.journey__track');
-  if (jPin && stages.length){
+  if (jPin && stages.length && !MOBILE){
     const N = stages.length, J = { p:-.35, target:-.35, vel:0, on:false };
     const place = (el, d, exit) => {
       let z, op;
