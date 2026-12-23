@@ -2,6 +2,13 @@
 
 Newest first. Add an entry for every change you hand back: the date, what changed, and anything someone has to do next (deploy, approve, connect).
 
+## v9, 23 Dec 2026: the burn comes back, hero text stays readable
+
+- Hero notes moved off every word: on phones they sit above the headline, at the far edges and below the button (desktop: around the text, never behind it).
+- The burn is back, done differently: bills keep falling on their own paths; in the leak each one catches fire at a random edge, burns with a thin glowing edge, a charred rim and lifting sparks, and is gone before the last pain line. Nothing changes direction or gathers in the middle. Scrolling fast still burns everything before "We run the whole journey".
+- three-lite rebuilt (Points and BufferGeometry are back for the sparks).
+- Not live yet: waiting on review of the phone screens.
+
 ## v8.1, 21 Dec 2026: tweaks
 
 - The money is fully gone before the turn: it stops falling after the pain lines and fades out during "More ad spend isn't always the answer", so "We run the whole journey" opens on a clean screen with only the growth line.
