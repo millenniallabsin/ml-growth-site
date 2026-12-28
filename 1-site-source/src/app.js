@@ -219,7 +219,7 @@
   }));
 
   /* ---------------- creative cylinders: two rings turning in opposite directions ---------------- */
-  const CYLS = (MOBILE ? [] : $$('.cyl')).map((el, k) => ({ el, rotEl:$('.cyl__rot', el), cards:$$('.cyl__card', el), dir: el.classList.contains('cyl--rev') ? -1 : 1,
+  const CYLS = $$('.cyl').map((el, k) => ({ el, rotEl:$('.cyl__rot', el), cards:$$('.cyl__card', el), dir: el.classList.contains('cyl--rev') ? -1 : 1,
     rot:k*18, vel:0, scroll:0, R:600, drag:false, lastX:0, inView:false, last:null, warp:0, hover:false, holdUntil:0 }));
   const CYL_SPEED = MOBILE ? .16 : .06;   // degrees a frame; phones turn faster so the ring visibly moves on its own
   function layoutCyl(C){
@@ -259,27 +259,55 @@
     (function loop(){ CYLS.forEach(C => renderCyl(C)); requestAnimationFrame(loop); })();
   }
 
-  /* ---------------- v8 phones: the journey is a row of cards you swipe left and right, no 3D tunnel ---------------- */
-  const jFlat = MOBILE && !REDUCED && $('.journey');
-  if (jFlat){
-    jFlat.classList.add('is-flat');
-    const list = $('.stages', jFlat), st = $$('.stage', jFlat), tr = $$('.journey__track span', jFlat), trEl = $('.journey__track', jFlat);
-    const go = i => { const c = st[i]; list.scrollTo({left: c.offsetLeft - (list.clientWidth - c.offsetWidth)/2, behavior:'smooth'}); };
-    tr.forEach((t, i) => { t.setAttribute('role', 'button'); t.title = 'Go to ' + t.textContent; t.addEventListener('click', () => go(i)); });
-    let on = -1, raf = 0;
-    const mark = () => {
-      const mid = list.scrollLeft + list.clientWidth/2; let k = 0, best = 1e9;
-      st.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth/2 - mid); if (d < best){ best = d; k = i; } });
-      if (k === on) return; on = k;
-      tr.forEach((t, i) => { t.classList.toggle('on', i === k); t.classList.toggle('done', i < k); });
-      const t = tr[k]; trEl.scrollTo({left: t.offsetLeft - (trEl.clientWidth - t.offsetWidth)/2, behavior:'smooth'});
+  /* ---------------- v10 phones: the journey is a map. One winding path from the first scroll to the second order;
+     a customer (the yellow dot) walks it as you scroll and each stop lights up as they reach it. Desktop keeps the tunnel. */
+  const jMap = MOBILE && !REDUCED && $('.journey');
+  const JM = { set:null };
+  if (jMap){
+    jMap.classList.add('is-map');
+    const list = $('.stages', jMap), st = $$('.stage', jMap), endEl = $('.journey__end', jMap);
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg'); svg.classList.add('jmap'); svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = '<path class="jmap__road"/><path class="jmap__trail"/><g class="jmap__nodes"></g>' +
+      '<g class="jmap__you"><circle class="jmap__pulse" r="16"/><circle class="jmap__dot" r="8"/></g>';
+    list.prepend(svg);
+    const road = $('.jmap__road', svg), trail = $('.jmap__trail', svg), nodesG = $('.jmap__nodes', svg), you = $('.jmap__you', svg);
+    let len = 0, stops = [], nodes = [];
+    const build = () => {
+      const lr = list.getBoundingClientRect(), W = list.clientWidth, H = list.scrollHeight;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.height = H + 'px';
+      const pts = st.map((li, i) => { const h = $('h3', li).getBoundingClientRect(); return [i % 2 ? 54 : 18, h.top - lr.top + Math.min(h.height, 40)/2]; });
+      const last = pts[pts.length - 1];
+      pts.unshift([36, Math.max(4, pts[0][1] - 70)]);                                  // the path comes in from above
+      pts.push([36, last[1] + Math.max(120, (endEl ? endEl.getBoundingClientRect().top - lr.top : H) - last[1] + 10)]);
+      let d = `M${pts[0][0]},${pts[0][1]}`;
+      for (let i = 1; i < pts.length; i++){
+        const [x0, y0] = pts[i-1], [x1, y1] = pts[i], dy = y1 - y0, sw = (i % 2 ? -1 : 1) * 20;   // each leg swings out a little, like a road
+        d += ` C${x0 + sw},${y0 + dy*.45} ${x1 - sw},${y1 - dy*.45} ${x1},${y1}`;
+      }
+      road.setAttribute('d', d); trail.setAttribute('d', d);
+      len = road.getTotalLength();
+      trail.style.strokeDasharray = len; trail.style.strokeDashoffset = len;
+      // where along the path each stop sits, so it can light up when the customer reaches it
+      stops = []; let k = 1;
+      for (let l = 0; l <= len && k < pts.length - 1; l += 2){ const q = road.getPointAtLength(l); if (q.y >= pts[k][1] - 1){ stops.push(l); k++; } }
+      nodesG.innerHTML = pts.slice(1, -1).map(([x, y], i) => `<g class="jmap__node" transform="translate(${x},${y})"><circle r="13"/><text dy="4">${i + 1}</text></g>`).join('');
+      nodes = $$('.jmap__node', nodesG);
+      JM.set(JM.p || 0);
     };
-    list.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); }, {passive:true});
-    mark();
+    JM.set = p => {
+      JM.p = p; if (!len) return;
+      const l = len * p, q = road.getPointAtLength(l);
+      trail.style.strokeDashoffset = (len - l).toFixed(1);
+      you.setAttribute('transform', `translate(${q.x.toFixed(1)},${q.y.toFixed(1)})`);
+      stops.forEach((sl, i) => { const on = l >= sl - 6; nodes[i] && nodes[i].classList.toggle('on', on); st[i].classList.toggle('on', on); });
+      jMap.classList.toggle('is-done', p > .985);
+    };
+    build();
+    if ('ResizeObserver' in window){ let rz = 0; new ResizeObserver(() => { cancelAnimationFrame(rz); rz = requestAnimationFrame(build); }).observe(list); }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+    if (!window.gsap || !window.ScrollTrigger) JM.set(1);
   }
-  /* v8 phones: the creative rings become two flat rows you swipe sideways (the 3D ring lagged and moved when held) */
-  if (MOBILE && !REDUCED) $$('.cyl').forEach(c => c.classList.add('is-flat'));
-  if (MOBILE && !REDUCED){ const wf = $('.work__foot .mono'); if (wf) wf.textContent = 'Swipe to see more'; }
 
   /* ---------------- nav theme + the story bar (works with or without motion) ---------------- */
   const nav = $('#nav'), bar = $('#storybar');
@@ -493,6 +521,8 @@
     });
     draw();
   }
+
+  if (jMap && JM.set) ScrollTrigger.create({ trigger:'.journey.is-map .stages', start:'top 62%', end:'bottom 62%', scrub:.4, onUpdate:s => JM.set(s.progress) });
 
   /* clarity: 32 metrics become 3 numbers */
   const tiles = $$('.tile'), countEl = $('[data-count]'), countLbl = $('[data-count-label]');

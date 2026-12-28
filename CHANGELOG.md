@@ -2,6 +2,12 @@
 
 Newest first. Add an entry for every change you hand back: the date, what changed, and anything someone has to do next (deploy, approve, connect).
 
+## v10, 28 Dec 2026: journey map on phones, the ring is back
+
+- Phones: "Most agencies stop at the click" is now a journey map. One winding path runs through the 8 stops (See to Return); a customer dot walks it as you scroll, the trail lights up yellow behind it and each stop brightens as it's reached. No pictures, no swipe cards. Desktop keeps the tunnel.
+- Phones: the creative showcase is the v7 interactive ring again (two rings turning in opposite directions, drag to spin), replacing the flat rows.
+- Not live yet: waiting on review of the phone screens.
+
 ## v8.1, 21 Dec 2026: tweaks
 
 - The money is fully gone before the turn: it stops falling after the pain lines and fades out during "More ad spend isn't always the answer", so "We run the whole journey" opens on a clean screen with only the growth line.
