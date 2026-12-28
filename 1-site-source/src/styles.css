@@ -772,28 +772,32 @@ html.rm .pivot__chart,html:not(.js) .pivot__chart{display:none}
 /* placeholders read as placeholders */
 .stage__ph{background:rgba(255,255,255,.05)}
 
-/* phones: the journey is a map (app.js adds .is-map and draws the path) */
-.journey.is-map .journey__pin{height:auto;overflow:visible;perspective:none;margin-top:18px}
+/* phones: the journey is a road map that snakes left to right (app.js adds .is-map and draws the road) */
+.journey.is-map .journey__pin{position:relative;height:auto;overflow:visible;perspective:none;margin-top:10px}
 .journey.is-map .warp,.journey.is-map .tunnel,.journey.is-map .journey__track,.journey.is-map .stage__art{display:none}
-.journey.is-map .stages{position:relative;inset:auto;display:grid;gap:58px;padding:70px var(--gutter) 40px 84px;transform-style:flat}
-.journey.is-map .stage{position:relative;left:auto;top:auto;width:auto;transform:none!important;opacity:1!important;visibility:visible!important;will-change:auto}
-.journey.is-map .stage__copy{justify-items:start;text-align:left;gap:8px;margin:0;transition:opacity .4s}
-.journey.is-map .stage:not(.on) .stage__copy{opacity:.32}
-.journey.is-map .stage h3{font-size:clamp(1.7rem,7.6vw,2.2rem);text-shadow:none;line-height:.98}
-.journey.is-map .stage__what{font-size:.95rem;text-shadow:none;text-wrap:pretty}
-.journey.is-map .chips{justify-content:flex-start;gap:6px}
+.journey.is-map .stages{position:relative;inset:auto;display:grid;gap:0;padding:60px 46px 20px;transform-style:flat}
+.journey.is-map .stage{position:relative;left:auto;top:auto;width:auto;padding:64px 0 74px;transform:none!important;opacity:1!important;visibility:visible!important;will-change:auto}
+.journey.is-map .stage__copy{gap:8px;transition:opacity .45s,transform .45s}
+.journey.is-map .stage:not(.on) .stage__copy{opacity:.28;transform:translateY(8px)}
+.journey.is-map .stage h3{font-size:clamp(1.7rem,7.8vw,2.3rem);text-shadow:none;line-height:.98}
+.journey.is-map .stage__what{font-size:.95rem;text-shadow:none;text-wrap:balance}
+.journey.is-map .chips{gap:6px}
 .journey.is-map .chips li{font-size:.74rem;padding:5px 10px}
-.journey.is-map .journey__end{position:relative;left:auto;top:auto;width:auto;transform:none!important;opacity:1!important;visibility:visible!important;margin:0 auto 10px;padding-inline:var(--gutter)}
+.journey.is-map .journey__end{position:relative;left:auto;top:auto;width:auto;transform:none!important;opacity:1!important;visibility:visible!important;margin:0 auto 10px;padding:46px var(--gutter) 0}
 .journey.is-map .journey__end h3{font-size:clamp(2rem,9vw,2.6rem)}
-.jmap{position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:visible}
-.jmap__road{fill:none;stroke:rgba(255,255,255,.14);stroke-width:2;stroke-dasharray:2 7;stroke-linecap:round}
-.jmap__trail{fill:none;stroke:var(--sun);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(255,212,59,.55))}
-.jmap__node circle{fill:#0b0b0b;stroke:rgba(255,255,255,.28);stroke-width:1.5;transition:fill .35s,stroke .35s}
-.jmap__node text{font:600 11px var(--f-mono);fill:rgba(255,255,255,.55);text-anchor:middle;transition:fill .35s}
+.jmap{position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:visible;z-index:0}
+.journey.is-map .stages,.journey.is-map .journey__end{z-index:1}
+.jmap__band{fill:none;stroke:rgba(255,255,255,.06);stroke-width:18;stroke-linecap:round;stroke-linejoin:round}
+.jmap__lane{fill:none;stroke:rgba(255,255,255,.22);stroke-width:1.5;stroke-dasharray:6 9;stroke-linecap:round}
+.jmap__trail{fill:none;stroke:var(--sun);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 7px rgba(255,212,59,.6))}
+.jmap__node circle{fill:#0b0b0b;stroke:rgba(255,255,255,.3);stroke-width:1.5;transition:fill .35s,stroke .35s}
+.jmap__node text{font:600 11px var(--f-mono);fill:rgba(255,255,255,.6);text-anchor:middle;transition:fill .35s}
 .jmap__node.on circle{fill:var(--sun);stroke:var(--sun)}
 .jmap__node.on text{fill:#000}
-.jmap__dot{fill:#fff;stroke:var(--sun);stroke-width:3}
-.jmap__pulse{fill:rgba(255,212,59,.25);transform-box:fill-box;transform-origin:center;animation:jmPulse 1.6s ease-out infinite}
+.jmap__node--end text{font-size:13px}
+.jmap__dot{fill:var(--sun);stroke:#000;stroke-width:2}
+.jmap__arrow{fill:none;stroke:#000;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.jmap__pulse{fill:rgba(255,212,59,.28);transform-box:fill-box;transform-origin:center;animation:jmPulse 1.6s ease-out infinite}
 @keyframes jmPulse{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.6);opacity:0}}
 
 @media (max-width:640px){

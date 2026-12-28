@@ -259,8 +259,9 @@
     (function loop(){ CYLS.forEach(C => renderCyl(C)); requestAnimationFrame(loop); })();
   }
 
-  /* ---------------- v10 phones: the journey is a map. One winding path from the first scroll to the second order;
-     a customer (the yellow dot) walks it as you scroll and each stop lights up as they reach it. Desktop keeps the tunnel. */
+  /* ---------------- v11 phones: the journey is a road map. The road snakes across the screen, left to right, then
+     right to left, one stop per bend, from the first scroll to the second order. A customer (the yellow arrow) drives it
+     as you scroll; the road lights up behind them and each stop wakes up when they reach it. Desktop keeps the tunnel. */
   const jMap = MOBILE && !REDUCED && $('.journey');
   const JM = { set:null };
   if (jMap){
@@ -268,40 +269,49 @@
     const list = $('.stages', jMap), st = $$('.stage', jMap), endEl = $('.journey__end', jMap);
     const NS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(NS, 'svg'); svg.classList.add('jmap'); svg.setAttribute('aria-hidden', 'true');
-    svg.innerHTML = '<path class="jmap__road"/><path class="jmap__trail"/><g class="jmap__nodes"></g>' +
-      '<g class="jmap__you"><circle class="jmap__pulse" r="16"/><circle class="jmap__dot" r="8"/></g>';
-    list.prepend(svg);
-    const road = $('.jmap__road', svg), trail = $('.jmap__trail', svg), nodesG = $('.jmap__nodes', svg), you = $('.jmap__you', svg);
-    let len = 0, stops = [], nodes = [];
+    svg.innerHTML = '<path class="jmap__band"/><path class="jmap__lane"/><path class="jmap__trail"/><g class="jmap__nodes"></g>' +
+      '<g class="jmap__you"><circle class="jmap__pulse" r="18"/><circle class="jmap__dot" r="11"/><path class="jmap__arrow" d="M-4,-5 L4,0 L-4,5"/></g>';
+    jMap.querySelector('.journey__pin').prepend(svg);
+    const band = $('.jmap__band', svg), lane = $('.jmap__lane', svg), trail = $('.jmap__trail', svg), nodesG = $('.jmap__nodes', svg), you = $('.jmap__you', svg);
+    let len = 0, table = [], nodeL = [], nodes = [], vyMax = 1;
     const build = () => {
-      const lr = list.getBoundingClientRect(), W = list.clientWidth, H = list.scrollHeight;
+      const pin = jMap.querySelector('.journey__pin'), pr = pin.getBoundingClientRect(), W = pin.clientWidth, H = pin.scrollHeight;
       svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.height = H + 'px';
-      const pts = st.map((li, i) => { const h = $('h3', li).getBoundingClientRect(); return [i % 2 ? 54 : 18, h.top - lr.top + Math.min(h.height, 40)/2]; });
-      const last = pts[pts.length - 1];
-      pts.unshift([36, Math.max(4, pts[0][1] - 70)]);                                  // the path comes in from above
-      pts.push([36, last[1] + Math.max(120, (endEl ? endEl.getBoundingClientRect().top - lr.top : H) - last[1] + 10)]);
-      let d = `M${pts[0][0]},${pts[0][1]}`;
-      for (let i = 1; i < pts.length; i++){
-        const [x0, y0] = pts[i-1], [x1, y1] = pts[i], dy = y1 - y0, sw = (i % 2 ? -1 : 1) * 20;   // each leg swings out a little, like a road
-        d += ` C${x0 + sw},${y0 + dy*.45} ${x1 - sw},${y1 - dy*.45} ${x1},${y1}`;
-      }
-      road.setAttribute('d', d); trail.setAttribute('d', d);
-      len = road.getTotalLength();
+      const L = 22, R = W - 22, r = 30;
+      const ys = st.map(li => li.getBoundingClientRect().top - pr.top + 30);          // the road crosses just above each stop's title
+      const endY = endEl ? endEl.getBoundingClientRect().top - pr.top - 10 : H - 20;
+      let d = `M${L},${Math.max(0, ys[0] - 90)} L${L},${ys[0] - r} Q${L},${ys[0]} ${L + r},${ys[0]}`;
+      const nodePts = [];
+      ys.forEach((y, i) => {
+        const ltr = i % 2 === 0, xe = ltr ? R : L, sgn = ltr ? 1 : -1;
+        nodePts.push([W/2, y]);
+        const next = i < ys.length - 1 ? ys[i + 1] : endY;
+        d += ` L${xe - sgn*r},${y} Q${xe},${y} ${xe},${y + r}`;                          // across, then round the bend
+        if (i < ys.length - 1) d += ` L${xe},${next - r} Q${xe},${next} ${xe - sgn*r},${next}`;   // down the side to the next stop
+        else d += ` L${xe},${next - r} Q${xe},${next} ${xe - sgn*r},${next} L${W/2},${next}`;   // last leg pulls up at the finish
+      });
+      [band, lane, trail].forEach(pth => pth.setAttribute('d', d));
+      len = trail.getTotalLength();
       trail.style.strokeDasharray = len; trail.style.strokeDashoffset = len;
-      // where along the path each stop sits, so it can light up when the customer reaches it
-      stops = []; let k = 1;
-      for (let l = 0; l <= len && k < pts.length - 1; l += 2){ const q = road.getPointAtLength(l); if (q.y >= pts[k][1] - 1){ stops.push(l); k++; } }
-      nodesG.innerHTML = pts.slice(1, -1).map(([x, y], i) => `<g class="jmap__node" transform="translate(${x},${y})"><circle r="13"/><text dy="4">${i + 1}</text></g>`).join('');
+      // scroll moves the car mostly down the page; each crossing gets ~110px of scroll so the drive across is easy to watch
+      table = []; let vy = 0, prev = trail.getPointAtLength(0), k = 110 / Math.max(1, R - L);
+      for (let l = 0; l <= len; l += 3){ const q = trail.getPointAtLength(l); vy += Math.abs(q.y - prev.y) + Math.abs(q.x - prev.x)*k*(Math.abs(q.y - prev.y) < .5 ? 1 : 0); table.push([l, vy]); prev = q; }
+      vyMax = vy || 1;
+      nodeL = nodePts.map(([x, y]) => { let best = 0, bd = 1e9; for (const [l] of table){ const q = trail.getPointAtLength(l); const dd = Math.hypot(q.x - x, q.y - y); if (dd < bd){ bd = dd; best = l; } } return best; });
+      nodesG.innerHTML = nodePts.map(([x, y], i) => `<g class="jmap__node" transform="translate(${x},${y})"><circle r="14"/><text dy="4">${i + 1}</text></g>`).join('') +
+        `<g class="jmap__node jmap__node--end" transform="translate(${W/2},${endY})"><circle r="14"/><text dy="4">\u20B9</text></g>`;
       nodes = $$('.jmap__node', nodesG);
       JM.set(JM.p || 0);
     };
+    const lenAt = v => { let lo = 0, hi = table.length - 1; while (lo < hi){ const m = (lo + hi) >> 1; if (table[m][1] < v) lo = m + 1; else hi = m; } return table[lo] ? table[lo][0] : 0; };
     JM.set = p => {
       JM.p = p; if (!len) return;
-      const l = len * p, q = road.getPointAtLength(l);
+      const l = lenAt(p * vyMax), q = trail.getPointAtLength(l), q2 = trail.getPointAtLength(Math.min(len, l + 2));
+      const ang = Math.atan2(q2.y - q.y, q2.x - q.x) * 180 / Math.PI;
       trail.style.strokeDashoffset = (len - l).toFixed(1);
-      you.setAttribute('transform', `translate(${q.x.toFixed(1)},${q.y.toFixed(1)})`);
-      stops.forEach((sl, i) => { const on = l >= sl - 6; nodes[i] && nodes[i].classList.toggle('on', on); st[i].classList.toggle('on', on); });
-      jMap.classList.toggle('is-done', p > .985);
+      you.setAttribute('transform', `translate(${q.x.toFixed(1)},${q.y.toFixed(1)}) rotate(${ang.toFixed(1)})`);
+      nodeL.forEach((nl, i) => { const on = l >= nl - 4; nodes[i] && nodes[i].classList.toggle('on', on); st[i].classList.toggle('on', on); });
+      if (nodes[nodeL.length]) nodes[nodeL.length].classList.toggle('on', p > .985);
     };
     build();
     if ('ResizeObserver' in window){ let rz = 0; new ResizeObserver(() => { cancelAnimationFrame(rz); rz = requestAnimationFrame(build); }).observe(list); }
@@ -522,7 +532,7 @@
     draw();
   }
 
-  if (jMap && JM.set) ScrollTrigger.create({ trigger:'.journey.is-map .stages', start:'top 62%', end:'bottom 62%', scrub:.4, onUpdate:s => JM.set(s.progress) });
+  if (jMap && JM.set) ScrollTrigger.create({ trigger:'.journey.is-map .stages', start:'top 70%', end:() => 'bottom+=' + Math.round(innerHeight*.12) + ' 70%', scrub:.4, onUpdate:s => JM.set(s.progress) });
 
   /* clarity: 32 metrics become 3 numbers */
   const tiles = $$('.tile'), countEl = $('[data-count]'), countLbl = $('[data-count-label]');

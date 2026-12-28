@@ -2,6 +2,12 @@
 
 Newest first. Add an entry for every change you hand back: the date, what changed, and anything someone has to do next (deploy, approve, connect).
 
+## v11, 28 Dec 2026: one combined version, a road map for the journey on phones
+- Combines v9 (the burn, hero notes off the text) and v10 (the creative ring back on phones).
+- Phones: the journey is now a road that snakes across the screen, left to right then right to left, one stop per bend. A yellow arrow drives it as you scroll; the road lights up behind it and each stop wakes up. Desktop keeps the tunnel.
+- Copy trims (desktop too): "They land." line shortened, "Social media management" chip removed from "They come back.", the "Know what your marketing brings back" line simplified, and the FAQ "Which markets do you work in?" removed (the first FAQ answer and the fit list already say it).
+- Not live yet.
+
 ## v10, 28 Dec 2026: journey map on phones, the ring is back
 
 - Phones: "Most agencies stop at the click" is now a journey map. One winding path runs through the 8 stops (See to Return); a customer dot walks it as you scroll, the trail lights up yellow behind it and each stop brightens as it's reached. No pictures, no swipe cards. Desktop keeps the tunnel.
