@@ -798,44 +798,32 @@ html.rm .pivot__chart,html:not(.js) .pivot__chart{display:none}
 @media (min-width:641px){.cyl + .cyl{margin-top:-40px}}
 .stats > div{background:var(--mist);border-radius:18px;padding:22px 16px}
 .stage__ph{background:rgba(255,255,255,.05)}
-.journey.is-flat .journey__pin{height:auto;overflow:visible;perspective:none;margin-top:22px;display:flex;flex-direction:column}
-.journey.is-flat .journey__track{order:-1}
-.journey.is-flat .warp,.journey.is-flat .tunnel{display:none}
-.journey.is-flat .journey__track{position:relative;left:auto;right:auto;top:auto;transform:none;margin:0 16px 14px;display:flex}
-.journey.is-flat .stages{position:static;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 8vw 18px;scrollbar-width:none;overscroll-behavior-x:contain;transform-style:flat}
-.journey.is-flat .stages::-webkit-scrollbar{display:none}
-.journey.is-flat .stage{position:relative;left:auto;top:auto;flex:0 0 84vw;width:84vw;transform:none!important;opacity:1!important;visibility:visible!important;scroll-snap-align:center;
-background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:18px 16px 22px;will-change:auto}
-.journey.is-flat .stage__art{position:relative;inset:auto;display:flex;justify-content:center;align-items:center;gap:10px;margin:0 auto 16px;min-height:0}
-.journey.is-flat .stage__art > *{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;box-shadow:none;transform:none!important}
-.journey.is-flat .stage__art img,.journey.is-flat .stage__ph{width:34vw;max-width:170px}
-.journey.is-flat .stage__ph{padding:10px;gap:6px}
-.journey.is-flat .stage__art > :first-child{transform:rotate(-5deg) translateY(6px)!important}
-.journey.is-flat .stage__art > :nth-child(2){transform:rotate(3.5deg) translateY(-8px)!important}
-.journey.is-flat .stage:nth-child(2n) .stage__art > :first-child{transform:rotate(3deg) translateY(-6px)!important}
-.journey.is-flat .stage:nth-child(2n) .stage__art > :nth-child(2){transform:rotate(-6deg) translateY(10px)!important}
-.journey.is-flat .stage:nth-child(3n) .stage__art > :first-child{transform:rotate(-2deg) translateY(12px)!important}
-.journey.is-flat .stage:nth-child(3n) .stage__art > :nth-child(2){transform:rotate(7deg) translateY(-4px)!important}
-.journey.is-flat .stage .stage__art:has(.stage__mock--q) > :first-child{transform:rotate(-3deg) translateX(-14px)!important}
-.journey.is-flat .stage .stage__art:has(.stage__mock--q) > :nth-child(2){transform:rotate(2.5deg) translateX(16px)!important}
-.journey.is-flat .stage__art > *{box-shadow:0 18px 40px -18px rgba(0,0,0,.9)}
-.journey.is-flat .stage__ph b{font-size:.74rem}
-.journey.is-flat .stage__ph span{font-size:.52rem}
-.journey.is-flat .stage__mock--search{width:60vw}
-.journey.is-flat .stage__mock--q,.journey.is-flat .stage__mock--a{max-width:34vw}
-.journey.is-flat .stage__art:has(.stage__mock--q){flex-direction:column;gap:8px}
-.journey.is-flat .stage__art:has(.stage__mock--q) > *{max-width:66vw}
-.journey.is-flat .stage h3{font-size:clamp(1.9rem,8.6vw,2.5rem);text-shadow:none}
-.journey.is-flat .stage__what{font-size:.96rem;text-shadow:none}
-.journey.is-flat .journey__end{position:relative;left:auto;top:auto;width:auto;transform:none!important;opacity:1!important;visibility:visible!important;margin:30px auto 10px;padding-inline:var(--gutter)}
-.journey.is-flat .journey__end h3{font-size:clamp(2rem,9vw,2.6rem)}
-.cyl.is-flat{height:auto;perspective:none;cursor:auto;touch-action:auto;margin-top:22px}
-.cyl.is-flat + .cyl.is-flat{margin-top:10px}
-.cyl.is-flat::before,.cyl.is-flat::after{display:none}
-.cyl.is-flat .cyl__rot{position:static;width:auto;height:auto;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gutter);transform:none!important;scrollbar-width:none;overscroll-behavior-x:contain}
-.cyl.is-flat .cyl__rot::-webkit-scrollbar{display:none}
-.cyl.is-flat .cyl__card{position:relative;flex:0 0 44vw;width:44vw;transform:none!important;scroll-snap-align:start;backface-visibility:visible}
-.cyl.is-flat .cyl__card::after{display:none}
+.journey.is-map .journey__pin{position:relative;height:auto;overflow:visible;perspective:none;margin-top:10px}
+.journey.is-map .warp,.journey.is-map .tunnel,.journey.is-map .journey__track,.journey.is-map .stage__art{display:none}
+.journey.is-map .stages{position:relative;inset:auto;display:grid;gap:0;padding:60px 46px 20px;transform-style:flat}
+.journey.is-map .stage{position:relative;left:auto;top:auto;width:auto;padding:64px 0 74px;transform:none!important;opacity:1!important;visibility:visible!important;will-change:auto}
+.journey.is-map .stage__copy{gap:8px;transition:opacity .45s,transform .45s}
+.journey.is-map .stage:not(.on) .stage__copy{opacity:.28;transform:translateY(8px)}
+.journey.is-map .stage h3{font-size:clamp(1.7rem,7.8vw,2.3rem);text-shadow:none;line-height:.98}
+.journey.is-map .stage__what{font-size:.95rem;text-shadow:none;text-wrap:balance}
+.journey.is-map .chips{gap:6px}
+.journey.is-map .chips li{font-size:.74rem;padding:5px 10px}
+.journey.is-map .journey__end{position:relative;left:auto;top:auto;width:auto;transform:none!important;opacity:1!important;visibility:visible!important;margin:0 auto 10px;padding:46px var(--gutter) 0}
+.journey.is-map .journey__end h3{font-size:clamp(2rem,9vw,2.6rem)}
+.jmap{position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:visible;z-index:0}
+.journey.is-map .stages,.journey.is-map .journey__end{z-index:1}
+.jmap__band{fill:none;stroke:rgba(255,255,255,.06);stroke-width:18;stroke-linecap:round;stroke-linejoin:round}
+.jmap__lane{fill:none;stroke:rgba(255,255,255,.22);stroke-width:1.5;stroke-dasharray:6 9;stroke-linecap:round}
+.jmap__trail{fill:none;stroke:var(--sun);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 7px rgba(255,212,59,.6))}
+.jmap__node circle{fill:#0b0b0b;stroke:rgba(255,255,255,.3);stroke-width:1.5;transition:fill .35s,stroke .35s}
+.jmap__node text{font:600 11px var(--f-mono);fill:rgba(255,255,255,.6);text-anchor:middle;transition:fill .35s}
+.jmap__node.on circle{fill:var(--sun);stroke:var(--sun)}
+.jmap__node.on text{fill:#000}
+.jmap__node--end text{font-size:13px}
+.jmap__dot{fill:var(--sun);stroke:#000;stroke-width:2}
+.jmap__arrow{fill:none;stroke:#000;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.jmap__pulse{fill:rgba(255,212,59,.28);transform-box:fill-box;transform-origin:center;animation:jmPulse 1.6s ease-out infinite}
+@keyframes jmPulse{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.6);opacity:0}}
 @media (max-width:640px){
 .stats{grid-template-columns:1fr 1fr;gap:10px;row-gap:10px}
 .stats > div{padding:16px 12px;border-radius:16px;gap:6px}
@@ -911,7 +899,7 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
 .nav__pill .tlink{margin-right:14px;font-size:.9rem}
 </style>
 <script>document.documentElement.classList.add('js')</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://yield-by-millennial-labs.vercel.app/#org","name":"Millennial Labs","url":"https://yield-by-millennial-labs.vercel.app/","logo":"https://yield-by-millennial-labs.vercel.app/assets/ml-logo.png","image":"https://yield-by-millennial-labs.vercel.app/assets/og.png","description":"Millennial Labs builds and runs the whole funnel for growing brands: paid ads, SEO, AEO and GEO, websites, checkout and retention, judged on one number: the revenue that comes back.","email":"kevin@millenniallabs.in","telephone":"+91 87549 08217","slogan":"Money should come back with friends.","foundingDate":"2019","address":{"@type":"PostalAddress","streetAddress":"7th Floor, Citi Towers, Sir Thyagaraya Road, T. Nagar","addressLocality":"Chennai","addressRegion":"Tamil Nadu","postalCode":"600017","addressCountry":"IN"},"founder":{"@type":"Person","name":"Kevin Adams","jobTitle":"Founder and CEO","sameAs":["https://www.linkedin.com/in/ikevinadams/","https://ikevinadams.com"]},"sameAs":["https://millenniallabs.in","https://www.linkedin.com/company/millenniallabs","https://www.instagram.com/millenniallabs.in/"],"areaServed":[{"@type":"Country","name":"India"},{"@type":"Country","name":"United Arab Emirates"},{"@type":"Country","name":"United States"}],"knowsAbout":["Full-funnel marketing","Performance marketing","Google Ads","Meta Ads","LinkedIn Ads","ChatGPT Ads","Search engine optimization","Answer engine optimization","Generative engine optimization","Conversion rate optimization","Customer retention","Email and WhatsApp marketing","Marketing attribution"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Growth services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Paid advertising","description":"Plan, launch and scale campaigns on Google (Search, Performance Max, Shopping, YouTube), Meta, LinkedIn and ChatGPT ads, judged on cost per customer.","serviceType":"Paid advertising","provider":{"@id":"https://yield-by-millennial-labs.vercel.app/#org"},"areaServed":["India","United Arab Emirates","United States"]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Search engine optimisation (SEO)","description":"Technical SEO, content that answers buying questions, local and international SEO, and authority building.","serviceType":"Search engine optimisation (SEO)","provider":{"@id":"https://yield-by-millennial-labs.vercel.app/#org"},"areaServed":["India","United Arab Emirates","United States"]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Answer and generative engine optimisation (AEO and GEO)","description":"Get a brand mentioned, cited and recommended in ChatGPT, Gemini, Perplexity and Google AI Overviews.","serviceType":"Answer and generative engine optimisation (AEO and GEO)","provider":{"@id":"https://yield-by-millennial-labs.vercel.app/#org"},"areaServed":["India","United Arab Emirates","United States"]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Website and conversion optimisation","description":"Landing pages, Shopify and WooCommerce stores, conversion testing, Core Web Vitals, checkout and lead-form fixes.","serviceType":"Website and conversion optimisation","provider":{"@id":"https://yield-by-millennial-labs.vercel.app/#org"},"areaServed":["India","United Arab Emirates","United States"]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Offer and proof","description":"Offers and bundles, reviews and proof on the page, product visuals and films, WhatsApp answers for buyers who are deciding.","serviceType":"Offer and proof","provider":{"@id":"https://yield-by-millennial-labs.vercel.app/#org"},"areaServed":["India","United Arab Emirates","United States"]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Post-purchase experience","description":"Packaging and unboxing design, onboarding emails and WhatsApp flows, how-to content.","serviceType":"Post-purchase experience","provider":{"@id":"https://yield-by-millennial-labs.vercel.app/#org"},"areaServed":["India","United Arab Emirates","United States"]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Retention and referrals","description":"WhatsApp and email retention, loyalty and referral offers, and reviews and UGC that feed the next ad.","serviceType":"Retention and referrals","provider":{"@id":"https://yield-by-millennial-labs.vercel.app/#org"},"areaServed":["India","United Arab Emirates","United States"]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Measurement and attribution","description":"Pixel and server-side tracking, attribution and a live revenue dashboard with weekly decision notes.","serviceType":"Measurement and attribution","provider":{"@id":"https://yield-by-millennial-labs.vercel.app/#org"},"areaServed":["India","United Arab Emirates","United States"]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Social media management","description":"Organic social media, offered as an add-on to growth engagements.","serviceType":"Social media management","provider":{"@id":"https://yield-by-millennial-labs.vercel.app/#org"},"areaServed":["India","United Arab Emirates","United States"]}}]},"contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"kevin@millenniallabs.in","telephone":"+91 87549 08217","url":"https://yield-by-millennial-labs.vercel.app/#start","availableLanguage":["English","Tamil","Hindi"]}},{"@type":"WebSite","@id":"https://yield-by-millennial-labs.vercel.app/#website","url":"https://yield-by-millennial-labs.vercel.app/","name":"Millennial Labs","publisher":{"@id":"https://yield-by-millennial-labs.vercel.app/#org"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://yield-by-millennial-labs.vercel.app/#webpage","url":"https://yield-by-millennial-labs.vercel.app/","name":"Millennial Labs | Performance marketing and full-funnel growth: ads, SEO, AEO, GEO, websites","description":"Millennial Labs builds and runs the whole funnel for growing brands: paid ads, SEO, AEO and GEO, websites, checkout and retention, judged on one number: the revenue that comes back.","isPartOf":{"@id":"https://yield-by-millennial-labs.vercel.app/#website"},"about":{"@id":"https://yield-by-millennial-labs.vercel.app/#org"},"datePublished":"2026-11-17","dateModified":"2026-11-17","inLanguage":"en","primaryImageOfPage":{"@type":"ImageObject","url":"https://yield-by-millennial-labs.vercel.app/assets/og.png"}},{"@type":"FAQPage","@id":"https://yield-by-millennial-labs.vercel.app/#faq","mainEntity":[{"@type":"Question","name":"What does Millennial Labs do for growth?","acceptedAnswer":{"@type":"Answer","text":"Millennial Labs is a creative and growth company, founded in Chennai in 2019. For growth, we build and run the whole customer journey for brands that want to scale revenue: paid ads, SEO, AEO and GEO, websites and conversion, the experience after purchase, and retention, all tied together by tracking. We report on one number: the revenue that comes back."}},{"@type":"Question","name":"How do you charge?","acceptedAnswer":{"@type":"Answer","text":"A monthly retainer based on scope. For paid media there's also a performance component, so part of our fee moves with your results. You get a quote once we've seen your accounts."}},{"@type":"Question","name":"What happens after I fill in the form?","acceptedAnswer":{"@type":"Answer","text":"A strategist reads it the same day and looks at your website, the ads you're running and where you show up in Google and AI answers. Within one working day you get a written reply: what we'd fix first, and whether we're the right fit. If we are, the next step is a working session with the people who would run your account."}},{"@type":"Question","name":"What do I need to share?","acceptedAnswer":{"@type":"Answer","text":"Just the form. If we're a fit, we'll ask for view-only access to your ad accounts and analytics so we can see the real numbers. We never ask for passwords."}},{"@type":"Question","name":"How do you report?","acceptedAnswer":{"@type":"Answer","text":"A live dashboard, a short weekly note on the decisions we're making, and a monthly review. Every report opens with three things: what you spent, what came back, and what we're doing next."}},{"@type":"Question","name":"How soon will we see results?","acceptedAnswer":{"@type":"Answer","text":"Paid campaigns usually show a clear signal within the first few weeks. SEO, AEO and GEO compound over months. Your plan spells out which number should move, and by when."}},{"@type":"Question","name":"Do you only run ads?","acceptedAnswer":{"@type":"Answer","text":"No. Ads are one step of the journey. We also build and run what happens around them: how you show up in Google and AI answers, the website and checkout people land on, the offer and proof that help them decide, the unboxing and first week after they buy, and the WhatsApp and email flows that bring them back. Packaging, brand identity and product films come from our own studio, so it's still one team."}},{"@type":"Question","name":"What's the difference between SEO, AEO and GEO?","acceptedAnswer":{"@type":"Answer","text":"SEO (search engine optimisation) helps your website rank in search results. AEO (answer engine optimisation) shapes your content so search features and AI assistants can lift it as the direct answer to a question. GEO (generative engine optimisation) works on your content and your presence across the web so tools like ChatGPT, Gemini and Perplexity mention and recommend your brand. They overlap, so we run them together."}},{"@type":"Question","name":"Do you run ChatGPT ads?","acceptedAnswer":{"@type":"Answer","text":"Yes. ChatGPT ads launched in the US in early 2026 and opened to self-serve advertisers in India, Europe, the Middle East and North Africa on 31 August 2026. We plan, run and measure them alongside your Google, Meta and LinkedIn campaigns."}},{"@type":"Question","name":"Which ad platforms do you work on?","acceptedAnswer":{"@type":"Answer","text":"Google (Search, Performance Max, Shopping and YouTube), Meta (Facebook and Instagram), LinkedIn and ChatGPT. The mix comes out of your audit, not out of habit."}},{"@type":"Question","name":"Which markets do you work in?","acceptedAnswer":{"@type":"Answer","text":"We're based in Chennai and work with brands selling in India, the UAE and the US."}},{"@type":"Question","name":"Do you build and maintain websites?","acceptedAnswer":{"@type":"Answer","text":"Yes. We build and maintain landing pages and Shopify or WooCommerce stores that are built to convert. Full brand identities, packaging and storytelling websites come from our studio, in the same team."}},{"@type":"Question","name":"Can you work with our in-house team?","acceptedAnswer":{"@type":"Answer","text":"Yes. Plenty of clients keep an in-house marketer or designer. We plug in, share the dashboard, and own the numbers we're responsible for."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://yield-by-millennial-labs.vercel.app/#org","name":"Millennial Labs","url":"https://yield-by-millennial-labs.vercel.app/","logo":"https://yield-by-millennial-labs.vercel.app/assets/ml-logo.png","image":"https://yield-by-millennial-labs.vercel.app/assets/og.png","description":"Millennial Labs builds and runs the whole funnel for growing brands: paid ads, SEO, AEO and GEO, websites, checkout and retention, judged on one number: the revenue that comes back.","email":"kevin@millenniallabs.in","telephone":"+91 87549 08217","slogan":"Money should come back with friends.","foundingDate":"2019","address":{"@type":"PostalAddress","streetAddress":"7th Floor, Citi Towers, Sir Thyagaraya Road, T. Nagar","addressLocality":"Chennai","addressRegion":"Tamil Nadu","postalCode":"600017","addressCountry":"IN"},"founder":{"@type":"Person","name":"Kevin Adams","jobTitle":"Founder and CEO","sameAs":["https://www.linkedin.com/in/ikevinadams/","https://ikevinadams.com"]},"sameAs":["https://millenniallabs.in","https://www.linkedin.com/company/millenniallabs","https://www.instagram.com/millenniallabs.in/"],"areaServed":[{"@type":"Country","name":"India"},{"@type":"Country","name":"United Arab Emirates"},{"@type":"Country","name":"United States"}],"knowsAbout":["Full-funnel marketing","Performance marketing","Google Ads","Meta Ads","LinkedIn Ads","ChatGPT Ads","Search engine optimization","Answer engine optimization","Generative engine optimization","Conversion rate optimization","Customer retention","Email and WhatsApp marketing","Marketing attribution"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Growth services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Paid advertising","description":"Plan, launch and scale campaigns on Google (Search, Performance Max, Shopping, YouTube), Meta, LinkedIn and ChatGPT ads, judged on cost per customer.","serviceType":"Paid advertising","provider":{"@id":"https://yield-by-millennial-labs.vercel.app/#org"},"areaServed":["India","United Arab Emirates","United States"]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Search engine optimisation (SEO)","description":"Technical SEO, content that answers buying questions, local and international SEO, and authority building.","serviceType":"Search engine optimisation (SEO)","provider":{"@id":"https://yield-by-millennial-labs.vercel.app/#org"},"areaServed":["India","United Arab Emirates","United States"]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Answer and generative engine optimisation (AEO and GEO)","description":"Get a brand mentioned, cited and recommended in ChatGPT, Gemini, Perplexity and Google AI Overviews.","serviceType":"Answer and generative engine optimisation (AEO and GEO)","provider":{"@id":"https://yield-by-millennial-labs.vercel.app/#org"},"areaServed":["India","United Arab Emirates","United States"]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Website and conversion optimisation","description":"Landing pages, Shopify and WooCommerce stores, conversion testing, Core Web Vitals, checkout and lead-form fixes.","serviceType":"Website and conversion optimisation","provider":{"@id":"https://yield-by-millennial-labs.vercel.app/#org"},"areaServed":["India","United Arab Emirates","United States"]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Offer and proof","description":"Offers and bundles, reviews and proof on the page, product visuals and films, WhatsApp answers for buyers who are deciding.","serviceType":"Offer and proof","provider":{"@id":"https://yield-by-millennial-labs.vercel.app/#org"},"areaServed":["India","United Arab Emirates","United States"]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Post-purchase experience","description":"Packaging and unboxing design, onboarding emails and WhatsApp flows, how-to content.","serviceType":"Post-purchase experience","provider":{"@id":"https://yield-by-millennial-labs.vercel.app/#org"},"areaServed":["India","United Arab Emirates","United States"]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Retention and referrals","description":"WhatsApp and email retention, loyalty and referral offers, and reviews and UGC that feed the next ad.","serviceType":"Retention and referrals","provider":{"@id":"https://yield-by-millennial-labs.vercel.app/#org"},"areaServed":["India","United Arab Emirates","United States"]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Measurement and attribution","description":"Pixel and server-side tracking, attribution and a live revenue dashboard with weekly decision notes.","serviceType":"Measurement and attribution","provider":{"@id":"https://yield-by-millennial-labs.vercel.app/#org"},"areaServed":["India","United Arab Emirates","United States"]}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Social media management","description":"Organic social media, offered as an add-on to growth engagements.","serviceType":"Social media management","provider":{"@id":"https://yield-by-millennial-labs.vercel.app/#org"},"areaServed":["India","United Arab Emirates","United States"]}}]},"contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"kevin@millenniallabs.in","telephone":"+91 87549 08217","url":"https://yield-by-millennial-labs.vercel.app/#start","availableLanguage":["English","Tamil","Hindi"]}},{"@type":"WebSite","@id":"https://yield-by-millennial-labs.vercel.app/#website","url":"https://yield-by-millennial-labs.vercel.app/","name":"Millennial Labs","publisher":{"@id":"https://yield-by-millennial-labs.vercel.app/#org"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://yield-by-millennial-labs.vercel.app/#webpage","url":"https://yield-by-millennial-labs.vercel.app/","name":"Millennial Labs | Performance marketing and full-funnel growth: ads, SEO, AEO, GEO, websites","description":"Millennial Labs builds and runs the whole funnel for growing brands: paid ads, SEO, AEO and GEO, websites, checkout and retention, judged on one number: the revenue that comes back.","isPartOf":{"@id":"https://yield-by-millennial-labs.vercel.app/#website"},"about":{"@id":"https://yield-by-millennial-labs.vercel.app/#org"},"datePublished":"2026-11-17","dateModified":"2026-11-17","inLanguage":"en","primaryImageOfPage":{"@type":"ImageObject","url":"https://yield-by-millennial-labs.vercel.app/assets/og.png"}},{"@type":"FAQPage","@id":"https://yield-by-millennial-labs.vercel.app/#faq","mainEntity":[{"@type":"Question","name":"What does Millennial Labs do for growth?","acceptedAnswer":{"@type":"Answer","text":"Millennial Labs is a creative and growth company, founded in Chennai in 2019. For growth, we build and run the whole customer journey for brands that want to scale revenue: paid ads, SEO, AEO and GEO, websites and conversion, the experience after purchase, and retention, all tied together by tracking. We report on one number: the revenue that comes back."}},{"@type":"Question","name":"How do you charge?","acceptedAnswer":{"@type":"Answer","text":"A monthly retainer based on scope. For paid media there's also a performance component, so part of our fee moves with your results. You get a quote once we've seen your accounts."}},{"@type":"Question","name":"What happens after I fill in the form?","acceptedAnswer":{"@type":"Answer","text":"A strategist reads it the same day and looks at your website, the ads you're running and where you show up in Google and AI answers. Within one working day you get a written reply: what we'd fix first, and whether we're the right fit. If we are, the next step is a working session with the people who would run your account."}},{"@type":"Question","name":"What do I need to share?","acceptedAnswer":{"@type":"Answer","text":"Just the form. If we're a fit, we'll ask for view-only access to your ad accounts and analytics so we can see the real numbers. We never ask for passwords."}},{"@type":"Question","name":"How do you report?","acceptedAnswer":{"@type":"Answer","text":"A live dashboard, a short weekly note on the decisions we're making, and a monthly review. Every report opens with three things: what you spent, what came back, and what we're doing next."}},{"@type":"Question","name":"How soon will we see results?","acceptedAnswer":{"@type":"Answer","text":"Paid campaigns usually show a clear signal within the first few weeks. SEO, AEO and GEO compound over months. Your plan spells out which number should move, and by when."}},{"@type":"Question","name":"Do you only run ads?","acceptedAnswer":{"@type":"Answer","text":"No. Ads are one step of the journey. We also build and run what happens around them: how you show up in Google and AI answers, the website and checkout people land on, the offer and proof that help them decide, the unboxing and first week after they buy, and the WhatsApp and email flows that bring them back. Packaging, brand identity and product films come from our own studio, so it's still one team."}},{"@type":"Question","name":"What's the difference between SEO, AEO and GEO?","acceptedAnswer":{"@type":"Answer","text":"SEO (search engine optimisation) helps your website rank in search results. AEO (answer engine optimisation) shapes your content so search features and AI assistants can lift it as the direct answer to a question. GEO (generative engine optimisation) works on your content and your presence across the web so tools like ChatGPT, Gemini and Perplexity mention and recommend your brand. They overlap, so we run them together."}},{"@type":"Question","name":"Do you run ChatGPT ads?","acceptedAnswer":{"@type":"Answer","text":"Yes. ChatGPT ads launched in the US in early 2026 and opened to self-serve advertisers in India, Europe, the Middle East and North Africa on 31 August 2026. We plan, run and measure them alongside your Google, Meta and LinkedIn campaigns."}},{"@type":"Question","name":"Which ad platforms do you work on?","acceptedAnswer":{"@type":"Answer","text":"Google (Search, Performance Max, Shopping and YouTube), Meta (Facebook and Instagram), LinkedIn and ChatGPT. The mix comes out of your audit, not out of habit."}},{"@type":"Question","name":"Do you build and maintain websites?","acceptedAnswer":{"@type":"Answer","text":"Yes. We build and maintain landing pages and Shopify or WooCommerce stores that are built to convert. Full brand identities, packaging and storytelling websites come from our studio, in the same team."}},{"@type":"Question","name":"Can you work with our in-house team?","acceptedAnswer":{"@type":"Answer","text":"Yes. Plenty of clients keep an in-house marketer or designer. We plug in, share the dashboard, and own the numbers we're responsible for."}}]}]}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1044,7 +1032,7 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
         <div class="stage__art" aria-hidden="true"><div class="stage__ph"><b>Yadom or Wekynd website</b><span>Image coming soon</span></div><img src="/assets/w005.webp" alt="" width="480" height="600" loading="lazy" decoding="async"></div>
         <div class="stage__copy">
           <h3>They land.</h3>
-          <p class="stage__what">Five seconds to load fast and make the next step obvious.</p>
+          <p class="stage__what">Load fast. Make the next step obvious.</p>
           <ul class="chips"><li>Landing pages</li><li>Shopify and WooCommerce stores</li><li>Speed and Core Web Vitals</li></ul>
         </div>
       </li>
@@ -1077,13 +1065,13 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
         <div class="stage__copy">
           <h3>They come back.</h3>
           <p class="stage__what">The cheapest customer is the one you already have.</p>
-          <ul class="chips"><li>WhatsApp and email retention</li><li>Loyalty and referrals</li><li>Social media management</li></ul>
+          <ul class="chips"><li>WhatsApp and email retention</li><li>Loyalty and referrals</li></ul>
         </div>
       </li>
     </ol>
     <div class="journey__end" id="measurement">
       <h3>Know what your marketing <em>brings back.</em></h3>
-      <p class="journey__endp">Track spend, sales or qualified leads, and what we're changing next.</p>
+      <p class="journey__endp">What you spent, what came back, and what we change next.</p>
       <ul class="chips"><li>Server-side tracking</li><li>Live dashboard</li><li>Weekly decision notes</li></ul>
       <a class="btn btn--sun" href="#start" data-cta="journey" data-where="journey">Get Quote
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
@@ -1505,7 +1493,6 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
       <details class="qa"><summary><h3>What's the difference between SEO, AEO and GEO?</h3><i aria-hidden="true"></i></summary><div class="ans"><p>SEO (search engine optimisation) helps your website rank in search results. AEO (answer engine optimisation) shapes your content so search features and AI assistants can lift it as the direct answer to a question. GEO (generative engine optimisation) works on your content and your presence across the web so tools like ChatGPT, Gemini and Perplexity mention and recommend your brand.</p><p>They overlap, so we run them together.</p></div></details>
       <details class="qa"><summary><h3>Do you run ChatGPT ads?</h3><i aria-hidden="true"></i></summary><div class="ans"><p>Yes. ChatGPT ads launched in the US in early 2026 and opened to self-serve advertisers in India, Europe, the Middle East and North Africa on 31 August 2026. We plan, run and measure them alongside your Google, Meta and LinkedIn campaigns.</p></div></details>
       <details class="qa"><summary><h3>Which ad platforms do you work on?</h3><i aria-hidden="true"></i></summary><div class="ans"><p>Google (Search, Performance Max, Shopping and YouTube), Meta (Facebook and Instagram), LinkedIn and ChatGPT. The mix comes out of your audit, not out of habit.</p></div></details>
-      <details class="qa"><summary><h3>Which markets do you work in?</h3><i aria-hidden="true"></i></summary><div class="ans"><p>We're based in Chennai and work with brands selling in India, the UAE and the US.</p></div></details>
       <details class="qa"><summary><h3>Do you build and maintain websites?</h3><i aria-hidden="true"></i></summary><div class="ans"><p>Yes. We build and maintain landing pages and Shopify or WooCommerce stores that are built to convert. Full brand identities, packaging and storytelling websites come from our studio, in the same team.</p></div></details>
       <details class="qa"><summary><h3>Can you work with our in-house team?</h3><i aria-hidden="true"></i></summary><div class="ans"><p>Yes. Plenty of clients keep an in-house marketer or designer. We plug in, share the dashboard, and own the numbers we're responsible for.</p></div></details>
     </div>
@@ -1834,7 +1821,7 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
   }));
 
   /* ---------------- creative cylinders: two rings turning in opposite directions ---------------- */
-  const CYLS = (MOBILE ? [] : $$('.cyl')).map((el, k) => ({ el, rotEl:$('.cyl__rot', el), cards:$$('.cyl__card', el), dir: el.classList.contains('cyl--rev') ? -1 : 1,
+  const CYLS = $$('.cyl').map((el, k) => ({ el, rotEl:$('.cyl__rot', el), cards:$$('.cyl__card', el), dir: el.classList.contains('cyl--rev') ? -1 : 1,
     rot:k*18, vel:0, scroll:0, R:600, drag:false, lastX:0, inView:false, last:null, warp:0, hover:false, holdUntil:0 }));
   const CYL_SPEED = MOBILE ? .16 : .06;   // degrees a frame; phones turn faster so the ring visibly moves on its own
   function layoutCyl(C){
@@ -1874,27 +1861,65 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
     (function loop(){ CYLS.forEach(C => renderCyl(C)); requestAnimationFrame(loop); })();
   }
 
-  /* ---------------- v8 phones: the journey is a row of cards you swipe left and right, no 3D tunnel ---------------- */
-  const jFlat = MOBILE && !REDUCED && $('.journey');
-  if (jFlat){
-    jFlat.classList.add('is-flat');
-    const list = $('.stages', jFlat), st = $$('.stage', jFlat), tr = $$('.journey__track span', jFlat), trEl = $('.journey__track', jFlat);
-    const go = i => { const c = st[i]; list.scrollTo({left: c.offsetLeft - (list.clientWidth - c.offsetWidth)/2, behavior:'smooth'}); };
-    tr.forEach((t, i) => { t.setAttribute('role', 'button'); t.title = 'Go to ' + t.textContent; t.addEventListener('click', () => go(i)); });
-    let on = -1, raf = 0;
-    const mark = () => {
-      const mid = list.scrollLeft + list.clientWidth/2; let k = 0, best = 1e9;
-      st.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth/2 - mid); if (d < best){ best = d; k = i; } });
-      if (k === on) return; on = k;
-      tr.forEach((t, i) => { t.classList.toggle('on', i === k); t.classList.toggle('done', i < k); });
-      const t = tr[k]; trEl.scrollTo({left: t.offsetLeft - (trEl.clientWidth - t.offsetWidth)/2, behavior:'smooth'});
+  /* ---------------- v11 phones: the journey is a road map. The road snakes across the screen, left to right, then
+     right to left, one stop per bend, from the first scroll to the second order. A customer (the yellow arrow) drives it
+     as you scroll; the road lights up behind them and each stop wakes up when they reach it. Desktop keeps the tunnel. */
+  const jMap = MOBILE && !REDUCED && $('.journey');
+  const JM = { set:null };
+  if (jMap){
+    jMap.classList.add('is-map');
+    const list = $('.stages', jMap), st = $$('.stage', jMap), endEl = $('.journey__end', jMap);
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg'); svg.classList.add('jmap'); svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = '<path class="jmap__band"/><path class="jmap__lane"/><path class="jmap__trail"/><g class="jmap__nodes"></g>' +
+      '<g class="jmap__you"><circle class="jmap__pulse" r="18"/><circle class="jmap__dot" r="11"/><path class="jmap__arrow" d="M-4,-5 L4,0 L-4,5"/></g>';
+    jMap.querySelector('.journey__pin').prepend(svg);
+    const band = $('.jmap__band', svg), lane = $('.jmap__lane', svg), trail = $('.jmap__trail', svg), nodesG = $('.jmap__nodes', svg), you = $('.jmap__you', svg);
+    let len = 0, table = [], nodeL = [], nodes = [], vyMax = 1;
+    const build = () => {
+      const pin = jMap.querySelector('.journey__pin'), pr = pin.getBoundingClientRect(), W = pin.clientWidth, H = pin.scrollHeight;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.height = H + 'px';
+      const L = 22, R = W - 22, r = 30;
+      const ys = st.map(li => li.getBoundingClientRect().top - pr.top + 30);          // the road crosses just above each stop's title
+      const endY = endEl ? endEl.getBoundingClientRect().top - pr.top - 10 : H - 20;
+      let d = `M${L},${Math.max(0, ys[0] - 90)} L${L},${ys[0] - r} Q${L},${ys[0]} ${L + r},${ys[0]}`;
+      const nodePts = [];
+      ys.forEach((y, i) => {
+        const ltr = i % 2 === 0, xe = ltr ? R : L, sgn = ltr ? 1 : -1;
+        nodePts.push([W/2, y]);
+        const next = i < ys.length - 1 ? ys[i + 1] : endY;
+        d += ` L${xe - sgn*r},${y} Q${xe},${y} ${xe},${y + r}`;                          // across, then round the bend
+        if (i < ys.length - 1) d += ` L${xe},${next - r} Q${xe},${next} ${xe - sgn*r},${next}`;   // down the side to the next stop
+        else d += ` L${xe},${next - r} Q${xe},${next} ${xe - sgn*r},${next} L${W/2},${next}`;   // last leg pulls up at the finish
+      });
+      [band, lane, trail].forEach(pth => pth.setAttribute('d', d));
+      len = trail.getTotalLength();
+      trail.style.strokeDasharray = len; trail.style.strokeDashoffset = len;
+      // scroll moves the car mostly down the page; each crossing gets ~110px of scroll so the drive across is easy to watch
+      table = []; let vy = 0, prev = trail.getPointAtLength(0), k = 110 / Math.max(1, R - L);
+      for (let l = 0; l <= len; l += 3){ const q = trail.getPointAtLength(l); vy += Math.abs(q.y - prev.y) + Math.abs(q.x - prev.x)*k*(Math.abs(q.y - prev.y) < .5 ? 1 : 0); table.push([l, vy]); prev = q; }
+      vyMax = vy || 1;
+      nodeL = nodePts.map(([x, y]) => { let best = 0, bd = 1e9; for (const [l] of table){ const q = trail.getPointAtLength(l); const dd = Math.hypot(q.x - x, q.y - y); if (dd < bd){ bd = dd; best = l; } } return best; });
+      nodesG.innerHTML = nodePts.map(([x, y], i) => `<g class="jmap__node" transform="translate(${x},${y})"><circle r="14"/><text dy="4">${i + 1}</text></g>`).join('') +
+        `<g class="jmap__node jmap__node--end" transform="translate(${W/2},${endY})"><circle r="14"/><text dy="4">\u20B9</text></g>`;
+      nodes = $$('.jmap__node', nodesG);
+      JM.set(JM.p || 0);
     };
-    list.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); }, {passive:true});
-    mark();
+    const lenAt = v => { let lo = 0, hi = table.length - 1; while (lo < hi){ const m = (lo + hi) >> 1; if (table[m][1] < v) lo = m + 1; else hi = m; } return table[lo] ? table[lo][0] : 0; };
+    JM.set = p => {
+      JM.p = p; if (!len) return;
+      const l = lenAt(p * vyMax), q = trail.getPointAtLength(l), q2 = trail.getPointAtLength(Math.min(len, l + 2));
+      const ang = Math.atan2(q2.y - q.y, q2.x - q.x) * 180 / Math.PI;
+      trail.style.strokeDashoffset = (len - l).toFixed(1);
+      you.setAttribute('transform', `translate(${q.x.toFixed(1)},${q.y.toFixed(1)}) rotate(${ang.toFixed(1)})`);
+      nodeL.forEach((nl, i) => { const on = l >= nl - 4; nodes[i] && nodes[i].classList.toggle('on', on); st[i].classList.toggle('on', on); });
+      if (nodes[nodeL.length]) nodes[nodeL.length].classList.toggle('on', p > .985);
+    };
+    build();
+    if ('ResizeObserver' in window){ let rz = 0; new ResizeObserver(() => { cancelAnimationFrame(rz); rz = requestAnimationFrame(build); }).observe(list); }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+    if (!window.gsap || !window.ScrollTrigger) JM.set(1);
   }
-  /* v8 phones: the creative rings become two flat rows you swipe sideways (the 3D ring lagged and moved when held) */
-  if (MOBILE && !REDUCED) $$('.cyl').forEach(c => c.classList.add('is-flat'));
-  if (MOBILE && !REDUCED){ const wf = $('.work__foot .mono'); if (wf) wf.textContent = 'Swipe to see more'; }
 
   /* ---------------- nav theme + the story bar (works with or without motion) ---------------- */
   const nav = $('#nav'), bar = $('#storybar');
@@ -2108,6 +2133,8 @@ transform:translate(-50%,-50%) rotate(var(--r)) translateY(var(--y,0));animation
     });
     draw();
   }
+
+  if (jMap && JM.set) ScrollTrigger.create({ trigger:'.journey.is-map .stages', start:'top 70%', end:() => 'bottom+=' + Math.round(innerHeight*.12) + ' 70%', scrub:.4, onUpdate:s => JM.set(s.progress) });
 
   /* clarity: 32 metrics become 3 numbers */
   const tiles = $$('.tile'), countEl = $('[data-count]'), countLbl = $('[data-count-label]');
@@ -2461,22 +2488,41 @@ async function start(){
   }
 
   /* ---------------- shaders ----------------
-     v8: no burn. Each note is drawn on a slightly bigger quad so it can smear along the way it moves (motion blur):
-     the fragment shader samples the bill several times along uBlur, which gl.js sets from the note's speed every frame. */
+     Each note is drawn on a slightly bigger quad so it can smear along the way it moves (motion blur): the fragment
+     shader samples the bill several times along uBlur, which gl.js sets from the note's speed every frame.
+     v9: the burn is back. A burn front eats the bill from one edge (noise-shaped, not a straight line): a thin
+     glowing edge, a charred band behind it, browned paper ahead of it, and embers that lift off as it goes. */
   const MX = .32, MY = .5;                       // spare room around the bill, in bill widths / heights, for the smear
   const TAPS = YS.mobile ? 8 : 10;
+  const NOISE = `
+    float hash(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32); return fract(p.x*p.y); }
+    float vnoise(vec2 p){ vec2 i=floor(p), f=fract(p); vec2 u=f*f*(3.-2.*f);
+      return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x), mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),u.x), u.y); }
+    float fbm(vec2 p){ float v=0., a=.5; for(int i=0;i<4;i++){ v+=a*vnoise(p); p=p*2.03+vec2(17.1,9.2); a*=.5; } return v; }
+    float field(vec2 uv, vec2 ig, float seed){
+      float n = fbm(uv*vec2(2.3,1.)*1.9 + seed*13.7);
+      float d = length((uv-ig)*vec2(2.3,1.)) / 2.4;
+      return n*.42 + d*.58;
+    }`;
   const noteVS = `
-    uniform float uTime, uSeed, uFlutter;
+    uniform float uTime, uSeed, uFlutter, uBurn; uniform vec2 uIgnite;
     varying vec2 vUv;
+    ${NOISE}
     void main(){
       vUv = (uv - .5) * vec2(${(1 + 2*MX).toFixed(3)}, ${(1 + 2*MY).toFixed(3)}) + .5;
       vec3 p = position;
       p.z += (sin(vUv.x*3.2 + uTime*1.4 + uSeed*6.)*.045 + sin(vUv.y*2.5 + uTime*1.1 + uSeed*3.)*.03) * uFlutter;
+      if (uBurn > 0.){                                   // paper curls up just behind the burn front
+        float d = field(vUv, uIgnite, uSeed) - mix(-.1, 1.1, uBurn);
+        float curl = smoothstep(.16, 0., d) * step(0., d);
+        p.z += curl * .2; p.y += curl * .04;
+      }
       gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.);
     }`;
   const noteFS = `
-    uniform sampler2D uTex, uTexB; uniform float uOpacity; uniform vec2 uBlur;
+    uniform sampler2D uTex, uTexB; uniform float uOpacity, uBurn, uTime, uSeed; uniform vec2 uBlur, uIgnite;
     varying vec2 vUv;
+    ${NOISE}
     vec4 tap(vec2 uv, vec2 aa){
       vec2 m = smoothstep(vec2(0.), aa, uv) * smoothstep(vec2(0.), aa, 1. - uv);
       float inside = m.x * m.y;
@@ -2496,19 +2542,85 @@ async function start(){
         }
         acc /= ${TAPS.toFixed(1)};
       }
-      if (acc.a <= .002) discard;
-      float a = acc.a * uOpacity;
-      gl_FragColor = vec4(acc.rgb * uOpacity, a);
+      vec3 col = acc.a > .001 ? acc.rgb / acc.a : vec3(0.);
+      float a = acc.a;
+      vec3 glowAdd = vec3(0.);
+      if (uBurn > 0.){
+        float d = field(vUv, uIgnite, uSeed) - mix(-.1, 1.1, uBurn);
+        float fw = fwidth(d) * 1.2 + .002;
+        float paper = smoothstep(0., fw, d);                       // what's left of the bill
+        float on = smoothstep(0., .05, uBurn);
+        float flick = .7 + .3*vnoise(vUv*30. + uTime*5.);
+        float scorch = (1. - smoothstep(.05, .2, d)) * on;          // paper browns ahead of the flame
+        float charB = (1. - smoothstep(.012, .055, d)) * on;        // a black charred rim
+        col = mix(col, col*vec3(.78,.6,.42), scorch*.8);
+        col = mix(col, vec3(.05,.035,.025), charB);
+        float edge = (1. - smoothstep(0., .02, abs(d - .006))) * on;  // the thin line that's actually on fire
+        float halo = (1. - smoothstep(0., .07, -d)) * step(d, 0.) * on * step(0., a - .02);   // soft fire just outside the paper
+        vec3 fire = mix(vec3(1.,.32,.04), vec3(1.,.86,.52), edge);
+        glowAdd = fire * (edge*2.4 + halo*.55) * flick * acc.a;
+        float speck = step(.88, vnoise(vUv*140. + uSeed*20.)) * charB * (.5+.5*sin(uTime*8. + vUv.x*60.));
+        glowAdd += vec3(1.,.42,.08) * speck * paper;
+        a *= paper;
+      }
+      a *= uOpacity;
+      vec3 outc = col * a + glowAdd * uOpacity;
+      if (a <= .002 && dot(glowAdd, glowAdd) < .0001) discard;
+      gl_FragColor = vec4(outc, a);
+    }`;
+  const emberVS = `
+    uniform float uBurn, uTime, uSeed, uSize, uPR, uLife; uniform vec2 uIgnite;
+    attribute vec2 aUv; attribute float aRnd;
+    varying float vAge; varying float vRnd;
+    ${NOISE}
+    void main(){
+      float age = (mix(-.1, 1.1, uBurn) - field(aUv, uIgnite, uSeed)) / uLife;
+      vAge = age; vRnd = aRnd;
+      vec4 wp = modelMatrix * vec4((aUv.x-.5)*2.357, aUv.y-.5, 0., 1.);
+      float a = clamp(age, 0., 1.);
+      wp.y += a*(.5 + aRnd*1.2) + a*a*.8;                // sparks lift while the bill falls
+      wp.x += sin(a*5. + aRnd*40. + uTime*1.7)*.12*a + (aRnd-.5)*.7*a;
+      vec4 mv = viewMatrix * wp;
+      gl_Position = projectionMatrix * mv;
+      float alive = step(0., age) * step(age, 1.) * step(.001, uBurn);
+      gl_PointSize = alive * uSize * uPR * (.35 + aRnd) * (1. - a*.6) * (10. / -mv.z);
+      if (alive < .5) gl_Position = vec4(2., 2., 2., 1.);
+    }`;
+  const emberFS = `
+    uniform float uTime, uOpacity;
+    varying float vAge; varying float vRnd;
+    void main(){
+      vec2 c = gl_PointCoord - .5; float r = length(c);
+      float disc = smoothstep(.5, 0., r), core = smoothstep(.18, 0., r);
+      float a = clamp(vAge, 0., 1.);
+      vec3 col = mix(vec3(1.,.9,.6), vec3(1.,.4,.06), smoothstep(0., .4, a));
+      float fl = .6 + .4*sin(uTime*17. + vRnd*60.);
+      float al = (disc*.7 + core*.7) * (1. - smoothstep(.5, 1., a)) * fl * uOpacity;
+      gl_FragColor = vec4(col*al, al*.3);
     }`;
 
   const NW = 2.357;
   const noteGeo = new THREE.PlaneGeometry(NW * (1 + 2*MX), 1 + 2*MY, 24, 12);
-  function makeNote(seed){
+  const EMB = YS.mobile ? 70 : 140;
+  const embGeo = new THREE.BufferGeometry();
+  { const pos = new Float32Array(EMB*3), uvs = new Float32Array(EMB*2), rnd = new Float32Array(EMB);
+    for (let i=0;i<EMB;i++){ uvs[i*2] = Math.random(); uvs[i*2+1] = Math.random(); rnd[i] = Math.random(); }
+    embGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); embGeo.setAttribute('aUv', new THREE.BufferAttribute(uvs, 2)); embGeo.setAttribute('aRnd', new THREE.BufferAttribute(rnd, 1)); }
+  function makeNote(seed, embers){
     const mat = new THREE.ShaderMaterial({
-      uniforms:{ uTex:{value:tex}, uTexB:{value:texB}, uTime:{value:0}, uSeed:{value:seed}, uFlutter:{value:1}, uOpacity:{value:0}, uBlur:{value:new THREE.Vector2()} },
+      uniforms:{ uTex:{value:tex}, uTexB:{value:texB}, uTime:{value:0}, uSeed:{value:seed}, uFlutter:{value:1}, uOpacity:{value:0}, uBlur:{value:new THREE.Vector2()},
+        uBurn:{value:0}, uIgnite:{value:new THREE.Vector2(0,.5)} },
       vertexShader:noteVS, fragmentShader:noteFS, transparent:true, premultipliedAlpha:true, depthWrite:false, side:THREE.DoubleSide
     });
     const mesh = new THREE.Mesh(noteGeo, mat); mesh.renderOrder = 1;
+    if (embers){
+      const emat = new THREE.ShaderMaterial({
+        uniforms:{ uBurn:mat.uniforms.uBurn, uTime:mat.uniforms.uTime, uSeed:mat.uniforms.uSeed, uIgnite:mat.uniforms.uIgnite, uOpacity:mat.uniforms.uOpacity,
+          uSize:{value:YS.mobile ? 24 : 28}, uPR:UPR, uLife:{value:.2} },
+        vertexShader:emberVS, fragmentShader:emberFS, transparent:true, premultipliedAlpha:true, depthWrite:false, blending:THREE.AdditiveBlending
+      });
+      const pts = new THREE.Points(embGeo, emat); pts.frustumCulled = false; pts.renderOrder = 2; mesh.add(pts);
+    }
     return mesh;
   }
   const qInv = new THREE.Quaternion(), vTmp = new THREE.Vector3();
@@ -2526,22 +2638,22 @@ async function start(){
   /* ---------------- floating notes ---------------- */
   const cloud = new THREE.Group(); scene.add(cloud);
   // phones: the notes frame the headline like a window, top corners, both sides and the bottom corners, never behind the nav
-  // v8.1: scattered, not an oval. One bill sits behind "Creative", one right behind the Get Quote button
+  // v9: scattered, but never behind a word: phones keep the bills above the headline, at the far edges and below the button
   const SLOTS = YS.mobile ? [
-    [-.66,.7,-2.4],[.52,.6,-1.4],[-.4,.3,-2.8],[1.1,.06,-1.8],[.46,-.19,-2.6],[-1.05,-.52,-1.7],[.72,-.84,-2.2]
+    [-.68,.58,-2.2],[.55,.74,-1.6],[-.2,.47,-3.8],[-1.15,.05,-2.0],[1.16,.13,-2.4],[-.6,-.7,-1.8],[.6,-.81,-2.2]
   ] : [
-    [.84,.46,.2],[-.3,.4,-3.4],[.9,-.05,-1.3],[-.92,-.12,-.9],[.06,-.44,-3.8],[-.66,-.78,.1],
-    [.6,.94,-3.4],[-.58,.95,-3.8],[.28,.98,-6.2],[-.2,-.95,-6.4],[.42,-.8,-1.6]
+    [.84,.5,.2],[-.8,.28,-.6],[.95,-.12,-1.6],[-.97,-.4,-1.1],[.74,-.72,-.3],[-.66,-.8,.3],
+    [.58,.92,-3.4],[-.5,.9,-4.2],[.22,.97,-6.2],[-.14,-.95,-6.4],[.9,.9,-5]
   ];
   const notes = [];
   const R = (a, b) => a + Math.random()*(b - a);
   SLOTS.forEach((s, i) => {
-    const n = makeNote(Math.random()*10);
+    const n = makeNote(Math.random()*10, true);
     const sc = (YS.mobile ? .5 : .86) * (.85 + Math.random()*.45);
     n.scale.setScalar(sc);
     n.userData = {
       nx:s[0], ny:s[1], z:s[2], r:[(Math.random()-.5)*.9, (Math.random()-.5)*1.3, (Math.random()-.5)*1.1],
-      ph:Math.random()*10, appear:.15 + i*.09,       // v8: no fly-in, the notes simply fade in where they float
+      ph:Math.random()*10, appear:.15 + i*.09, burnAt:-1, burn:0, burnDur:R(1.5, 2.3),       // v8: no fly-in, the notes simply fade in where they float
       st:'float', fade:0, wait:0, p:new THREE.Vector3(), v:new THREE.Vector3(), rot:new THREE.Vector3(),
       // how this note falls: every bill flutters at its own pace, sways its own width and tumbles its own way
       w:R(1.1, 2.3), sway:R(.25, .65), term:R(.75, 1.3), spin:[R(-1.6, 1.6), R(-1.1, 1.1)], tilt:R(.35, .7), ph2:Math.random()*10
@@ -2554,7 +2666,7 @@ async function start(){
     ? [[.84,.84,-4],[-.9,-.72,-4.6],[.82,-.62,-3.6],[.1,.9,-5]]
     : [[-.9,.66,-1.8],[.9,.72,-1.4],[-.97,.04,-.6],[.98,-.06,-2.6],[-.86,-.62,.2],[.88,-.58,-.4],[.34,.96,-5.2],[-.36,.96,-4.8]];
   const friends = FR.map((s, i) => {
-    const n = makeNote(20 + i*3.1);
+    const n = makeNote(20 + i*3.1, false);
     n.scale.setScalar((YS.mobile ? .5 : .8) * (.85 + Math.random()*.4));
     n.userData = { nx:s[0], ny:s[1], z:s[2], ph:Math.random()*10, d:i*.06, fx:(Math.random()-.5)*1.6, prev:null,
       r:[(Math.random()-.5)*.8, (Math.random()-.5)*1.2, (Math.random()-.5)*1.0] };
@@ -2638,6 +2750,10 @@ async function start(){
       u.fade = 1;
     } else { u.v.set(0, 0, 0); u.rot.set(n.rotation.x, n.rotation.y, n.rotation.z); }
     u.st = 'fall'; u.t0 = performance.now()/1000;
+    u.burnAt = -1; u.burn = 0; u.burnDur = R(2, 3);
+    const side = Math.floor(Math.random()*4), tt = Math.random();     // fire starts at a random point on one edge
+    n.material.uniforms.uIgnite.value.set(side < 2 ? tt : side - 2, side < 2 ? side : tt);
+    n.material.uniforms.uSeed.value = Math.random()*10;
   }
   function frame(){
     const now = performance.now(), dt = Math.min(.05, (now - lastNow) / 1000); lastNow = now;
@@ -2652,7 +2768,7 @@ async function start(){
     /* the notes float in the hero; the first swipe lets them go, and they keep falling through the leak */
     const b = YS.burn, ho = YS.heroOut;
     const atTop = ho < .02 && b <= 0;
-    const rain = ho > .03 && b < .62;                // money keeps leaking down the screen through the pain lines
+    const rain = ho > .03 && b < .56;                // money keeps leaking down the screen through the pain lines
     if (!released && ho > .03){ released = true; notes.forEach(n => { const u = n.userData; u.wait = R(0, .45) + (u.ny + 1)*.08; }); }
     if (released && atTop) released = false;
     cloud.rotation.y = mx * .09; cloud.rotation.x = -my * .06;
@@ -2672,7 +2788,7 @@ async function start(){
         const x = u.nx * halfW(u.z), y = u.ny * halfH(u.z) - ho*viewH*.07;
         n.position.set(x + Math.sin(t*.35 + u.ph)*.12, y + Math.sin(t*.5 + u.ph)*.14, u.z + Math.sin(t*.3 + u.ph)*.2);
         n.rotation.set(u.r[0] + Math.sin(t*.4 + u.ph)*.12, u.r[1] + Math.sin(t*.33 + u.ph)*.18, u.r[2] + t*.03);
-        U.uBlur.value.set(0, 0);
+        U.uBlur.value.set(0, 0); U.uBurn.value = 0;
         if (released){ u.wait -= dt; if (u.wait <= 0){ u.p.copy(n.position); dropFrom(n, false); } }
       }
       if (b > .985 || (YS.pivot || 0) > 0){ n.visible = false; if (u.st === 'fall') u.st = 'gone'; continue; }
@@ -2686,10 +2802,16 @@ async function start(){
         u.rot.x += u.spin[0]*dt*(1 + push*.5); u.rot.y += u.spin[1]*dt;
         n.position.copy(u.p);
         n.rotation.set(u.rot.x, u.rot.y, u.rot.z*.4 + Math.sin(ph)*u.tilt);
-        setBlur(n, u.v.x, u.v.y, 0);
+        // the burn: once the leak starts, each falling bill catches fire at its own moment and burns away as it keeps falling
+        if (b > .03 && u.burnAt < 0) u.burnAt = now/1000 + R(.4, 1.8);
+        const tb = u.burnAt > 0 ? clamp((now/1000 - u.burnAt) / u.burnDur, 0, 1.08) : 0;
+        u.burn = Math.max(tb, smooth(.55, .86, b)*1.08);                      // scrolling fast still burns everything before the turn
+        U.uBurn.value = u.burn;
+        setBlur(n, u.v.x*(1 - Math.min(u.burn*3, .7)), u.v.y*(1 - Math.min(u.burn*3, .7)), 0);   // less smear once it's on fire, so the flame reads
+        if (u.burn >= 1.07){ u.st = 'gone'; n.visible = false; continue; }
         if (u.p.y < -hz - 1.4 || Math.abs(u.p.x) > halfW(u.z) + 2.5){ u.st = 'gone'; n.visible = false; continue; }
       }
-      U.uOpacity.value = smooth(0, 1, u.fade) * (1 - smooth(.8, .97, b));   // v8.1: every bill is gone before the turn
+      U.uOpacity.value = smooth(0, 1, u.fade);
       n.visible = true; anyNote = true;
     }
 

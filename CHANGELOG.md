@@ -2,6 +2,23 @@
 
 Newest first. Add an entry for every change you hand back: the date, what changed, and anything someone has to do next (deploy, approve, connect).
 
+## v11, 28 Dec 2026: one combined version, a road map for the journey on phones
+- Combines v9 (the burn, hero notes off the text) and v10 (the creative ring back on phones).
+- Phones: the journey is now a road that snakes across the screen, left to right then right to left, one stop per bend. A yellow arrow drives it as you scroll; the road lights up behind it and each stop wakes up. Desktop keeps the tunnel.
+- Copy trims (desktop too): "They land." line shortened, "Social media management" chip removed from "They come back.", the "Know what your marketing brings back" line simplified, and the FAQ "Which markets do you work in?" removed (the first FAQ answer and the fit list already say it).
+- Not live yet.
+
+## v10, 28 Dec 2026: journey map on phones, the ring is back
+
+- Phones: "Most agencies stop at the click" is now a journey map. One winding path runs through the 8 stops (See to Return); a customer dot walks it as you scroll, the trail lights up yellow behind it and each stop brightens as it's reached. No pictures, no swipe cards. Desktop keeps the tunnel.
+- Phones: the creative showcase is the v7 interactive ring again (two rings turning in opposite directions, drag to spin), replacing the flat rows.
+## v9, 23 Dec 2026: the burn comes back, hero text stays readable
+
+- Hero notes moved off every word: on phones they sit above the headline, at the far edges and below the button (desktop: around the text, never behind it).
+- The burn is back, done differently: bills keep falling on their own paths; in the leak each one catches fire at a random edge, burns with a thin glowing edge, a charred rim and lifting sparks, and is gone before the last pain line. Nothing changes direction or gathers in the middle. Scrolling fast still burns everything before "We run the whole journey".
+- three-lite rebuilt (Points and BufferGeometry are back for the sparks).
+- Not live yet: waiting on review of the phone screens.
+
 ## v8.1, 21 Dec 2026: tweaks
 
 - The money is fully gone before the turn: it stops falling after the pain lines and fades out during "More ad spend isn't always the answer", so "We run the whole journey" opens on a clean screen with only the growth line.
