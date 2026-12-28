@@ -6,6 +6,11 @@ Newest first. Add an entry for every change you hand back: the date, what change
 
 - Phones: "Most agencies stop at the click" is now a journey map. One winding path runs through the 8 stops (See to Return); a customer dot walks it as you scroll, the trail lights up yellow behind it and each stop brightens as it's reached. No pictures, no swipe cards. Desktop keeps the tunnel.
 - Phones: the creative showcase is the v7 interactive ring again (two rings turning in opposite directions, drag to spin), replacing the flat rows.
+## v9, 23 Dec 2026: the burn comes back, hero text stays readable
+
+- Hero notes moved off every word: on phones they sit above the headline, at the far edges and below the button (desktop: around the text, never behind it).
+- The burn is back, done differently: bills keep falling on their own paths; in the leak each one catches fire at a random edge, burns with a thin glowing edge, a charred rim and lifting sparks, and is gone before the last pain line. Nothing changes direction or gathers in the middle. Scrolling fast still burns everything before "We run the whole journey".
+- three-lite rebuilt (Points and BufferGeometry are back for the sparks).
 - Not live yet: waiting on review of the phone screens.
 
 ## v8.1, 21 Dec 2026: tweaks
